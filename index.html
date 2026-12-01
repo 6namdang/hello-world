@@ -3,10 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" id="theme-color" content="#0f1115" />
     <title>Hello World</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0f1115" : "#f6f6f3");
+      })();
+    </script>
     <style>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
+        --bg: #f6f6f3;
+        --fg: #141414;
+        --control: #ffffff;
+        --border: #e2e2dc;
+        --track: #d5d5cf;
+        --thumb: #ffffff;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0f1115;
+        --fg: #f4f4f5;
+        --control: #181b21;
+        --border: #2c313a;
+        --track: #f4f4f5;
+        --thumb: #0f1115;
       }
 
       body {
@@ -15,8 +48,8 @@
         display: grid;
         place-items: center;
         font-family: system-ui, sans-serif;
-        background: #0f1115;
-        color: #f4f4f5;
+        background: var(--bg);
+        color: var(--fg);
       }
 
       h1 {
@@ -25,9 +58,103 @@
         font-weight: 560;
         letter-spacing: -0.04em;
       }
+
+      .theme-switch {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        padding: 0.35rem 0.4rem 0.35rem 0.9rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--control);
+        color: var(--fg);
+        font: inherit;
+        font-size: 0.875rem;
+        cursor: pointer;
+      }
+
+      .theme-switch:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 3px;
+      }
+
+      .theme-switch-track {
+        position: relative;
+        width: 2.75rem;
+        height: 1.5rem;
+        border-radius: 999px;
+        background: var(--track);
+      }
+
+      .theme-switch-thumb {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        background: var(--thumb);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      }
+
+      :root[data-theme="dark"] .theme-switch-thumb {
+        transform: translateX(1.25rem);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        body,
+        .theme-switch,
+        .theme-switch-track,
+        .theme-switch-thumb {
+          transition:
+            background-color 160ms ease,
+            color 160ms ease,
+            border-color 160ms ease,
+            transform 160ms ease;
+        }
+      }
     </style>
   </head>
   <body>
+    <button
+      type="button"
+      class="theme-switch"
+      id="theme-switch"
+      role="switch"
+      aria-checked="true"
+      aria-label="Dark mode"
+    >
+      Dark mode
+      <span class="theme-switch-track" aria-hidden="true">
+        <span class="theme-switch-thumb"></span>
+      </span>
+    </button>
     <h1>Hello World</h1>
+    <script>
+      (function () {
+        var toggle = document.getElementById("theme-switch");
+        var meta = document.getElementById("theme-color");
+
+        function applyTheme(theme) {
+          document.documentElement.setAttribute("data-theme", theme);
+          toggle.setAttribute("aria-checked", String(theme === "dark"));
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#0f1115" : "#f6f6f3");
+        }
+
+        applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+
+        toggle.addEventListener("click", function () {
+          var next = toggle.getAttribute("aria-checked") === "true" ? "light" : "dark";
+          try {
+            localStorage.setItem("theme", next);
+          } catch (error) {}
+          applyTheme(next);
+        });
+      })();
+    </script>
   </body>
 </html>
