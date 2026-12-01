@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="GitHub statistics for Hoang Nam Dang: contributions, commits, languages, and public repositories since 2023."
+      content="GitHub work for Hoang Nam Dang: where contributions went, which fields they cover, and how the public repositories grew."
     />
     <meta name="theme-color" id="theme-color" content="#101114" />
     <title>Statistics — Hoang Nam Dang</title>
@@ -73,71 +73,46 @@
       <div class="wrap dash">
         <div class="section-head">
           <h1>Statistics</h1>
-          <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
         </div>
         <p class="dash-status" id="dash-status" hidden></p>
 
-        <section class="section" aria-labelledby="contributions-title">
+        <section class="figure" aria-labelledby="activity-title">
           <div class="section-head">
-            <h2 id="contributions-title">Contributions</h2>
-            <p class="readout" id="contribution-readout" aria-live="polite"></p>
+            <div>
+              <p class="panel-label">A</p>
+              <h2 id="activity-title">Activity</h2>
+            </div>
           </div>
-          <div class="chart-scroll">
-            <svg class="chart" id="contribution-chart" viewBox="0 0 800 220"></svg>
+          <div class="activity-layout">
+            <div class="figure-plot" id="activity-ring"></div>
+            <div class="figure-plot figure-plot-scroll" id="activity-bars"></div>
           </div>
+          <p class="caption" id="activity-caption"></p>
         </section>
 
-        <section class="section" aria-labelledby="mix-title">
+        <section class="figure" aria-labelledby="areas-title">
           <div class="section-head">
-            <h2 id="mix-title">Public and private</h2>
-            <p class="readout" id="mix-readout" aria-live="polite"></p>
+            <div>
+              <p class="panel-label">B</p>
+              <h2 id="areas-title">Areas</h2>
+            </div>
+            <p class="legend" id="area-legend"></p>
           </div>
-          <p class="legend">
-            <span><span class="swatch"></span>Public</span>
-            <span><span class="swatch swatch-muted"></span>Private</span>
-          </p>
-          <svg class="chart chart-compact" id="mix-chart" viewBox="0 0 800 180"></svg>
+          <div class="figure-plot radar-plot" id="area-radar"></div>
+          <p class="caption" id="area-caption"></p>
         </section>
 
-        <section class="section">
-          <div class="chart-grid three">
+        <section class="figure" aria-labelledby="growth-title">
+          <div class="section-head">
             <div>
-              <div class="section-head">
-                <h2 id="commits-title">Commits</h2>
-                <p class="readout" id="commit-readout" aria-live="polite"></p>
-              </div>
-              <svg class="chart chart-compact" id="commit-chart" viewBox="0 0 320 180"></svg>
+              <p class="panel-label">C</p>
+              <h2 id="growth-title">Growth</h2>
             </div>
-            <div>
-              <div class="section-head">
-                <h2 id="pulls-title">Pull requests</h2>
-                <p class="readout" id="pull-readout" aria-live="polite"></p>
-              </div>
-              <svg class="chart chart-compact" id="pull-chart" viewBox="0 0 320 180"></svg>
-            </div>
-            <div>
-              <div class="section-head">
-                <h2 id="account-title">Account</h2>
-              </div>
-              <div class="metric-grid account" id="account-metrics"></div>
-            </div>
+            <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
           </div>
-        </section>
-
-        <section class="section">
-          <div class="chart-grid two">
-            <div>
-              <h2 id="languages-title">Languages</h2>
-              <ol class="lang-list" id="languages"></ol>
-            </div>
-            <div>
-              <div class="section-head">
-                <h2 id="repositories-title">Repositories</h2>
-                <p class="readout" id="repo-readout" aria-live="polite"></p>
-              </div>
-              <svg class="chart chart-compact" id="repo-chart" viewBox="0 0 480 180"></svg>
-            </div>
-          </div>
+          <p class="legend" id="growth-legend"></p>
+          <div class="figure-plot" id="growth-chart"></div>
+          <p class="caption" id="growth-caption"></p>
         </section>
       </div>
     </main>
@@ -152,6 +127,7 @@
         </p>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <script src="site.js"></script>
     <script src="statistics.js"></script>
   </body>

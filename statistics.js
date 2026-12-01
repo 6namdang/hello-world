@@ -1,374 +1,499 @@
 (function () {
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var SVG_NS = "http://www.w3.org/2000/svg";
-  var numberFormat = new Intl.NumberFormat("en-US");
-  var ranges = document.getElementById("ranges");
-  var status = document.getElementById("dash-status");
-  var languages = document.getElementById("languages");
-  var accountMetrics = document.getElementById("account-metrics");
-  var charts = {};
+  var MONTHS = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+  var KINDS = [
+    { key: "commits", label: "Commits", color: "var(--mark)" },
+    { key: "pullRequests", label: "Pull requests", color: "var(--mark-2)" },
+    { key: "reviews", label: "Code review", color: "var(--mark-3)" },
+    { key: "issues", label: "Issues", color: "var(--mark-4)" },
+  ];
+  var AREA_ORDER = [
+    "Computational biology",
+    "Machine learning",
+    "Computer vision",
+    "Health",
+    "Finance",
+    "Software engineering",
+  ];
 
+  var status = document.getElementById("dash-status");
+  var ranges = document.getElementById("ranges");
   var state = { data: null, range: "all" };
 
-  function formatNumber(value) {
-    return numberFormat.format(value);
+  function number(value) {
+    return d3.format(",")(value);
   }
 
-  function niceMax(value) {
-    if (value <= 1) return 1;
-    var power = Math.pow(10, Math.floor(Math.log10(value)));
-    var fraction = value / power;
-    var nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10;
-    return nice * power;
+  function percent(part, whole) {
+    if (!whole) return "0";
+    var value = (100 * part) / whole;
+    return value >= 10 ? String(Math.round(value)) : d3.format(".1f")(value);
   }
 
-  function svg(name, attributes) {
-    var node = document.createElementNS(SVG_NS, name);
-    Object.keys(attributes).forEach(function (key) {
-      node.setAttribute(key, attributes[key]);
-    });
-    return node;
+  function totalOf(repo) {
+    return repo.commits + repo.pullRequests + repo.reviews + repo.issues;
   }
 
-  function focusChart(id, index) {
-    var chart = charts[id];
-    if (!chart || !chart.items.length) return;
-    var item = chart.items[index];
-    chart.readout.textContent = chart.caption(item);
-    Array.prototype.forEach.call(chart.host.querySelectorAll("[role='button']"), function (group, groupIndex) {
-      group.setAttribute("tabindex", groupIndex === index ? "0" : "-1");
-    });
+  function joinNames(repos) {
+    var head = repos.slice(0, 3);
+    var rest = repos.length - head.length;
+    var names = head.map(function (repo) { return repo.name; });
+    if (!names.length) return "no indexed repositories";
+    if (rest === 0 && names.length === 1) return names[0];
+    if (rest === 0 && names.length === 2) return names[0] + " and " + names[1];
+    if (rest === 0) return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+    return names.join(", ") + ", and " + number(rest) + (rest === 1 ? " other repository" : " other repositories");
   }
 
-  function drawChart(id, items, options) {
-    var host = document.getElementById(id);
-    var readout = document.getElementById(options.readout);
-    var width = options.width;
-    var height = options.height;
-    var padLeft = 36;
-    var padRight = 8;
-    var padTop = 12;
-    var padBottom = 28;
-    var innerWidth = width - padLeft - padRight;
-    var innerHeight = height - padTop - padBottom;
-    var maxCount = items.reduce(function (max, item) {
-      return Math.max(max, item.total);
-    }, 0);
-    var max = niceMax(maxCount);
-    var gap = items.length > 18 ? 3 : 8;
-    var barWidth = items.length ? (innerWidth - gap * Math.max(items.length - 1, 0)) / items.length : innerWidth;
-    var baseline = padTop + innerHeight;
-    var peak = 0;
-
-    host.setAttribute("viewBox", "0 0 " + width + " " + height);
-    host.replaceChildren();
-    if (!items.length) {
-      if (readout) readout.textContent = "";
-      charts[id] = { host: host, readout: readout, items: [], caption: options.caption, peak: 0, prefer: null };
-      return;
-    }
-    charts[id] = {
-      host: host,
-      readout: readout,
-      items: items,
-      caption: options.caption,
-      peak: 0,
-      prefer: options.prefer || null,
+  function finding(node, text) {
+    node.textContent = text;
+    return {
+      show: function (value) { node.textContent = value; },
+      reset: function () { node.textContent = text; },
     };
-
-    [max, max / 2, 0].forEach(function (tick) {
-      var y = baseline - (tick / max) * innerHeight;
-      host.appendChild(svg("line", { class: "grid", x1: padLeft, x2: width - padRight, y1: y, y2: y }));
-      if (tick !== 0) {
-        var tickLabel = svg("text", { x: padLeft - 8, y: y + 4, "text-anchor": "end" });
-        tickLabel.textContent = formatNumber(tick);
-        host.appendChild(tickLabel);
-      }
-    });
-
-    items.forEach(function (item, index) {
-      if (item.total > items[peak].total) peak = index;
-      var x = padLeft + index * (barWidth + gap);
-      var group = svg("g", {
-        tabindex: "-1",
-        role: "button",
-        "aria-label": options.caption(item),
-      });
-      group.appendChild(svg("rect", {
-        x: x,
-        y: padTop,
-        width: Math.max(barWidth, 1),
-        height: innerHeight,
-        fill: "transparent",
-      }));
-      var stacked = 0;
-      item.parts.forEach(function (part) {
-        var partHeight = maxCount === 0 ? 0 : (part.count / max) * innerHeight;
-        var classes = part.className;
-        if (options.dim && options.dim(item)) classes += " is-dim";
-        group.appendChild(svg("rect", {
-          class: classes,
-          x: x,
-          y: baseline - stacked - partHeight,
-          width: Math.max(barWidth, 1),
-          height: Math.max(partHeight, 0),
-        }));
-        stacked += partHeight;
-      });
-      group.addEventListener("mouseenter", function () { focusChart(id, index); });
-      group.addEventListener("focus", function () { focusChart(id, index); });
-      group.addEventListener("keydown", function (event) {
-        var next = index;
-        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = Math.min(items.length - 1, index + 1);
-        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = Math.max(0, index - 1);
-        else if (event.key === "Home") next = 0;
-        else if (event.key === "End") next = items.length - 1;
-        else return;
-        event.preventDefault();
-        focusChart(id, next);
-        var groups = host.querySelectorAll("[role='button']");
-        if (groups[next]) groups[next].focus();
-      });
-      host.appendChild(group);
-      if (item.axis) {
-        var axis = svg("text", { x: x + barWidth / 2, y: height - 8, "text-anchor": "middle" });
-        axis.textContent = item.axis;
-        host.appendChild(axis);
-      }
-    });
-
-    charts[id].peak = peak;
-    if (!host.dataset.bound) {
-      host.dataset.bound = "true";
-      host.addEventListener("mouseleave", function () {
-        var chart = charts[id];
-        if (!chart || !chart.items.length) return;
-        var selected = chart.prefer ? chart.items.findIndex(chart.prefer) : -1;
-        focusChart(id, selected >= 0 ? selected : chart.peak);
-      });
-    }
-    var selected = options.prefer ? items.findIndex(options.prefer) : -1;
-    focusChart(id, selected >= 0 ? selected : peak);
   }
 
-  function monthItems(days, range) {
+  function legend(node, items) {
+    node.replaceChildren();
+    items.forEach(function (item) {
+      var entry = document.createElement("span");
+      var mark = document.createElement("span");
+      mark.className = item.className || "swatch";
+      if (item.color) mark.style.background = item.color;
+      entry.append(mark, document.createTextNode(item.label));
+      node.appendChild(entry);
+    });
+  }
+
+  function areaModel(repos) {
+    var map = {};
+    repos.forEach(function (repo) {
+      repo.areas.forEach(function (name) {
+        if (!map[name]) map[name] = { name: name, commits: 0, repositories: [] };
+        map[name].commits += repo.commits;
+        map[name].repositories.push(repo);
+      });
+    });
+    return AREA_ORDER.filter(function (name) { return map[name]; }).map(function (name) { return map[name]; });
+  }
+
+  function drawActivity(data) {
+    var totals = data.work.totals;
+    var whole = KINDS.reduce(function (sum, kind) { return sum + totals[kind.key]; }, 0);
+    var repos = data.work.repositories.slice().sort(function (a, b) { return totalOf(b) - totalOf(a); });
+    var shown = repos.slice(0, 12);
+    var mix = KINDS.filter(function (kind) { return totals[kind.key] > 0; })
+      .map(function (kind) {
+        return kind.label.toLowerCase() + " " + percent(totals[kind.key], whole) + " percent";
+      })
+      .join(", ");
+    var caption = finding(
+      document.getElementById("activity-caption"),
+      "Contributed to " + joinNames(repos) + ". Of " + number(whole) + " indexed contributions, " + mix + ". Each bar is that repository's mix, and the number is its count."
+    );
+
+    var ring = d3.select("#activity-ring");
+    ring.selectAll("*").remove();
+    var size = 250;
+    var radius = 92;
+    var svg = ring.append("svg").attr("class", "figure-svg").attr("viewBox", "0 0 " + size + " " + size).attr("width", size).attr("height", size);
+    var pie = d3.pie().sort(null).value(function (d) { return totals[d.key]; });
+    var arc = d3.arc().innerRadius(radius * 0.62).outerRadius(radius);
+    var arcs = pie(KINDS.filter(function (kind) { return totals[kind.key] > 0; }));
+    var group = svg.append("g").attr("transform", "translate(" + size / 2 + "," + size / 2 + ")");
+    group
+      .selectAll("path")
+      .data(arcs)
+      .join("path")
+      .attr("d", arc)
+      .attr("fill", function (d) { return d.data.color; })
+      .attr("tabindex", "0")
+      .attr("role", "button")
+      .attr("aria-label", function (d) {
+        return d.data.label + ", " + number(totals[d.data.key]) + ", " + percent(totals[d.data.key], whole) + " percent";
+      })
+      .on("mouseenter focus", function (event, d) {
+        centerValue.text(percent(totals[d.data.key], whole) + "%");
+        centerLabel.text(d.data.label);
+        caption.show(d.data.label + ": " + number(totals[d.data.key]) + " of " + number(whole) + " indexed contributions, " + percent(totals[d.data.key], whole) + " percent.");
+      })
+      .on("mouseleave blur", function () {
+        centerValue.text(percent(totals.commits, whole) + "%");
+        centerLabel.text("Commits");
+        caption.reset();
+      });
+    var centerValue = group
+      .append("text")
+      .attr("class", "strong")
+      .attr("text-anchor", "middle")
+      .attr("dy", "0.35em")
+      .attr("font-size", "20px")
+      .text(percent(totals.commits, whole) + "%");
+    var centerLabel = group
+      .append("text")
+      .attr("text-anchor", "middle")
+      .attr("dy", "1.7em")
+      .text("Commits");
+
+    var host = d3.select("#activity-bars");
+    host.selectAll("*").remove();
+    var hostWidth = host.node().clientWidth || 640;
+    var stacked = hostWidth < 720;
+    var rowHeight = stacked ? 46 : 28;
+    var labelWidth = stacked ? hostWidth : Math.max(180, d3.max(shown, function (repo) { return repo.name.length * 7.15; }));
+    var barWidth = stacked ? hostWidth : 220;
+    var width = stacked ? hostWidth : labelWidth + barWidth + 56;
+    var height = shown.length * rowHeight + 8;
+    var plot = host.append("svg").attr("class", "figure-svg").attr("width", width).attr("height", height).attr("viewBox", "0 0 " + width + " " + height);
+    var rows = plot
+      .selectAll("g")
+      .data(shown)
+      .join("g")
+      .attr("transform", function (d, i) { return "translate(0," + i * rowHeight + ")"; })
+      .attr("tabindex", "0")
+      .attr("role", "button")
+      .attr("aria-label", function (repo) {
+        return repo.name + ", " + KINDS.map(function (kind) { return repo[kind.key] + " " + kind.label.toLowerCase(); }).join(", ");
+      });
+    rows
+      .append("text")
+      .attr("x", stacked ? 0 : labelWidth - 10)
+      .attr("y", stacked ? 14 : 18)
+      .attr("class", "strong")
+      .attr("text-anchor", stacked ? "start" : "end")
+      .text(function (repo) { return repo.name; });
+    KINDS.forEach(function (kind, index) {
+      rows
+        .append("rect")
+        .attr("x", function (repo) {
+          var total = totalOf(repo) || 1;
+          var offset = 0;
+          for (var i = 0; i < index; i += 1) offset += barWidth * (repo[KINDS[i].key] / total);
+          return (stacked ? 0 : labelWidth) + offset;
+        })
+        .attr("y", stacked ? 22 : 6)
+        .attr("width", function (repo) {
+          var total = totalOf(repo) || 1;
+          return barWidth * (repo[kind.key] / total);
+        })
+        .attr("height", stacked ? 12 : 14)
+        .attr("fill", kind.color);
+    });
+    rows
+      .append("text")
+      .attr("x", stacked ? hostWidth : labelWidth + barWidth + 8)
+      .attr("y", stacked ? 14 : 18)
+      .attr("text-anchor", stacked ? "end" : "start")
+      .text(function (repo) { return number(totalOf(repo)); });
+    rows
+      .on("mouseenter focus", function (event, repo) {
+        var parts = KINDS.filter(function (kind) { return repo[kind.key] > 0; })
+          .map(function (kind) { return number(repo[kind.key]) + " " + kind.label.toLowerCase(); });
+        caption.show(repo.name + " · " + parts.join(", ") + ".");
+      })
+      .on("mouseleave blur", function () { caption.reset(); });
+
+    var activityLegend = document.querySelector(".activity-layout");
+    if (!document.getElementById("activity-legend")) {
+      var row = document.createElement("p");
+      row.className = "legend";
+      row.id = "activity-legend";
+      activityLegend.insertAdjacentElement("afterend", row);
+    }
+    legend(
+      document.getElementById("activity-legend"),
+      KINDS.map(function (kind) { return { label: kind.label, color: kind.color }; })
+    );
+  }
+
+  function drawAreas(data) {
+    var areas = areaModel(data.work.repositories);
+    var mostCommits = d3.max(areas, function (area) { return area.commits; }) || 0;
+    var mostRepos = d3.max(areas, function (area) { return area.repositories.length; }) || 0;
+    var commitLeaders = areas.filter(function (area) { return area.commits === mostCommits; });
+    var repoLeaders = areas.filter(function (area) { return area.repositories.length === mostRepos; });
+    var areaFinding = "No areas are indexed.";
+    if (commitLeaders.length && repoLeaders.length) {
+      var sameLeader = commitLeaders.length === 1 && repoLeaders.length === 1 && commitLeaders[0] === repoLeaders[0];
+      areaFinding = sameLeader
+        ? commitLeaders[0].name + " leads both commit volume (" + number(mostCommits) + ") and repository count (" + number(mostRepos) + ")."
+        : (commitLeaders.length === 1
+          ? commitLeaders[0].name + " accounts for the most commits (" + number(mostCommits) + ")."
+          : joinNames(commitLeaders.map(function (area) { return { name: area.name }; })) + " share the most commits (" + number(mostCommits) + ").")
+        + " "
+        + (repoLeaders.length === 1
+          ? repoLeaders[0].name + " covers the most repositories (" + number(mostRepos) + ")."
+          : joinNames(repoLeaders.map(function (area) { return { name: area.name }; })) + " each cover " + number(mostRepos) + " repositories.");
+      areaFinding += " Each polygon is scaled to its own largest axis, and a repository is counted on every area it matches.";
+    }
+    var caption = finding(document.getElementById("area-caption"), areaFinding);
+    legend(document.getElementById("area-legend"), [
+      { label: "Commits", className: "swatch-line" },
+      { label: "Repositories", className: "swatch", color: "var(--mark-2)" },
+    ]);
+    var host = d3.select("#area-radar");
+    host.selectAll("*").remove();
+    if (areas.length < 3) return;
+    var size = Math.max(600, Math.min(host.node().clientWidth || 640, 720));
+    var svg = host.append("svg").attr("class", "figure-svg").attr("width", size).attr("height", size).attr("viewBox", "0 0 " + size + " " + size);
+    var center = size / 2;
+    var outer = size / 2 - 150;
+    var maxCommits = d3.max(areas, function (area) { return area.commits; }) || 1;
+    var maxRepos = d3.max(areas, function (area) { return area.repositories.length; }) || 1;
+    var angle = function (index) { return (index / areas.length) * Math.PI * 2; };
+    function point(index, distance) {
+      return [Math.sin(angle(index)) * distance, -Math.cos(angle(index)) * distance];
+    }
+    var radial = d3.lineRadial().angle(function (d) { return d.angle; }).radius(function (d) { return d.radius; }).curve(d3.curveLinearClosed);
+    var plot = svg.append("g").attr("transform", "translate(" + center + "," + center + ")");
+    d3.range(1, 5).forEach(function (level) {
+      plot
+        .append("path")
+        .attr("class", "grid-line")
+        .attr("d", radial(areas.map(function (area, index) {
+          return { angle: angle(index), radius: (outer * level) / 4 };
+        })));
+    });
+    areas.forEach(function (area, index) {
+      var end = point(index, outer);
+      plot.append("line").attr("class", "grid-line").attr("x1", 0).attr("y1", 0).attr("x2", end[0]).attr("y2", end[1]);
+      var label = point(index, outer + 34);
+      var labelText = plot
+        .append("text")
+        .attr("class", "strong")
+        .attr("x", label[0])
+        .attr("y", label[1])
+        .attr("text-anchor", label[0] > 12 ? "start" : label[0] < -12 ? "end" : "middle")
+        .attr("dominant-baseline", "middle")
+        .style("cursor", "pointer")
+        .on("mouseenter focus", function () { showArea(area); })
+        .on("mouseleave blur", function () { caption.reset(); });
+      var words = area.name.split(" ");
+      words.forEach(function (word, wordIndex) {
+        labelText
+          .append("tspan")
+          .attr("x", label[0])
+          .attr("dy", wordIndex === 0 ? -0.55 * (words.length - 1) + "em" : "1.15em")
+          .text(word);
+      });
+    });
+    function series(value, color, dash) {
+      plot
+        .append("path")
+        .attr("d", radial(areas.map(function (area, index) {
+          return { angle: angle(index), radius: outer * value(area) };
+        })))
+        .attr("fill", color)
+        .attr("fill-opacity", 0.14)
+        .attr("stroke", color)
+        .attr("stroke-width", 1.5)
+        .attr("stroke-dasharray", dash || null);
+    }
+    series(function (area) { return area.commits / maxCommits; }, "var(--mark)", null);
+    series(function (area) { return area.repositories.length / maxRepos; }, "var(--mark-2)", "4 3");
+    function showArea(area) {
+      var names = area.repositories
+        .slice()
+        .sort(function (a, b) { return b.commits - a.commits; })
+        .map(function (repo) { return repo.name; });
+      caption.show(area.name + " · " + number(area.repositories.length) + " repositories · " + number(area.commits) + " commits. " + names.join(", ") + ".");
+    }
+    areas.forEach(function (area, index) {
+      var dot = point(index, outer * (area.commits / maxCommits));
+      plot
+        .append("circle")
+        .attr("cx", dot[0])
+        .attr("cy", dot[1])
+        .attr("r", 10)
+        .attr("fill", "transparent")
+        .attr("tabindex", "0")
+        .attr("role", "button")
+        .attr("aria-label", area.name + ", " + number(area.commits) + " commits, " + area.repositories.length + " repositories")
+        .on("mouseenter focus", function () { showArea(area); })
+        .on("mouseleave blur", function () { caption.reset(); });
+    });
+  }
+
+  function growthMonths(data, range) {
     var totals = {};
-    days.forEach(function (day) {
-      if (range !== "all" && !day.date.startsWith(String(range))) return;
+    data.days.forEach(function (day) {
       var key = day.date.slice(0, 7);
       totals[key] = (totals[key] || 0) + day.count;
     });
-    var keys = Object.keys(totals).sort();
+    var created = {};
+    data.repositories.forEach(function (repo) {
+      if (repo.fork) return;
+      var key = repo.createdAt.slice(0, 7);
+      created[key] = (created[key] || 0) + 1;
+    });
+    var keys = Object.keys(totals).concat(Object.keys(created)).sort();
     if (!keys.length) return [];
-    var cursor = new Date(Date.UTC(Number(keys[0].slice(0, 4)), Number(keys[0].slice(5, 7)) - 1, 1));
-    var end = new Date(Date.UTC(Number(keys[keys.length - 1].slice(0, 4)), Number(keys[keys.length - 1].slice(5, 7)) - 1, 1));
-    var items = [];
+    var cursor = new Date(Date.UTC(+keys[0].slice(0, 4), +keys[0].slice(5) - 1, 1));
+    var end = new Date(Date.UTC(+keys[keys.length - 1].slice(0, 4), +keys[keys.length - 1].slice(5) - 1, 1));
+    var running = 0;
+    var months = [];
     while (cursor <= end) {
       var key = cursor.toISOString().slice(0, 7);
-      var count = totals[key] || 0;
-      var month = cursor.getUTCMonth();
-      var year = cursor.getUTCFullYear();
-      items.push({
-        axis: range === "all" ? (month === 0 ? String(year) : "") : MONTHS[month],
-        label: MONTHS[month] + " " + year,
-        total: count,
-        parts: [{ count: count, className: "bar" }],
+      running += created[key] || 0;
+      months.push({
+        key: key,
+        year: cursor.getUTCFullYear(),
+        label: MONTHS[cursor.getUTCMonth()] + " " + cursor.getUTCFullYear(),
+        contributions: totals[key] || 0,
+        cumulative: running,
       });
       cursor.setUTCMonth(cursor.getUTCMonth() + 1);
     }
-    return items;
+    return range === "all" ? months : months.filter(function (month) { return month.year === range; });
   }
 
-  function repositoryItems(repositories, range, years) {
-    var owned = repositories.filter(function (repo) { return !repo.fork; });
-    if (range === "all") {
-      return years.map(function (year) {
-        var count = owned.filter(function (repo) {
-          return repo.createdAt.slice(0, 4) === String(year.year);
-        }).length;
-        return {
-          axis: String(year.year),
-          label: String(year.year),
-          total: count,
-          parts: [{ count: count, className: "bar" }],
-        };
+  function drawGrowth(data) {
+    var months = growthMonths(data, state.range);
+    var host = d3.select("#growth-chart");
+    host.selectAll("*").remove();
+    var node = host.node();
+    if (!months.length) return;
+    var tickCount = months.filter(function (month) {
+      return months.length <= 12 || month.key.slice(5) === "01";
+    }).length;
+    var width = Math.max(node.clientWidth || 640, tickCount * 92);
+    var height = 360;
+    var margin = { top: 16, right: 72, bottom: 84, left: 72 };
+    var peak = months.reduce(function (best, month) { return month.contributions > best.contributions ? month : best; }, months[0]);
+    var caption = finding(
+      document.getElementById("growth-caption"),
+      (months[0].cumulative === 0
+        ? "Public repositories reach " + number(months[months.length - 1].cumulative) + "."
+        : "Public repositories grow from " + number(months[0].cumulative) + " to " + number(months[months.length - 1].cumulative) + ".")
+      + " Contributions per month are highest in " + peak.label + "."
+    );
+    legend(document.getElementById("growth-legend"), [
+      { label: "Cumulative public repositories", className: "swatch-line" },
+      { label: "Contributions per month", className: "swatch-area" },
+    ]);
+    var svg = host.append("svg").attr("class", "figure-svg").attr("width", width).attr("height", height).attr("viewBox", "0 0 " + width + " " + height);
+    var gradient = svg.append("defs").append("linearGradient").attr("id", "contribution-fade").attr("x1", "0").attr("y1", "0").attr("x2", "0").attr("y2", "1");
+    gradient.append("stop").attr("offset", "0%").attr("stop-color", "var(--mark-2)").attr("stop-opacity", 0.42);
+    gradient.append("stop").attr("offset", "100%").attr("stop-color", "var(--mark-2)").attr("stop-opacity", 0);
+    var x = d3.scalePoint().domain(months.map(function (month) { return month.key; })).range([margin.left, width - margin.right]);
+    var yRepo = d3.scaleLinear().domain([0, d3.max(months, function (month) { return month.cumulative; }) || 1]).nice().range([height - margin.bottom, margin.top]);
+    var yWork = d3.scaleLinear().domain([0, d3.max(months, function (month) { return month.contributions; }) || 1]).nice().range([height - margin.bottom, margin.top]);
+    var area = d3.area().x(function (month) { return x(month.key); }).y0(yWork(0)).y1(function (month) { return yWork(month.contributions); });
+    var line = d3.line().x(function (month) { return x(month.key); }).y(function (month) { return yRepo(month.cumulative); });
+    svg.append("g").attr("class", "axis").attr("transform", "translate(0," + (height - margin.bottom) + ")").call(
+      d3.axisBottom(x).tickValues(months.filter(function (month) {
+        return months.length <= 12 || month.key.slice(5) === "01";
+      }).map(function (month) { return month.key; })).tickFormat(function (key) {
+        var month = months.find(function (item) { return item.key === key; });
+        return month.label;
+      })
+    ).selectAll("text").attr("transform", "rotate(-32)").style("text-anchor", "end");
+    svg.append("g").attr("class", "axis").attr("transform", "translate(" + margin.left + ",0)").call(d3.axisLeft(yRepo).ticks(4).tickFormat(d3.format(",")));
+    svg.append("g").attr("class", "axis").attr("transform", "translate(" + (width - margin.right) + ",0)").call(d3.axisRight(yWork).ticks(4).tickFormat(d3.format(",")));
+    svg
+      .append("text")
+      .attr("class", "strong")
+      .attr("transform", "rotate(-90)")
+      .attr("x", -(margin.top + (height - margin.bottom)) / 2)
+      .attr("y", 16)
+      .attr("text-anchor", "middle")
+      .text("Public repositories");
+    svg
+      .append("text")
+      .attr("class", "strong")
+      .attr("text-anchor", "middle")
+      .attr("transform", "translate(" + (width - 18) + "," + ((margin.top + height - margin.bottom) / 2) + ") rotate(90)")
+      .text("Contributions");
+    svg.append("path").attr("d", area(months)).attr("fill", "url(#contribution-fade)");
+    svg.append("path").attr("d", line(months)).attr("fill", "none").attr("stroke", "var(--mark)").attr("stroke-width", 1.6);
+    var rule = svg.append("line").attr("class", "grid-line").attr("y1", margin.top).attr("y2", height - margin.bottom).attr("visibility", "hidden");
+    svg
+      .append("rect")
+      .attr("x", margin.left)
+      .attr("y", margin.top)
+      .attr("width", width - margin.left - margin.right)
+      .attr("height", height - margin.top - margin.bottom)
+      .attr("fill", "transparent")
+      .on("mousemove", function (event) {
+        var pointer = d3.pointer(event);
+        var nearest = months.reduce(function (best, month) {
+          var distance = Math.abs(x(month.key) - pointer[0]);
+          return !best || distance < best.distance ? { month: month, distance: distance } : best;
+        }, null);
+        rule.attr("visibility", "visible").attr("x1", x(nearest.month.key)).attr("x2", x(nearest.month.key));
+        caption.show(nearest.month.label + " · " + number(nearest.month.cumulative) + " cumulative public repositories · " + number(nearest.month.contributions) + " contributions.");
+      })
+      .on("mouseleave", function () {
+        rule.attr("visibility", "hidden");
+        caption.reset();
       });
-    }
-    return MONTHS.map(function (month, index) {
-      var key = String(range) + "-" + String(index + 1).padStart(2, "0");
-      var count = owned.filter(function (repo) { return repo.createdAt.slice(0, 7) === key; }).length;
-      return {
-        axis: month,
-        label: month + " " + range,
-        total: count,
-        parts: [{ count: count, className: "bar" }],
-      };
-    });
-  }
-
-  function renderLanguages(repositories) {
-    var counts = {};
-    repositories.forEach(function (repo) {
-      if (repo.fork || !repo.language) return;
-      counts[repo.language] = (counts[repo.language] || 0) + 1;
-    });
-    var entries = Object.keys(counts)
-      .map(function (name) { return { name: name, count: counts[name] }; })
-      .sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
-    var max = entries.reduce(function (highest, entry) { return Math.max(highest, entry.count); }, 0);
-    languages.replaceChildren();
-    entries.forEach(function (entry) {
-      var item = document.createElement("li");
-      item.className = "lang-row";
-      var name = document.createElement("span");
-      name.textContent = entry.name;
-      var track = document.createElement("span");
-      track.className = "lang-track";
-      var fill = document.createElement("span");
-      fill.className = "lang-fill";
-      fill.style.width = max ? (entry.count / max) * 100 + "%" : "0";
-      track.appendChild(fill);
-      var count = document.createElement("span");
-      count.className = "lang-count";
-      count.textContent = formatNumber(entry.count);
-      item.append(name, track, count);
-      languages.appendChild(item);
-    });
-  }
-
-  function renderAccount(data) {
-    var stars = data.repositories.reduce(function (sum, repo) { return sum + repo.stars; }, 0);
-    accountMetrics.replaceChildren();
-    [
-      { value: stars, label: "Stars" },
-      { value: data.followers, label: "Followers" },
-      { value: data.following, label: "Following" },
-    ].forEach(function (item) {
-      var block = document.createElement("div");
-      block.className = "metric";
-      var value = document.createElement("div");
-      value.className = "metric-value";
-      value.textContent = formatNumber(item.value);
-      var label = document.createElement("div");
-      label.className = "metric-label";
-      label.textContent = item.label;
-      block.append(value, label);
-      accountMetrics.appendChild(block);
-    });
-  }
-
-  function valueCaption(item) {
-    return item.label + " · " + formatNumber(item.total);
-  }
-
-  function selectRange(range) {
-    state.range = range;
-    var data = state.data;
-    Array.prototype.forEach.call(ranges.querySelectorAll("button"), function (button) {
-      button.setAttribute("aria-pressed", String(button.dataset.range === String(range)));
-    });
-    var selectedYear = range === "all" ? null : range;
-
-    drawChart("contribution-chart", monthItems(data.days, range), {
-      readout: "contribution-readout",
-      width: 800,
-      height: 220,
-      caption: valueCaption,
-    });
-
-    drawChart("mix-chart", data.years.map(function (year) {
-      var publicCount = Math.max(year.contributions - year.privateContributions, 0);
-      return {
-        axis: String(year.year),
-        label: String(year.year),
-        total: year.contributions,
-        publicCount: publicCount,
-        privateCount: year.privateContributions,
-        parts: [
-          { count: publicCount, className: "bar" },
-          { count: year.privateContributions, className: "bar bar-private" },
-        ],
-      };
-    }), {
-      readout: "mix-readout",
-      width: 800,
-      height: 180,
-      caption: function (item) {
-        return item.label + " · " + formatNumber(item.publicCount) + " + " + formatNumber(item.privateCount);
-      },
-      dim: function (item) { return selectedYear !== null && item.label !== String(selectedYear); },
-      prefer: function (item) { return selectedYear !== null && item.label === String(selectedYear); },
-    });
-
-    drawChart("commit-chart", data.years.map(function (year) {
-      return {
-        axis: String(year.year),
-        label: String(year.year),
-        total: year.commits,
-        parts: [{ count: year.commits, className: "bar" }],
-      };
-    }), {
-      readout: "commit-readout",
-      width: 320,
-      height: 180,
-      caption: valueCaption,
-      dim: function (item) { return selectedYear !== null && item.label !== String(selectedYear); },
-      prefer: function (item) { return selectedYear !== null && item.label === String(selectedYear); },
-    });
-
-    drawChart("pull-chart", data.years.map(function (year) {
-      return {
-        axis: String(year.year),
-        label: String(year.year),
-        total: year.pullRequests,
-        parts: [{ count: year.pullRequests, className: "bar" }],
-      };
-    }), {
-      readout: "pull-readout",
-      width: 320,
-      height: 180,
-      caption: valueCaption,
-      dim: function (item) { return selectedYear !== null && item.label !== String(selectedYear); },
-      prefer: function (item) { return selectedYear !== null && item.label === String(selectedYear); },
-    });
-
-    drawChart("repo-chart", repositoryItems(data.repositories, range, data.years), {
-      readout: "repo-readout",
-      width: 480,
-      height: 180,
-      caption: valueCaption,
-    });
   }
 
   function render(data) {
     state.data = data;
+    drawActivity(data);
+    drawAreas(data);
+    var years = data.years.map(function (year) { return year.year; });
     ranges.replaceChildren();
-    [{ id: "all", label: "All" }].concat(data.years.slice().reverse().map(function (year) {
-      return { id: String(year.year), label: String(year.year) };
+    [{ id: "all", label: "All" }].concat(years.slice().reverse().map(function (year) {
+      return { id: String(year), label: String(year) };
     })).forEach(function (item) {
       var button = document.createElement("button");
       button.type = "button";
-      button.dataset.range = item.id;
       button.textContent = item.label;
-      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-pressed", String((item.id === "all" && state.range === "all") || Number(item.id) === state.range));
       button.addEventListener("click", function () {
-        selectRange(item.id === "all" ? "all" : Number(item.id));
+        state.range = item.id === "all" ? "all" : Number(item.id);
+        Array.prototype.forEach.call(ranges.children, function (child) {
+          child.setAttribute("aria-pressed", String(child === button));
+        });
+        drawGrowth(data);
       });
       ranges.appendChild(button);
     });
-    renderAccount(data);
-    renderLanguages(data.repositories);
-    selectRange("all");
+    drawGrowth(data);
   }
 
-  fetch("data/github.json")
-    .then(function (response) {
-      if (!response.ok) throw new Error("missing");
-      return response.json();
-    })
-    .then(render)
-    .catch(function () {
-      status.hidden = false;
-      status.textContent = "GitHub statistics could not be loaded.";
-    });
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      if (state.data) {
+        drawActivity(state.data);
+        drawAreas(state.data);
+        drawGrowth(state.data);
+      }
+    }, 150);
+  });
+
+  if (!window.d3) {
+    status.hidden = false;
+    status.textContent = "The chart library did not load.";
+  } else {
+    fetch("data/github.json")
+      .then(function (response) {
+        if (!response.ok) throw new Error("missing");
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data.work) throw new Error("missing work");
+        render(data);
+      })
+      .catch(function () {
+        status.hidden = false;
+        status.textContent = "GitHub statistics could not be loaded.";
+      });
+  }
 })();

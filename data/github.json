@@ -3,7 +3,7 @@
   "name": "Juan",
   "url": "https://github.com/6namdang",
   "createdAt": "2023-01-18T15:46:41Z",
-  "generatedAt": "2026-12-01T07:29:27Z",
+  "generatedAt": "2026-12-01T07:56:36Z",
   "followers": 4,
   "following": 6,
   "organizations": [
@@ -64,8 +64,8 @@
     },
     {
       "year": 2026,
-      "contributions": 490,
-      "commits": 169,
+      "contributions": 491,
+      "commits": 170,
       "pullRequests": 9,
       "reviews": 0,
       "issues": 0,
@@ -5797,7 +5797,7 @@
     },
     {
       "date": "2026-12-01",
-      "count": 20
+      "count": 21
     }
   ],
   "repositories": [
@@ -5810,7 +5810,7 @@
       "forks": 0,
       "language": "HTML",
       "createdAt": "2026-12-01T05:50:41Z",
-      "pushedAt": "2026-12-01T07:23:41Z",
+      "pushedAt": "2026-12-01T07:29:31Z",
       "languages": [
         {
           "name": "HTML",
@@ -7388,5 +7388,821 @@
       "name": "Makefile",
       "bytes": 458
     }
-  ]
+  ],
+  "work": {
+    "totals": {
+      "commits": 1226,
+      "pullRequests": 76,
+      "reviews": 30,
+      "issues": 13
+    },
+    "repositories": [
+      {
+        "name": "6namdang/MedicalLLM-Finetuning",
+        "private": true,
+        "url": null,
+        "commits": 807,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Machine learning",
+          "Health"
+        ]
+      },
+      {
+        "name": "KellisLab/FlyBase-scAI",
+        "private": true,
+        "url": null,
+        "commits": 77,
+        "pullRequests": 1,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computational biology"
+        ]
+      },
+      {
+        "name": "KellisLab/MantisAPI",
+        "private": true,
+        "url": null,
+        "commits": 19,
+        "pullRequests": 40,
+        "reviews": 8,
+        "issues": 2,
+        "areas": [
+          "Computational biology",
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "KellisLab/Mantis",
+        "private": true,
+        "url": null,
+        "commits": 13,
+        "pullRequests": 21,
+        "reviews": 21,
+        "issues": 8,
+        "areas": [
+          "Computational biology"
+        ]
+      },
+      {
+        "name": "6namdang/dockshift",
+        "private": false,
+        "url": "https://github.com/6namdang/dockshift",
+        "commits": 28,
+        "pullRequests": 1,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/opencv-heart-rate-detection",
+        "private": false,
+        "url": "https://github.com/6namdang/opencv-heart-rate-detection",
+        "commits": 21,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computer vision",
+          "Health"
+        ]
+      },
+      {
+        "name": "6namdang/hello-world",
+        "private": false,
+        "url": "https://github.com/6namdang/hello-world",
+        "commits": 19,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/ironCondor",
+        "private": false,
+        "url": "https://github.com/6namdang/ironCondor",
+        "commits": 19,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Finance"
+        ]
+      },
+      {
+        "name": "6namdang/chart-hub",
+        "private": true,
+        "url": null,
+        "commits": 14,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/connectomes-assignment",
+        "private": false,
+        "url": "https://github.com/6namdang/connectomes-assignment",
+        "commits": 12,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computational biology"
+        ]
+      },
+      {
+        "name": "KellisLab/MantisSeer",
+        "private": true,
+        "url": null,
+        "commits": 11,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computational biology"
+        ]
+      },
+      {
+        "name": "6namdang/distributed_programming",
+        "private": false,
+        "url": "https://github.com/6namdang/distributed_programming",
+        "commits": 9,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/ghostface",
+        "private": false,
+        "url": "https://github.com/6namdang/ghostface",
+        "commits": 3,
+        "pullRequests": 6,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/hecaia",
+        "private": true,
+        "url": null,
+        "commits": 7,
+        "pullRequests": 2,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/neosync",
+        "private": true,
+        "url": null,
+        "commits": 8,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/6namdang.github.io",
+        "private": false,
+        "url": "https://github.com/6namdang/6namdang.github.io",
+        "commits": 6,
+        "pullRequests": 1,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/6namdang",
+        "private": false,
+        "url": "https://github.com/6namdang/6namdang",
+        "commits": 6,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/EmotionRecognition",
+        "private": false,
+        "url": "https://github.com/6namdang/EmotionRecognition",
+        "commits": 6,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Machine learning",
+          "Computer vision"
+        ]
+      },
+      {
+        "name": "6namdang/FCD-Epilepsy-MRI",
+        "private": false,
+        "url": "https://github.com/6namdang/FCD-Epilepsy-MRI",
+        "commits": 6,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Health"
+        ]
+      },
+      {
+        "name": "6namdang/MNIST-Experiment-Manager",
+        "private": false,
+        "url": "https://github.com/6namdang/MNIST-Experiment-Manager",
+        "commits": 6,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Machine learning"
+        ]
+      },
+      {
+        "name": "6namdang/Resistrac",
+        "private": false,
+        "url": "https://github.com/6namdang/Resistrac",
+        "commits": 6,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Health"
+        ]
+      },
+      {
+        "name": "6namdang/advent-work-azure",
+        "private": false,
+        "url": "https://github.com/6namdang/advent-work-azure",
+        "commits": 6,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "6namdang/kiki",
+        "private": false,
+        "url": "https://github.com/6namdang/kiki",
+        "commits": 6,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computational biology"
+        ]
+      },
+      {
+        "name": "panhealth/demo-repository",
+        "private": true,
+        "url": null,
+        "commits": 3,
+        "pullRequests": 1,
+        "reviews": 0,
+        "issues": 2,
+        "areas": [
+          "Health"
+        ]
+      },
+      {
+        "name": "6namdang/MVC-students",
+        "private": false,
+        "url": "https://github.com/6namdang/MVC-students",
+        "commits": 5,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/cppsimplier",
+        "private": false,
+        "url": "https://github.com/6namdang/cppsimplier",
+        "commits": 5,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "hackglass/jeffatlas",
+        "private": false,
+        "url": "https://github.com/hackglass/jeffatlas",
+        "commits": 5,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/api",
+        "private": true,
+        "url": null,
+        "commits": 4,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "6namdang/emotionPose",
+        "private": false,
+        "url": "https://github.com/6namdang/emotionPose",
+        "commits": 4,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computer vision"
+        ]
+      },
+      {
+        "name": "6namdang/schedule-instability-index",
+        "private": false,
+        "url": "https://github.com/6namdang/schedule-instability-index",
+        "commits": 4,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/teiko-technical-take-home",
+        "private": false,
+        "url": "https://github.com/6namdang/teiko-technical-take-home",
+        "commits": 4,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/temple_run",
+        "private": false,
+        "url": "https://github.com/6namdang/temple_run",
+        "commits": 4,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computer vision"
+        ]
+      },
+      {
+        "name": "6namdang/LivesInErie",
+        "private": false,
+        "url": "https://github.com/6namdang/LivesInErie",
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "6namdang/aaa",
+        "private": false,
+        "url": "https://github.com/6namdang/aaa",
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/coffeefinder",
+        "private": true,
+        "url": null,
+        "commits": 2,
+        "pullRequests": 1,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/demo1",
+        "private": false,
+        "url": "https://github.com/6namdang/demo1",
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/foldforward",
+        "private": false,
+        "url": "https://github.com/6namdang/foldforward",
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computational biology"
+        ]
+      },
+      {
+        "name": "6namdang/interview-grader-frontend",
+        "private": true,
+        "url": null,
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "6namdang/ontology",
+        "private": true,
+        "url": null,
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/portfolio",
+        "private": false,
+        "url": "https://github.com/6namdang/portfolio",
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "AleenaI20/ResisTrack_backend",
+        "private": false,
+        "url": "https://github.com/AleenaI20/ResisTrack_backend",
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computational biology",
+          "Health",
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "Fidan222/Interview-Grader",
+        "private": false,
+        "url": "https://github.com/Fidan222/Interview-Grader",
+        "commits": 2,
+        "pullRequests": 1,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "Gannon-University-CIS/hw2-crud-http-endpoints-6namdang",
+        "private": true,
+        "url": null,
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 1,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "KellisLab/scHades",
+        "private": true,
+        "url": null,
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computational biology"
+        ]
+      },
+      {
+        "name": "nolanvild/Mindful_Makers_13",
+        "private": false,
+        "url": "https://github.com/nolanvild/Mindful_Makers_13",
+        "commits": 3,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/CareerCloset-API",
+        "private": true,
+        "url": null,
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "6namdang/Focal-Cortical-Dysplasia-Classification-in-Drug-Resistant-Epilepsy",
+        "private": false,
+        "url": "https://github.com/6namdang/Focal-Cortical-Dysplasia-Classification-in-Drug-Resistant-Epilepsy",
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Machine learning",
+          "Health"
+        ]
+      },
+      {
+        "name": "6namdang/LLM-as-a-Court",
+        "private": true,
+        "url": null,
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Machine learning"
+        ]
+      },
+      {
+        "name": "6namdang/anomaly-detection",
+        "private": false,
+        "url": "https://github.com/6namdang/anomaly-detection",
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Machine learning"
+        ]
+      },
+      {
+        "name": "6namdang/blog",
+        "private": true,
+        "url": null,
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/demo2",
+        "private": false,
+        "url": "https://github.com/6namdang/demo2",
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/rice-leaf-disease",
+        "private": false,
+        "url": "https://github.com/6namdang/rice-leaf-disease",
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Health"
+        ]
+      },
+      {
+        "name": "6namdang/tindog",
+        "private": false,
+        "url": "https://github.com/6namdang/tindog",
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "Gannon-CIS/cis219-homework03-6namdang",
+        "private": true,
+        "url": null,
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "ThomasdeChillaz/OneClickToEat",
+        "private": false,
+        "url": "https://github.com/ThomasdeChillaz/OneClickToEat",
+        "commits": 2,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "seung-lab/cloud-volume",
+        "private": false,
+        "url": "https://github.com/seung-lab/cloud-volume",
+        "commits": 1,
+        "pullRequests": 1,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Computational biology"
+        ]
+      },
+      {
+        "name": "6namdang/AI-interview-grader",
+        "private": false,
+        "url": "https://github.com/6namdang/AI-interview-grader",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/alma-mater",
+        "private": true,
+        "url": null,
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/diseaseX",
+        "private": false,
+        "url": "https://github.com/6namdang/diseaseX",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Health"
+        ]
+      },
+      {
+        "name": "6namdang/ids-cicids2017",
+        "private": false,
+        "url": "https://github.com/6namdang/ids-cicids2017",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/learn-test-deploy",
+        "private": false,
+        "url": "https://github.com/6namdang/learn-test-deploy",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "6namdang/oneclicktoeat",
+        "private": false,
+        "url": "https://github.com/6namdang/oneclicktoeat",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/pacheco-lab",
+        "private": true,
+        "url": null,
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/resistrace",
+        "private": false,
+        "url": "https://github.com/6namdang/resistrace",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Health"
+        ]
+      },
+      {
+        "name": "6namdang/smolvlm",
+        "private": false,
+        "url": "https://github.com/6namdang/smolvlm",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/voice-extraction-analysis",
+        "private": false,
+        "url": "https://github.com/6namdang/voice-extraction-analysis",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "6namdang/yfinance-data",
+        "private": false,
+        "url": "https://github.com/6namdang/yfinance-data",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": [
+          "Finance",
+          "Software engineering"
+        ]
+      },
+      {
+        "name": "ANIS151993/intelligent-firewall",
+        "private": false,
+        "url": "https://github.com/ANIS151993/intelligent-firewall",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "ControlNet/emolysis",
+        "private": false,
+        "url": "https://github.com/ControlNet/emolysis",
+        "commits": 0,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 1,
+        "areas": [
+          "Computer vision"
+        ]
+      },
+      {
+        "name": "GannonCIS/homework1-learninggit",
+        "private": false,
+        "url": "https://github.com/GannonCIS/homework1-learninggit",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "QuangPhuLy7227/MMSCompetition2025",
+        "private": false,
+        "url": "https://github.com/QuangPhuLy7227/MMSCompetition2025",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "SaiNel7/trust-highway",
+        "private": false,
+        "url": "https://github.com/SaiNel7/trust-highway",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      },
+      {
+        "name": "back2sqr1/zeroclaw-music",
+        "private": false,
+        "url": "https://github.com/back2sqr1/zeroclaw-music",
+        "commits": 1,
+        "pullRequests": 0,
+        "reviews": 0,
+        "issues": 0,
+        "areas": []
+      }
+    ]
+  }
 }

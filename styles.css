@@ -9,6 +9,10 @@
   --header-height: 3.5rem;
   --page-width: 72rem;
   --page-pad: clamp(1.25rem, 4vw, 2rem);
+  --mark: #1b1d20;
+  --mark-2: #3e5c78;
+  --mark-3: #8d6b4a;
+  --mark-4: #5c6b66;
 }
 
 :root[data-theme="dark"] {
@@ -19,6 +23,10 @@
   --line: #2c2f35;
   --track: #ececee;
   --thumb: #101114;
+  --mark: #ececee;
+  --mark-2: #9ec0dc;
+  --mark-3: #e0c09a;
+  --mark-4: #b7c4bf;
 }
 
 * {
@@ -393,6 +401,112 @@ body {
 .dash-status {
   margin: 0.75rem 0 0;
   color: var(--muted);
+}
+
+.figure {
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.panel-label {
+  margin: 0 0 0.2rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+}
+
+.figure h2 {
+  margin: 0;
+}
+
+.activity-layout {
+  display: grid;
+  gap: 1.25rem 2rem;
+  align-items: center;
+}
+
+.figure-plot {
+  position: relative;
+  min-width: 0;
+}
+
+.figure-plot-scroll {
+  overflow-x: auto;
+}
+
+.radar-plot,
+#growth-chart {
+  overflow-x: auto;
+}
+
+.radar-plot {
+  display: flex;
+  justify-content: safe center;
+}
+
+.figure-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.figure-plot-scroll .figure-svg,
+.radar-plot .figure-svg,
+#growth-chart .figure-svg {
+  max-width: none;
+  flex-shrink: 0;
+}
+
+.figure-svg text {
+  fill: var(--muted);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+}
+
+.figure-svg text.strong {
+  fill: var(--fg);
+}
+
+.figure-svg .axis line,
+.figure-svg .axis path,
+.figure-svg .grid-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.caption {
+  max-width: 46rem;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.975rem;
+  line-height: 1.55;
+}
+
+.swatch-line,
+.swatch-area {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  vertical-align: 0.05em;
+}
+
+.swatch-line {
+  height: 0;
+  border-top: 2px solid var(--mark);
+}
+
+.swatch-area {
+  background: var(--mark-2);
+  opacity: 0.45;
+}
+
+@media (min-width: 840px) {
+  .activity-layout {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
 }
 
 .section-head {
