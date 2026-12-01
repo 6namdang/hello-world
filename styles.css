@@ -235,6 +235,16 @@ body {
   color: var(--muted);
 }
 
+.entry p.interests {
+  margin-top: 0.85rem;
+}
+
+.term {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
 .when {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
