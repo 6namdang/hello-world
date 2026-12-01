@@ -19,6 +19,10 @@ fi
 
 message="$1"
 
+if command -v python3 >/dev/null && command -v gh >/dev/null; then
+  python3 scripts/github_stats.py || echo "GitHub statistics were not refreshed." >&2
+fi
+
 git add -A
 if git diff --cached --quiet; then
   echo "No changes to commit. Pushing and deploying the current commit."

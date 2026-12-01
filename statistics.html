@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="GitHub statistics for Hoang Nam Dang: contributions, commits, languages, and public repositories since 2023."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Statistics — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#summary">Summary</a></li>
+            <li><a href="index.html#research">Research</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#education">Education</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="statistics.html" aria-current="page">Statistics</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap dash">
+        <h1>Statistics</h1>
+        <p class="lede" id="dash-lede">GitHub activity is loading.</p>
+
+        <section class="section" aria-labelledby="activity-title">
+          <div class="section-head">
+            <h2 id="activity-title">Activity</h2>
+            <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
+          </div>
+          <div class="metric-grid" id="activity-metrics"></div>
+          <div class="chart-scroll">
+            <svg class="chart" id="chart" role="img" aria-labelledby="activity-title readout" viewBox="0 0 800 220"></svg>
+          </div>
+          <p class="readout" id="readout" aria-live="polite"></p>
+        </section>
+
+        <section class="section" aria-labelledby="account-title">
+          <h2 id="account-title">Account</h2>
+          <div class="metric-grid account" id="account-metrics"></div>
+          <p class="org-line" id="orgs"></p>
+        </section>
+
+        <section class="section" aria-labelledby="languages-title">
+          <h2 id="languages-title">Languages</h2>
+          <p class="section-note" id="language-note"></p>
+          <ol class="lang-list" id="languages"></ol>
+        </section>
+
+        <section class="section" id="repositories" aria-labelledby="repositories-title">
+          <div class="section-head">
+            <h2 id="repositories-title">Repositories</h2>
+          </div>
+          <div class="repo-tools">
+            <p class="section-note" id="repo-count"></p>
+            <input class="repo-filter" id="repo-filter" type="search" placeholder="Name or language" aria-label="Filter repositories" />
+          </div>
+          <div class="table-scroll">
+            <table class="repo-table">
+              <thead>
+                <tr id="repo-head"></tr>
+              </thead>
+              <tbody id="repo-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+    <script src="statistics.js"></script>
+  </body>
+</html>
