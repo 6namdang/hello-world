@@ -180,7 +180,28 @@ body {
 }
 
 .intro {
+  display: grid;
+  align-items: center;
+  gap: 1.75rem 3rem;
   padding: 4.25rem 0 3.25rem;
+}
+
+.attractor {
+  display: block;
+  width: min(11.5rem, 46vw);
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: end;
+}
+
+@media (min-width: 560px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
+  }
+
+  .attractor {
+    width: 100%;
+  }
 }
 
 .intro h1 {
@@ -305,6 +326,10 @@ body {
 }
 
 @media (min-width: 840px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) 16.5rem;
+  }
+
   .nav-toggle {
     display: none;
   }
