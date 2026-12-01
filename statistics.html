@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="GitHub work for Hoang Nam Dang: where contributions went, which fields they cover, and how the public repositories grew."
+      content="GitHub work for Hoang Nam Dang: daily rhythm, where the work went, the fields it spans, and how the research focus moved over time."
     />
     <meta name="theme-color" id="theme-color" content="#101114" />
     <title>Statistics — Hoang Nam Dang</title>
@@ -71,50 +71,102 @@
 
     <main id="top">
       <div class="wrap dash">
-        <div class="section-head">
-          <h1>Statistics</h1>
-        </div>
+        <h1>Statistics</h1>
+        <p class="lede dash-lede" id="dash-lede"></p>
         <p class="dash-status" id="dash-status" hidden></p>
+        <dl class="key-figures" id="key-figures"></dl>
 
-        <section class="figure" aria-labelledby="activity-title">
-          <div class="section-head">
-            <div>
+        <div class="part" id="overall">
+          <h2 class="part-title">Overall</h2>
+          <section class="figure" id="fig-calendar" aria-labelledby="calendar-title">
+            <div class="figure-head">
               <p class="panel-label">A</p>
-              <h2 id="activity-title">Activity</h2>
+              <h3 id="calendar-title">Daily rhythm</h3>
             </div>
-          </div>
-          <div class="activity-layout">
-            <div class="figure-plot" id="activity-ring"></div>
-            <div class="figure-plot figure-plot-scroll" id="activity-bars"></div>
-          </div>
-          <p class="caption" id="activity-caption"></p>
-        </section>
-
-        <section class="figure" aria-labelledby="areas-title">
-          <div class="section-head">
-            <div>
+            <p class="legend" id="calendar-legend"></p>
+            <div class="calendar-layout">
+              <div class="figure-plot figure-plot-scroll" id="calendar"></div>
+              <div class="figure-plot" id="weekday"></div>
+            </div>
+          </section>
+          <section class="figure" id="fig-years" aria-labelledby="years-title">
+            <div class="figure-head">
               <p class="panel-label">B</p>
-              <h2 id="areas-title">Areas</h2>
+              <h3 id="years-title">Contributions by year</h3>
             </div>
-            <p class="legend" id="area-legend"></p>
-          </div>
-          <div class="figure-plot radar-plot" id="area-radar"></div>
-          <p class="caption" id="area-caption"></p>
-        </section>
+            <p class="legend" id="years-legend"></p>
+            <div class="figure-plot" id="years"></div>
+          </section>
+        </div>
 
-        <section class="figure" aria-labelledby="growth-title">
-          <div class="section-head">
-            <div>
+        <div class="part" id="depth">
+          <h2 class="part-title">Depth</h2>
+          <section class="figure" id="fig-repos" aria-labelledby="repos-title">
+            <div class="figure-head">
               <p class="panel-label">C</p>
-              <h2 id="growth-title">Growth</h2>
+              <h3 id="repos-title">Where the work went</h3>
             </div>
-            <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
-          </div>
-          <p class="legend" id="growth-legend"></p>
-          <div class="figure-plot" id="growth-chart"></div>
-          <p class="caption" id="growth-caption"></p>
-        </section>
+            <p class="legend" id="repos-legend"></p>
+            <div class="figure-plot" id="repos"></div>
+          </section>
+          <section class="figure" id="fig-collab" aria-labelledby="collab-title">
+            <div class="figure-head">
+              <p class="panel-label">D</p>
+              <h3 id="collab-title">Solo depth and team work</h3>
+            </div>
+            <p class="legend" id="collab-legend"></p>
+            <div class="figure-plot" id="collab"></div>
+          </section>
+        </div>
+
+        <div class="part" id="breadth">
+          <h2 class="part-title">Breadth</h2>
+          <section class="figure" id="fig-fields" aria-labelledby="fields-title">
+            <div class="figure-head">
+              <p class="panel-label">E</p>
+              <h3 id="fields-title">Fields each project touches</h3>
+            </div>
+            <div class="figure-plot figure-plot-scroll" id="fields"></div>
+          </section>
+          <section class="figure" id="fig-languages" aria-labelledby="languages-title">
+            <div class="figure-head">
+              <p class="panel-label">F</p>
+              <h3 id="languages-title">Languages</h3>
+            </div>
+            <p class="legend" id="languages-legend"></p>
+            <div class="figure-plot" id="languages"></div>
+          </section>
+        </div>
+
+        <div class="part" id="trajectory">
+          <h2 class="part-title">Research trajectory</h2>
+          <section class="figure" id="fig-focus" aria-labelledby="focus-title">
+            <div class="figure-head">
+              <p class="panel-label">G</p>
+              <h3 id="focus-title">Focus by quarter</h3>
+              <div class="ranges" id="focus-measure" role="group" aria-label="Measure"></div>
+            </div>
+            <p class="legend" id="focus-legend"></p>
+            <div class="figure-plot" id="focus"></div>
+          </section>
+          <section class="figure" id="fig-timeline" aria-labelledby="timeline-title">
+            <div class="figure-head">
+              <p class="panel-label">H</p>
+              <h3 id="timeline-title">Project timeline</h3>
+            </div>
+            <p class="legend" id="timeline-legend"></p>
+            <div class="figure-plot figure-plot-scroll" id="timeline"></div>
+          </section>
+          <section class="figure" id="fig-growth" aria-labelledby="growth-title">
+            <div class="figure-head">
+              <p class="panel-label">I</p>
+              <h3 id="growth-title">Public repositories</h3>
+            </div>
+            <div class="figure-plot" id="growth"></div>
+          </section>
+        </div>
       </div>
+      <div class="tooltip" id="tooltip" role="status" hidden></div>
     </main>
 
     <footer class="site-footer">
@@ -127,7 +179,7 @@
         </p>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script src="site.js"></script>
     <script src="statistics.js"></script>
   </body>

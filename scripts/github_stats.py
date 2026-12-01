@@ -252,21 +252,27 @@ def slim_payload(endpoint, payload):
             repository = item.get("repository") or {}
             items.append(
                 {
+                    "date": ((item.get("commit") or {}).get("author") or {}).get("date", "")[:10],
                     "repository": {
                         "full_name": repository.get("full_name") or "",
                         "private": repository.get("private"),
                         "html_url": repository.get("html_url"),
                         "description": repository.get("description") or "",
-                    }
+                    },
                 }
             )
         else:
-            items.append({"repository_url": item.get("repository_url") or ""})
+            items.append(
+                {
+                    "date": (item.get("created_at") or "")[:10],
+                    "repository_url": item.get("repository_url") or "",
+                }
+            )
     return {"total_count": payload.get("total_count") or 0, "items": items}
 
 
 def search_request(endpoint, query, page, per_page):
-    key = f"{endpoint}-{query}-p{page}-n{per_page}"
+    key = f"dated-{endpoint}-{query}-p{page}-n{per_page}"
     path = cache_file(key)
     if fresh(path):
         return json.loads(path.read_text(encoding="utf-8"))
@@ -394,6 +400,7 @@ def collect_work(descriptions, start, end):
                 "pullRequests": 0,
                 "reviews": 0,
                 "issues": 0,
+                "months": defaultdict(int),
             }
         elif private is not None and grouped[name]["private"] is None:
             grouped[name]["private"] = private
@@ -405,26 +412,19 @@ def collect_work(descriptions, start, end):
             found_descriptions[name] = description
         return grouped[name]
 
-    for item in commits:
-        repository = repository_of(item)
-        row = row_for(repository) if repository else None
-        if row:
-            row["commits"] += 1
-    for item in pull_requests:
-        repository = repository_of(item)
-        row = row_for(repository) if repository else None
-        if row:
-            row["pullRequests"] += 1
-    for item in reviews:
-        repository = repository_of(item)
-        row = row_for(repository) if repository else None
-        if row:
-            row["reviews"] += 1
-    for item in issues:
-        repository = repository_of(item)
-        row = row_for(repository) if repository else None
-        if row:
-            row["issues"] += 1
+    for kind, items in (
+        ("commits", commits),
+        ("pullRequests", pull_requests),
+        ("reviews", reviews),
+        ("issues", issues),
+    ):
+        for item in items:
+            repository = repository_of(item)
+            row = row_for(repository) if repository else None
+            if row:
+                row[kind] += 1
+                if item.get("date"):
+                    row["months"][item["date"][:7]] += 1
 
     unknown = [name for name, row in grouped.items() if row["private"] is None]
     if unknown:
@@ -442,6 +442,7 @@ def collect_work(descriptions, start, end):
         if row["private"]:
             row["url"] = None
         row["areas"] = areas_for(name, descriptions.get(name) or found_descriptions.get(name, ""))
+        row["months"] = {month: row["months"][month] for month in sorted(row["months"])}
         repositories.append(row)
     repositories.sort(
         key=lambda row: (

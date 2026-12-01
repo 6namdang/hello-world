@@ -3,7 +3,7 @@
   "name": "Juan",
   "url": "https://github.com/6namdang",
   "createdAt": "2023-01-18T15:46:41Z",
-  "generatedAt": "2026-12-01T07:56:36Z",
+  "generatedAt": "2026-12-01T15:50:44Z",
   "followers": 4,
   "following": 6,
   "organizations": [
@@ -64,8 +64,8 @@
     },
     {
       "year": 2026,
-      "contributions": 491,
-      "commits": 170,
+      "contributions": 492,
+      "commits": 171,
       "pullRequests": 9,
       "reviews": 0,
       "issues": 0,
@@ -5797,7 +5797,7 @@
     },
     {
       "date": "2026-12-01",
-      "count": 21
+      "count": 22
     }
   ],
   "repositories": [
@@ -5808,25 +5808,29 @@
       "fork": false,
       "stars": 0,
       "forks": 0,
-      "language": "HTML",
+      "language": "JavaScript",
       "createdAt": "2026-12-01T05:50:41Z",
-      "pushedAt": "2026-12-01T07:29:31Z",
+      "pushedAt": "2026-12-01T07:59:38Z",
       "languages": [
         {
+          "name": "JavaScript",
+          "bytes": 28697
+        },
+        {
+          "name": "Python",
+          "bytes": 18949
+        },
+        {
           "name": "HTML",
-          "bytes": 6957
+          "bytes": 11846
         },
         {
           "name": "CSS",
-          "bytes": 6182
-        },
-        {
-          "name": "JavaScript",
-          "bytes": 6173
+          "bytes": 11748
         },
         {
           "name": "Shell",
-          "bytes": 726
+          "bytes": 883
         }
       ]
     },
@@ -7282,7 +7286,7 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 78603380
+      "bytes": 78622329
     },
     {
       "name": "Jupyter Notebook",
@@ -7302,7 +7306,7 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 828852
+      "bytes": 851376
     },
     {
       "name": "Cuda",
@@ -7322,15 +7326,15 @@
     },
     {
       "name": "CSS",
-      "bytes": 193435
+      "bytes": 199001
     },
     {
       "name": "HTML",
-      "bytes": 159393
+      "bytes": 164282
     },
     {
       "name": "Shell",
-      "bytes": 132534
+      "bytes": 132691
     },
     {
       "name": "Cython",
@@ -7391,7 +7395,7 @@
   ],
   "work": {
     "totals": {
-      "commits": 1226,
+      "commits": 1227,
       "pullRequests": 76,
       "reviews": 30,
       "issues": 13
@@ -7405,6 +7409,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-11": 6,
+          "2025-03": 801
+        },
         "areas": [
           "Machine learning",
           "Health"
@@ -7418,6 +7426,12 @@
         "pullRequests": 1,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-08": 30,
+          "2026-09": 16,
+          "2026-10": 9,
+          "2026-11": 23
+        },
         "areas": [
           "Computational biology"
         ]
@@ -7430,6 +7444,14 @@
         "pullRequests": 40,
         "reviews": 8,
         "issues": 2,
+        "months": {
+          "2026-05": 2,
+          "2026-06": 2,
+          "2026-07": 13,
+          "2026-08": 45,
+          "2026-09": 2,
+          "2026-10": 5
+        },
         "areas": [
           "Computational biology",
           "Software engineering"
@@ -7443,6 +7465,15 @@
         "pullRequests": 21,
         "reviews": 21,
         "issues": 8,
+        "months": {
+          "2026-03": 1,
+          "2026-04": 6,
+          "2026-05": 2,
+          "2026-06": 2,
+          "2026-07": 24,
+          "2026-08": 27,
+          "2026-11": 1
+        },
         "areas": [
           "Computational biology"
         ]
@@ -7455,6 +7486,10 @@
         "pullRequests": 1,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-10": 20,
+          "2026-11": 9
+        },
         "areas": []
       },
       {
@@ -7465,6 +7500,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-11": 20,
+          "2025-08": 1
+        },
         "areas": [
           "Computer vision",
           "Health"
@@ -7474,10 +7513,13 @@
         "name": "6namdang/hello-world",
         "private": false,
         "url": "https://github.com/6namdang/hello-world",
-        "commits": 19,
+        "commits": 20,
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-12": 20
+        },
         "areas": []
       },
       {
@@ -7488,6 +7530,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-11": 18,
+          "2024-12": 1
+        },
         "areas": [
           "Finance"
         ]
@@ -7500,6 +7546,11 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-09": 2,
+          "2026-10": 9,
+          "2026-11": 3
+        },
         "areas": []
       },
       {
@@ -7510,6 +7561,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-09": 12
+        },
         "areas": [
           "Computational biology"
         ]
@@ -7522,6 +7576,11 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-04": 1,
+          "2026-06": 2,
+          "2026-07": 8
+        },
         "areas": [
           "Computational biology"
         ]
@@ -7534,6 +7593,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-02": 5,
+          "2025-03": 4
+        },
         "areas": []
       },
       {
@@ -7544,6 +7607,9 @@
         "pullRequests": 6,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-10": 9
+        },
         "areas": []
       },
       {
@@ -7554,6 +7620,9 @@
         "pullRequests": 2,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-06": 9
+        },
         "areas": []
       },
       {
@@ -7564,6 +7633,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-11": 8
+        },
         "areas": []
       },
       {
@@ -7574,6 +7646,9 @@
         "pullRequests": 1,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-11": 7
+        },
         "areas": []
       },
       {
@@ -7584,6 +7659,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-11": 6
+        },
         "areas": []
       },
       {
@@ -7594,6 +7672,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-09": 6
+        },
         "areas": [
           "Machine learning",
           "Computer vision"
@@ -7607,6 +7688,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-07": 6
+        },
         "areas": [
           "Health"
         ]
@@ -7619,6 +7703,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-03": 6
+        },
         "areas": [
           "Machine learning"
         ]
@@ -7631,6 +7718,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-07": 6
+        },
         "areas": [
           "Health"
         ]
@@ -7643,6 +7733,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-02": 6
+        },
         "areas": [
           "Software engineering"
         ]
@@ -7655,6 +7748,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-06": 6
+        },
         "areas": [
           "Computational biology"
         ]
@@ -7667,6 +7763,9 @@
         "pullRequests": 1,
         "reviews": 0,
         "issues": 2,
+        "months": {
+          "2025-09": 6
+        },
         "areas": [
           "Health"
         ]
@@ -7679,6 +7778,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-10": 2,
+          "2024-11": 3
+        },
         "areas": []
       },
       {
@@ -7689,6 +7792,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-12": 5
+        },
         "areas": []
       },
       {
@@ -7699,6 +7805,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-09": 5
+        },
         "areas": []
       },
       {
@@ -7709,6 +7818,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-06": 4
+        },
         "areas": [
           "Software engineering"
         ]
@@ -7721,6 +7833,11 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-09": 2,
+          "2024-10": 1,
+          "2024-11": 1
+        },
         "areas": [
           "Computer vision"
         ]
@@ -7733,6 +7850,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-12": 4
+        },
         "areas": []
       },
       {
@@ -7743,6 +7863,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-10": 4
+        },
         "areas": []
       },
       {
@@ -7753,6 +7876,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-11": 4
+        },
         "areas": [
           "Computer vision"
         ]
@@ -7765,6 +7891,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-03": 3
+        },
         "areas": [
           "Software engineering"
         ]
@@ -7777,6 +7906,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-07": 3
+        },
         "areas": []
       },
       {
@@ -7787,6 +7919,9 @@
         "pullRequests": 1,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-10": 3
+        },
         "areas": []
       },
       {
@@ -7797,6 +7932,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-08": 3
+        },
         "areas": []
       },
       {
@@ -7807,6 +7945,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-07": 2,
+          "2026-10": 1
+        },
         "areas": [
           "Computational biology"
         ]
@@ -7819,6 +7961,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-04": 2,
+          "2025-05": 1
+        },
         "areas": [
           "Software engineering"
         ]
@@ -7831,6 +7977,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-07": 3
+        },
         "areas": []
       },
       {
@@ -7841,6 +7990,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-08": 1,
+          "2025-09": 2
+        },
         "areas": []
       },
       {
@@ -7851,6 +8004,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-07": 3
+        },
         "areas": [
           "Computational biology",
           "Health",
@@ -7865,6 +8021,10 @@
         "pullRequests": 1,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-10": 2,
+          "2024-11": 1
+        },
         "areas": []
       },
       {
@@ -7875,6 +8035,9 @@
         "pullRequests": 0,
         "reviews": 1,
         "issues": 0,
+        "months": {
+          "2023-09": 3
+        },
         "areas": []
       },
       {
@@ -7885,6 +8048,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-11": 3
+        },
         "areas": [
           "Computational biology"
         ]
@@ -7897,6 +8063,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-06": 3
+        },
         "areas": []
       },
       {
@@ -7907,6 +8076,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-04": 2
+        },
         "areas": [
           "Software engineering"
         ]
@@ -7919,6 +8091,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-07": 2
+        },
         "areas": [
           "Machine learning",
           "Health"
@@ -7932,6 +8107,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-01": 2
+        },
         "areas": [
           "Machine learning"
         ]
@@ -7944,6 +8122,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-01": 2
+        },
         "areas": [
           "Machine learning"
         ]
@@ -7956,6 +8137,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-08": 2
+        },
         "areas": []
       },
       {
@@ -7966,6 +8150,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-08": 2
+        },
         "areas": []
       },
       {
@@ -7976,6 +8163,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-03": 2
+        },
         "areas": [
           "Health"
         ]
@@ -7988,6 +8178,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-04": 2
+        },
         "areas": []
       },
       {
@@ -7998,6 +8191,10 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2023-03": 1,
+          "2023-04": 1
+        },
         "areas": []
       },
       {
@@ -8008,6 +8205,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-08": 2
+        },
         "areas": []
       },
       {
@@ -8018,6 +8218,9 @@
         "pullRequests": 1,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-09": 2
+        },
         "areas": [
           "Computational biology"
         ]
@@ -8030,6 +8233,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-05": 1
+        },
         "areas": []
       },
       {
@@ -8040,6 +8246,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-10": 1
+        },
         "areas": []
       },
       {
@@ -8050,6 +8259,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-04": 1
+        },
         "areas": [
           "Health"
         ]
@@ -8062,6 +8274,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-04": 1
+        },
         "areas": []
       },
       {
@@ -8072,6 +8287,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-09": 1
+        },
         "areas": [
           "Software engineering"
         ]
@@ -8084,6 +8302,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-08": 1
+        },
         "areas": []
       },
       {
@@ -8094,6 +8315,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-09": 1
+        },
         "areas": []
       },
       {
@@ -8104,6 +8328,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-07": 1
+        },
         "areas": [
           "Health"
         ]
@@ -8116,6 +8343,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-05": 1
+        },
         "areas": []
       },
       {
@@ -8126,6 +8356,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-05": 1
+        },
         "areas": []
       },
       {
@@ -8136,6 +8369,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-03": 1
+        },
         "areas": [
           "Finance",
           "Software engineering"
@@ -8149,6 +8385,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2025-04": 1
+        },
         "areas": []
       },
       {
@@ -8159,6 +8398,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 1,
+        "months": {
+          "2025-02": 1
+        },
         "areas": [
           "Computer vision"
         ]
@@ -8171,6 +8413,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2023-09": 1
+        },
         "areas": []
       },
       {
@@ -8181,6 +8426,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2024-11": 1
+        },
         "areas": []
       },
       {
@@ -8191,6 +8439,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-09": 1
+        },
         "areas": []
       },
       {
@@ -8201,6 +8452,9 @@
         "pullRequests": 0,
         "reviews": 0,
         "issues": 0,
+        "months": {
+          "2026-06": 1
+        },
         "areas": []
       }
     ]
