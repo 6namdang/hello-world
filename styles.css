@@ -122,14 +122,23 @@ body {
   list-style: none;
 }
 
-.site-nav a {
+.site-nav a,
+.site-nav button {
   display: block;
+  width: 100%;
   padding: 0.7rem var(--page-pad);
+  border: 0;
+  background: transparent;
   color: var(--muted);
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .site-nav a:hover,
+.site-nav button:hover,
 .site-nav a[aria-current="true"] {
   color: var(--fg);
 }
@@ -361,7 +370,9 @@ body {
     padding: 0;
   }
 
-  .site-nav a {
+  .site-nav a,
+  .site-nav button {
+    width: auto;
     padding: 0.4rem 0.7rem;
   }
 }
@@ -372,6 +383,7 @@ body {
   .theme-switch-track,
   .theme-switch-thumb,
   .site-nav a,
+  .site-nav button,
   .text-button {
     transition:
       background-color 160ms ease,
