@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" id="theme-color" content="#0f1115" />
-    <title>Hello World</title>
+    <meta
+      name="description"
+      content="Hoang Nam Dang is a research assistant at the Kellis Lab, MIT CSAIL, and a research scholar at Harvard Medical School."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Hoang Nam Dang</title>
     <script>
       (function () {
         var theme = "dark";
@@ -18,143 +22,131 @@
         } catch (error) {}
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("theme-color");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#0f1115" : "#f6f6f3");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
       })();
     </script>
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #f6f6f3;
-        --fg: #141414;
-        --control: #ffffff;
-        --border: #e2e2dc;
-        --track: #d5d5cf;
-        --thumb: #ffffff;
-      }
-
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-        --bg: #0f1115;
-        --fg: #f4f4f5;
-        --control: #181b21;
-        --border: #2c313a;
-        --track: #f4f4f5;
-        --thumb: #0f1115;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        font-family: system-ui, sans-serif;
-        background: var(--bg);
-        color: var(--fg);
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(2.5rem, 8vw, 5rem);
-        font-weight: 560;
-        letter-spacing: -0.04em;
-      }
-
-      .theme-switch {
-        position: fixed;
-        top: 1rem;
-        right: 1rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        min-height: 2.75rem;
-        padding: 0.35rem 0.4rem 0.35rem 0.9rem;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        background: var(--control);
-        color: var(--fg);
-        font: inherit;
-        font-size: 0.875rem;
-        cursor: pointer;
-      }
-
-      .theme-switch:focus-visible {
-        outline: 2px solid var(--fg);
-        outline-offset: 3px;
-      }
-
-      .theme-switch-track {
-        position: relative;
-        width: 2.75rem;
-        height: 1.5rem;
-        border-radius: 999px;
-        background: var(--track);
-      }
-
-      .theme-switch-thumb {
-        position: absolute;
-        top: 2px;
-        left: 2px;
-        width: 1.25rem;
-        height: 1.25rem;
-        border-radius: 50%;
-        background: var(--thumb);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-      }
-
-      :root[data-theme="dark"] .theme-switch-thumb {
-        transform: translateX(1.25rem);
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        body,
-        .theme-switch,
-        .theme-switch-track,
-        .theme-switch-thumb {
-          transition:
-            background-color 160ms ease,
-            color 160ms ease,
-            border-color 160ms ease,
-            transform 160ms ease;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <button
-      type="button"
-      class="theme-switch"
-      id="theme-switch"
-      role="switch"
-      aria-checked="true"
-      aria-label="Dark mode"
-    >
-      Dark mode
-      <span class="theme-switch-track" aria-hidden="true">
-        <span class="theme-switch-thumb"></span>
-      </span>
-    </button>
-    <h1>Hello World</h1>
-    <script>
-      (function () {
-        var toggle = document.getElementById("theme-switch");
-        var meta = document.getElementById("theme-color");
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="#top">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-        function applyTheme(theme) {
-          document.documentElement.setAttribute("data-theme", theme);
-          toggle.setAttribute("aria-checked", String(theme === "dark"));
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#0f1115" : "#f6f6f3");
-        }
+    <main id="top">
+      <div class="wrap intro">
+        <h1>Research assistant at the Kellis Lab, MIT CSAIL.</h1>
+        <p class="lede">
+          Research scholar at Harvard Medical School, Spaulding Neuromodulation Center.
+          Cambridge, Massachusetts.
+        </p>
+      </div>
 
-        applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+      <section class="section" id="research" aria-labelledby="research-title">
+        <div class="wrap">
+          <h2 id="research-title">Research</h2>
+          <article class="entry">
+            <div>
+              <h3>Kellis Lab, MIT CSAIL</h3>
+              <p>Research assistant. Advisor: Manolis Kellis.</p>
+              <p>Mantis4Hospital and MantisFlybase for single&#8209;cell RNA sequencing.</p>
+            </div>
+            <p class="when">December 2025 — Present</p>
+          </article>
+          <article class="entry">
+            <div>
+              <h3>Spaulding Neuromodulation Center, Harvard Medical School</h3>
+              <p>Research scholar. Advisor: Kevin Pacheco-Barrios.</p>
+              <p>Valor and Integral, for longitudinal concussion research.</p>
+            </div>
+            <p class="when">March 2026 — Present</p>
+          </article>
+        </div>
+      </section>
 
-        toggle.addEventListener("click", function () {
-          var next = toggle.getAttribute("aria-checked") === "true" ? "light" : "dark";
-          try {
-            localStorage.setItem("theme", next);
-          } catch (error) {}
-          applyTheme(next);
-        });
-      })();
-    </script>
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="wrap">
+          <h2 id="projects-title">Projects</h2>
+          <article class="entry">
+            <div>
+              <h3>BurnX</h3>
+              <p>iOS application for burn monitoring and risk detection. First place, MIT GrandHack.</p>
+              <p><a href="https://github.com/6namdang/burnai">Repository</a></p>
+            </div>
+            <p class="when">2026</p>
+          </article>
+          <article class="entry">
+            <div>
+              <h3>FoldForward</h3>
+              <p>Agentic system for protein structure prediction. First place, HackNation AI.</p>
+              <p><a href="https://github.com/6namdang/foldforward">Repository</a></p>
+            </div>
+            <p class="when">2026</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">About</h2>
+          <article class="entry">
+            <div>
+              <h3>Gannon University</h3>
+              <p>B.S. in Computer Science. GPA 3.96 / 4.00.</p>
+            </div>
+            <p class="when">2021 — 2025</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact-line"><a href="mailto:hnd@mit.edu">hnd@mit.edu</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p>Cambridge, Massachusetts</p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
   </body>
 </html>
