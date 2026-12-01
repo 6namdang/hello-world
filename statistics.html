@@ -71,48 +71,72 @@
 
     <main id="top">
       <div class="wrap dash">
-        <h1>Statistics</h1>
-        <p class="lede" id="dash-lede">GitHub activity is loading.</p>
+        <div class="section-head">
+          <h1>Statistics</h1>
+          <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
+        </div>
+        <p class="dash-status" id="dash-status" hidden></p>
 
-        <section class="section" aria-labelledby="activity-title">
+        <section class="section" aria-labelledby="contributions-title">
           <div class="section-head">
-            <h2 id="activity-title">Activity</h2>
-            <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
+            <h2 id="contributions-title">Contributions</h2>
+            <p class="readout" id="contribution-readout" aria-live="polite"></p>
           </div>
-          <div class="metric-grid" id="activity-metrics"></div>
           <div class="chart-scroll">
-            <svg class="chart" id="chart" role="img" aria-labelledby="activity-title readout" viewBox="0 0 800 220"></svg>
+            <svg class="chart" id="contribution-chart" viewBox="0 0 800 220"></svg>
           </div>
-          <p class="readout" id="readout" aria-live="polite"></p>
         </section>
 
-        <section class="section" aria-labelledby="account-title">
-          <h2 id="account-title">Account</h2>
-          <div class="metric-grid account" id="account-metrics"></div>
-          <p class="org-line" id="orgs"></p>
-        </section>
-
-        <section class="section" aria-labelledby="languages-title">
-          <h2 id="languages-title">Languages</h2>
-          <p class="section-note" id="language-note"></p>
-          <ol class="lang-list" id="languages"></ol>
-        </section>
-
-        <section class="section" id="repositories" aria-labelledby="repositories-title">
+        <section class="section" aria-labelledby="mix-title">
           <div class="section-head">
-            <h2 id="repositories-title">Repositories</h2>
+            <h2 id="mix-title">Public and private</h2>
+            <p class="readout" id="mix-readout" aria-live="polite"></p>
           </div>
-          <div class="repo-tools">
-            <p class="section-note" id="repo-count"></p>
-            <input class="repo-filter" id="repo-filter" type="search" placeholder="Name or language" aria-label="Filter repositories" />
+          <p class="legend">
+            <span><span class="swatch"></span>Public</span>
+            <span><span class="swatch swatch-muted"></span>Private</span>
+          </p>
+          <svg class="chart chart-compact" id="mix-chart" viewBox="0 0 800 180"></svg>
+        </section>
+
+        <section class="section">
+          <div class="chart-grid three">
+            <div>
+              <div class="section-head">
+                <h2 id="commits-title">Commits</h2>
+                <p class="readout" id="commit-readout" aria-live="polite"></p>
+              </div>
+              <svg class="chart chart-compact" id="commit-chart" viewBox="0 0 320 180"></svg>
+            </div>
+            <div>
+              <div class="section-head">
+                <h2 id="pulls-title">Pull requests</h2>
+                <p class="readout" id="pull-readout" aria-live="polite"></p>
+              </div>
+              <svg class="chart chart-compact" id="pull-chart" viewBox="0 0 320 180"></svg>
+            </div>
+            <div>
+              <div class="section-head">
+                <h2 id="account-title">Account</h2>
+              </div>
+              <div class="metric-grid account" id="account-metrics"></div>
+            </div>
           </div>
-          <div class="table-scroll">
-            <table class="repo-table">
-              <thead>
-                <tr id="repo-head"></tr>
-              </thead>
-              <tbody id="repo-body"></tbody>
-            </table>
+        </section>
+
+        <section class="section">
+          <div class="chart-grid two">
+            <div>
+              <h2 id="languages-title">Languages</h2>
+              <ol class="lang-list" id="languages"></ol>
+            </div>
+            <div>
+              <div class="section-head">
+                <h2 id="repositories-title">Repositories</h2>
+                <p class="readout" id="repo-readout" aria-live="polite"></p>
+              </div>
+              <svg class="chart chart-compact" id="repo-chart" viewBox="0 0 480 180"></svg>
+            </div>
           </div>
         </section>
       </div>
