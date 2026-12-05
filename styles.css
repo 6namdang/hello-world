@@ -370,6 +370,12 @@ body {
   transform: translateX(-50%);
 }
 
+.timeline-item.is-past::after {
+  box-sizing: border-box;
+  border: 1.5px solid var(--muted);
+  background: var(--bg);
+}
+
 .timeline .when {
   margin: 0 0 0.2rem;
   text-align: left;
