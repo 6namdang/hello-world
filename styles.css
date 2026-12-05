@@ -787,3 +787,151 @@ body {
       transform 160ms ease;
   }
 }
+
+.portrait {
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 0 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.albums {
+  margin-top: 2rem;
+}
+
+.album {
+  display: grid;
+  gap: 1rem 2.5rem;
+  padding: 1.5rem 0 2.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.album-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.album-head p {
+  max-width: 34rem;
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+.shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.shot {
+  display: block;
+  flex: 1 1 100%;
+  background: var(--line);
+  cursor: zoom-in;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 560px) {
+  .shot {
+    flex: var(--ar) 1 calc(var(--ar) * 11rem);
+    max-width: calc(var(--ar) * 22rem);
+  }
+}
+
+@media (min-width: 840px) {
+  .album {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--page-pad);
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.viewer::backdrop {
+  background: var(--bg);
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+}
+
+.viewer-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer-actions {
+  display: flex;
+  gap: 0.15rem;
+  margin-right: -0.45rem;
+}
+
+.viewer-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  cursor: zoom-out;
+}
+
+.viewer-stage img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  cursor: default;
+}
+
+.viewer-caption {
+  min-height: 1.5rem;
+  margin: 0;
+  padding: 0.9rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shot img {
+    transition: opacity 160ms ease;
+  }
+}
+
+.shot:hover img {
+  opacity: 0.88;
+}

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Photos of Hoang Nam Dang with the Kellis Lab, hackathon teams, and earlier teams."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Photos — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#summary">Summary</a></li>
+            <li><a href="index.html#research">Research</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#education">Education</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="statistics.html">Statistics</a></li>
+            <li><a href="photos.html" aria-current="page">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap dash">
+        <h1>Photos</h1>
+        <p class="lede dash-lede">Group pictures from the lab, hackathons, and earlier teams.</p>
+
+        <div class="albums">
+          <section class="album" aria-labelledby="album-summer-2026">
+            <div class="album-head">
+              <h2 id="album-summer-2026">Summer 2026</h2>
+              <p>Group photo with the Kellis Lab, RSI students, and the MANTIS AI team outside the Stata Center.</p>
+            </div>
+            <div class="shots">
+            <a class="shot" href="assets/img/kellis-lab-summer-2026-1400.webp" style="--ar: 0.9669">
+              <img
+                src="assets/img/kellis-lab-summer-2026-800.webp"
+                srcset="assets/img/kellis-lab-summer-2026-480.webp 480w, assets/img/kellis-lab-summer-2026-800.webp 800w, assets/img/kellis-lab-summer-2026-1400.webp 1400w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1547"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+                alt="Large group seated on outdoor steps in front of the Stata Center, with first names overlaid on the photo."
+              />
+            </a>
+            <a class="shot" href="assets/img/summer-2026-kellis-group-lawn-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/summer-2026-kellis-group-lawn-800.webp"
+                srcset="assets/img/summer-2026-kellis-group-lawn-480.webp 480w, assets/img/summer-2026-kellis-group-lawn-800.webp 800w, assets/img/summer-2026-kellis-group-lawn-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="Group selfie of ten people standing on a lawn."
+              />
+            </a>
+            <a class="shot" href="assets/img/summer-2026-kellis-seminar-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/summer-2026-kellis-seminar-800.webp"
+                srcset="assets/img/summer-2026-kellis-seminar-480.webp 480w, assets/img/summer-2026-kellis-seminar-800.webp 800w, assets/img/summer-2026-kellis-seminar-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="People seated on red couches and beanbags in a living room during a seminar."
+              />
+            </a>
+            </div>
+          </section>
+          <section class="album" aria-labelledby="album-grandhack-2026">
+            <div class="album-head">
+              <h2 id="album-grandhack-2026">MIT GrandHack 2026</h2>
+              <p>First place at MIT Hacking Medicine GrandHack 2026.</p>
+            </div>
+            <div class="shots">
+            <a class="shot" href="assets/img/grandhack-2026-bananas-1400.webp" style="--ar: 1.7778">
+              <img
+                src="assets/img/grandhack-2026-bananas-800.webp"
+                srcset="assets/img/grandhack-2026-bananas-480.webp 480w, assets/img/grandhack-2026-bananas-800.webp 800w, assets/img/grandhack-2026-bananas-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="576"
+                loading="lazy"
+                decoding="async"
+                alt="Four teammates holding up bunches of green bananas beside stacked banana boxes."
+              />
+            </a>
+            <a class="shot" href="assets/img/grandhack-2026-hallway-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/grandhack-2026-hallway-800.webp"
+                srcset="assets/img/grandhack-2026-hallway-480.webp 480w, assets/img/grandhack-2026-hallway-800.webp 800w, assets/img/grandhack-2026-hallway-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="Six teammates wearing green lanyards in a hallway selfie."
+              />
+            </a>
+            <a class="shot" href="assets/img/grandhack-2026-first-place-awards-1400.webp" style="--ar: 1.5103">
+              <img
+                src="assets/img/grandhack-2026-first-place-awards-800.webp"
+                srcset="assets/img/grandhack-2026-first-place-awards-480.webp 480w, assets/img/grandhack-2026-first-place-awards-800.webp 800w, assets/img/grandhack-2026-first-place-awards-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="678"
+                loading="lazy"
+                decoding="async"
+                alt="Six teammates holding GrandHack certificates in front of an MIT Hacking Medicine backdrop."
+              />
+            </a>
+            <a class="shot" href="assets/img/grandhack-2026-first-place-team-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/grandhack-2026-first-place-team-800.webp"
+                srcset="assets/img/grandhack-2026-first-place-team-480.webp 480w, assets/img/grandhack-2026-first-place-team-800.webp 800w, assets/img/grandhack-2026-first-place-team-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="Six teammates standing in a row with their certificates in front of the MIT Hacking Medicine backdrop."
+              />
+            </a>
+            <a class="shot" href="assets/img/grandhack-2026-team-table-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/grandhack-2026-team-table-800.webp"
+                srcset="assets/img/grandhack-2026-team-table-480.webp 480w, assets/img/grandhack-2026-team-table-800.webp 800w, assets/img/grandhack-2026-team-table-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="Six teammates around a table of laptops during the hackathon."
+              />
+            </a>
+            <a class="shot" href="assets/img/grandhack-2026-auditorium-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/grandhack-2026-auditorium-800.webp"
+                srcset="assets/img/grandhack-2026-auditorium-480.webp 480w, assets/img/grandhack-2026-auditorium-800.webp 800w, assets/img/grandhack-2026-auditorium-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="Teammates seated in a row in a full auditorium."
+              />
+            </a>
+            </div>
+          </section>
+          <section class="album" aria-labelledby="album-hacknation-2026">
+            <div class="album-head">
+              <h2 id="album-hacknation-2026">HackNation 2026</h2>
+              <p>First place at Hack-Nation Global AI Hackathon 2026.</p>
+            </div>
+            <div class="shots">
+            <a class="shot" href="assets/img/hacknation-2026-banner-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/hacknation-2026-banner-800.webp"
+                srcset="assets/img/hacknation-2026-banner-480.webp 480w, assets/img/hacknation-2026-banner-800.webp 800w, assets/img/hacknation-2026-banner-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="Four teammates standing beside a Hack-Nation Global AI Hackathon banner."
+              />
+            </a>
+            <a class="shot" href="assets/img/hacknation-2026-team-night-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/hacknation-2026-team-night-800.webp"
+                srcset="assets/img/hacknation-2026-team-night-480.webp 480w, assets/img/hacknation-2026-team-night-800.webp 800w, assets/img/hacknation-2026-team-night-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="Four teammates working on laptops at a long table at night."
+              />
+            </a>
+            <a class="shot" href="assets/img/hacknation-2026-team-800.webp" style="--ar: 0.75">
+              <img
+                src="assets/img/hacknation-2026-team-800.webp"
+                srcset="assets/img/hacknation-2026-team-480.webp 480w, assets/img/hacknation-2026-team-800.webp 768w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                alt="Four teammates standing together under a ceiling of light strips."
+              />
+            </a>
+            </div>
+          </section>
+          <section class="album" aria-labelledby="album-muay-thai">
+            <div class="album-head">
+              <h2 id="album-muay-thai">Muay Thai Vung Tau</h2>
+              <p>Before final fight night, before Rajadamnern Muay Thai Stadium.</p>
+            </div>
+            <div class="shots">
+            <a class="shot" href="assets/img/muay-thai-club-1400.webp" style="--ar: 2.2655">
+              <img
+                src="assets/img/muay-thai-club-800.webp"
+                srcset="assets/img/muay-thai-club-480.webp 480w, assets/img/muay-thai-club-800.webp 800w, assets/img/muay-thai-club-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="452"
+                loading="lazy"
+                decoding="async"
+                alt="About thirty club members in two rows inside a Muay Thai gym."
+              />
+            </a>
+            </div>
+          </section>
+          <section class="album" aria-labelledby="album-e3-company">
+            <div class="album-head">
+              <h2 id="album-e3-company">E3 Company</h2>
+              <p>Tech lead for the E3 Company team at the Erie Technology Incubator — an oil and gas company.</p>
+            </div>
+            <div class="shots">
+            <a class="shot" href="assets/img/e3-company-team-800.webp" style="--ar: 0.75">
+              <img
+                src="assets/img/e3-company-team-800.webp"
+                srcset="assets/img/e3-company-team-480.webp 480w, assets/img/e3-company-team-800.webp 768w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="768"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                alt="Seven team members standing on a staircase."
+              />
+            </a>
+            </div>
+          </section>
+          <section class="album" aria-labelledby="album-gradapp-diversity-2025">
+            <div class="album-head">
+              <h2 id="album-gradapp-diversity-2025">GradApp Diversity 2025</h2>
+            </div>
+            <div class="shots">
+            <a class="shot" href="assets/img/gradapp-diversity-2025-1400.webp" style="--ar: 1.3333">
+              <img
+                src="assets/img/gradapp-diversity-2025-800.webp"
+                srcset="assets/img/gradapp-diversity-2025-480.webp 480w, assets/img/gradapp-diversity-2025-800.webp 800w, assets/img/gradapp-diversity-2025-1400.webp 1024w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                alt="Three people in white shirts with backpacks at a crowded event."
+              />
+            </a>
+            </div>
+          </section>
+          <section class="album" aria-labelledby="album-gannon-cleaning-crew">
+            <div class="album-head">
+              <h2 id="album-gannon-cleaning-crew">Gannon Cleaning Crew</h2>
+              <p>Fun time in my life but worst job ever.</p>
+            </div>
+            <div class="shots">
+            <a class="shot" href="assets/img/gannon-cleaning-crew-1400.webp" style="--ar: 1.0954">
+              <img
+                src="assets/img/gannon-cleaning-crew-800.webp"
+                srcset="assets/img/gannon-cleaning-crew-480.webp 480w, assets/img/gannon-cleaning-crew-800.webp 800w, assets/img/gannon-cleaning-crew-1400.webp 1010w"
+                sizes="(min-width: 840px) 34vw, (min-width: 560px) 50vw, 100vw"
+                width="1010"
+                height="922"
+                loading="lazy"
+                decoding="async"
+                alt="Nine crew members in maroon polos and khakis in front of an Erie, Pennsylvania mural."
+              />
+            </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="viewer" id="viewer" aria-label="Photo viewer">
+      <div class="viewer-bar">
+        <p class="viewer-count" id="viewer-count"></p>
+        <div class="viewer-actions">
+          <button type="button" class="text-button" id="viewer-prev">Previous</button>
+          <button type="button" class="text-button" id="viewer-next">Next</button>
+          <button type="button" class="text-button" id="viewer-close" autofocus>Close</button>
+        </div>
+      </div>
+      <div class="viewer-stage" id="viewer-stage">
+        <img id="viewer-image" alt="" />
+      </div>
+      <p class="viewer-caption" id="viewer-caption"></p>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+    <script src="photos.js"></script>
+  </body>
+</html>
