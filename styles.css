@@ -306,6 +306,15 @@ body {
   margin-top: 0.85rem;
 }
 
+.prose p {
+  max-width: 58rem;
+  line-height: 1.6;
+}
+
+.prose p + p {
+  margin-top: 0.85rem;
+}
+
 .term {
   text-decoration: underline;
   text-decoration-thickness: 1px;
