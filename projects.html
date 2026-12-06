@@ -419,7 +419,35 @@
                 <h2>Valor and Integral</h2>
                 <p class="slide-tagline">Mobile platforms for continuous monitoring and longitudinal outcome research in rehabilitation.</p>
               </header>
-              <p class="slide-nopic">These apps handle patient data, so there are no public screenshots.</p>
+              <figure class="slide-hero fig">
+                <div class="phones" style="--phones: 3">
+                  <img
+                    src="assets/projects/spaulding-app-profile.jpg"
+                    width="735"
+                    height="1600"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Phone screen with a six-domain radar chart for memory, attention, speech, motor, sleep and mood, above weekly cards for steps, screen time, walking distance and walking speed."
+                  />
+                  <img
+                    src="assets/projects/spaulding-app-summary.jpg"
+                    width="735"
+                    height="1600"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Phone screen with a sleep check-in notification, a 20-second energy check-in card, and weekly highlights for cognitive score, sleep, screen time and symptoms."
+                  />
+                  <img
+                    src="assets/projects/spaulding-app-voice.jpg"
+                    width="735"
+                    height="1600"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Phone screen of a voice assessment asking the patient to sustain a vowel, with a live recording waveform and a timer."
+                  />
+                </div>
+                <figcaption>Patient screens from the iOS monitoring app, shown with sample data: a domain profile with passive signals, a weekly summary with a check-in prompt, and a voice assessment.</figcaption>
+              </figure>
               <section class="slide-section">
                 <h3>Overview</h3>
                 <div class="slide-prose">
@@ -468,6 +496,19 @@
                 <h2>Focal cortical dysplasia classification</h2>
                 <p class="slide-tagline">Detecting focal cortical dysplasia in drug-resistant epilepsy from hemispheric asymmetry in T1-weighted MRI.</p>
               </header>
+              <figure class="slide-hero fig">
+                <div class="fig-frame is-paper">
+                  <img
+                    src="static/figures/fcd-fig6-coefficients.webp"
+                    width="2200"
+                    height="1756"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Glass-brain and template-overlay views of the brain regions kept by the sparse model, colored red for positive and blue for negative coefficients."
+                  />
+                </div>
+                <figcaption>Fig. 6 of the manuscript: where the L1 logistic regression coefficients sit. Warm colors are positively associated with the FCD class, cool colors negatively.</figcaption>
+              </figure>
               <ul class="slide-links">
                 <li>
                   <a href="https://doi.org/10.64898/2026.07.02.26357180" target="_blank" rel="noopener noreferrer">
@@ -532,14 +573,49 @@
                     <dd>Asymmetry in the inferior frontal gyrus and the temporal pole.</dd>
                   </div>
                   <div>
+                    <dt>Sparse model</dt>
+                    <dd>The fitted model keeps 21 of the 96 features.</dd>
+                  </div>
+                  <div>
                     <dt>Data</dt>
-                    <dd>OpenNeuro ds004199: 85 people with epilepsy due to FCD type II and 85 healthy controls.</dd>
+                    <dd>50 subjects (25 with FCD, 25 age-matched controls) drawn from OpenNeuro ds004199, which holds 85 people with epilepsy due to FCD type II and 85 healthy controls.</dd>
                   </div>
                   <div>
                     <dt>Companion app</dt>
                     <dd>A Streamlit explorer for FLAIR-to-T1 registration with ANTs or SimpleITK, group template building, and a small diffusion model demo.</dd>
                   </div>
                 </dl>
+              </section>
+              <section class="slide-section">
+                <h3>Figures</h3>
+                <div class="figs">
+                  <figure class="fig">
+                    <div class="fig-frame is-paper">
+                      <img
+                        src="static/figures/fcd-fig4-accuracy.png"
+                        width="2070"
+                        height="1470"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Bar chart of leave-one-out accuracy: random forest 66%, gradient boosting 40%, L1 logistic regression 78%, linear SVM 68%, with lines at 50% chance and a 68% radiologist benchmark."
+                      />
+                    </div>
+                    <figcaption>Fig. 4: cross-validated accuracy of the four classifiers. The dashed line is chance (50%) and the dotted line is the reported sensitivity of expert neuroradiologists on this dataset (68%).</figcaption>
+                  </figure>
+                  <figure class="fig">
+                    <div class="fig-frame is-paper">
+                      <img
+                        src="static/figures/fcd-fig5-permutation.png"
+                        width="2070"
+                        height="1469"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Histogram of accuracy under 100 label permutations, centered near 52%, with the observed 78% marked by a red line and p = 0.02."
+                      />
+                    </div>
+                    <figcaption>Fig. 5: accuracy under 100 random permutations of the labels. The observed 78.0% exceeds all but two of them (p = 0.02).</figcaption>
+                  </figure>
+                </div>
               </section>
             </div>
           </article>
@@ -908,6 +984,18 @@
                 <h2>Kiki</h2>
                 <p class="slide-tagline">Deterministic biological data retrieval for AI agents, with provenance on every answer.</p>
               </header>
+              <figure class="slide-hero fig">
+                <pre class="slide-code"><code>{
+  &quot;tool&quot;: &quot;get_virus_metadata&quot;,
+  &quot;success&quot;: true,
+  &quot;query_id&quot;: &quot;a1b2c3d4e5f6g7h8&quot;,
+  &quot;query&quot;: { &quot;type&quot;: &quot;accession&quot;, &quot;value&quot;: &quot;NC_045512.2&quot; },
+  &quot;result&quot;: { },
+  &quot;provenance&quot;: { &quot;engine&quot;: &quot;...&quot;, &quot;operation&quot;: &quot;...&quot;, &quot;filters_applied&quot;: [] },
+  &quot;message&quot;: &quot;Human-readable summary.&quot;
+}</code></pre>
+                <figcaption>The QueryManifest envelope that every tool returns, as shown in the README.</figcaption>
+              </figure>
               <ul class="slide-links">
                 <li>
                   <a href="https://github.com/6namdang/kiki" target="_blank" rel="noopener noreferrer">
@@ -1221,15 +1309,15 @@
               <figure class="slide-hero fig">
                 <div class="fig-frame">
                   <img
-                    src="static/figures/dockshift.webp"
-                    width="1280"
-                    height="743"
+                    src="static/figures/dockshift-selection.webp"
+                    width="2880"
+                    height="1504"
                     loading="lazy"
                     decoding="async"
-                    alt="Dockshift web interface showing the hTERT inhibitor pipeline with a target panel."
+                    alt="Dockshift web interface at step 3 of 7, Selection, with ranked candidate cards for quercetin and allicin showing predicted pIC50, applicability-domain status and drug-likeness."
                   />
                 </div>
-                <figcaption>Pipeline view of the Dockshift web interface.</figcaption>
+                <figcaption>The selection step of the hTERT pipeline: ranked candidates with predicted potency, applicability-domain status and drug-likeness.</figcaption>
               </figure>
               <ul class="slide-links">
                 <li>
@@ -1326,6 +1414,19 @@
                 <h2>DiseaseX</h2>
                 <p class="slide-tagline">An offline, on-device triage companion for children at risk of severe malaria.</p>
               </header>
+              <figure class="slide-hero fig">
+                <div class="phones" style="--phones: 1">
+                  <img
+                    src="assets/projects/diseasex-onboarding.png"
+                    width="522"
+                    height="1100"
+                    loading="lazy"
+                    decoding="async"
+                    alt="DiseaseX onboarding screen, step 1 of 5, asking for name, age, sex at birth, weight for dosing and height."
+                  />
+                </div>
+                <figcaption>The first onboarding step, which collects the profile used for dosing and risk checks.</figcaption>
+              </figure>
               <ul class="slide-links">
                 <li>
                   <a href="https://github.com/6namdang/diseaseX" target="_blank" rel="noopener noreferrer">

@@ -1332,6 +1332,37 @@ html:has(.viewer[open]) {
   margin-inline: auto;
 }
 
+/* Phone screenshots sit side by side at phone size instead of filling the column. */
+.phones {
+  display: grid;
+  grid-template-columns: repeat(var(--phones), minmax(0, 15rem));
+  justify-content: center;
+  gap: clamp(0.6rem, 3vw, 1.75rem);
+}
+
+.phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14% / 6.7%;
+}
+
+/* A code sample stands in for a screenshot when the project has no interface. */
+.slide-code {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .fig figcaption {
   margin-top: 0.7rem;
   color: var(--muted);
