@@ -1107,33 +1107,67 @@ html:has(.viewer[open]) {
   height: 1rem;
 }
 
-.kmap-key .kmap-key-lines {
+.kmap-key .kmap-key-graph,
+.kmap-info,
+.kmap-graph {
   display: none;
+}
+
+.kmap-key-field {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.kmap-key-method {
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  color: var(--fg);
+}
+
+.kmap-key-org {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kmap-key-org::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--muted);
+  vertical-align: 0.05em;
 }
 
 .kmap-key-line {
   width: 1.6rem;
-  border-top: 1px solid var(--muted);
+  border-top: 1px dashed var(--muted);
 }
 
-.kmap-key-line.is-related {
-  border-top-style: dashed;
-}
-
-.kmap-graph {
-  display: none;
+.kmap-info {
+  min-height: 2.9em;
+  max-width: 62rem;
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
 }
 
 .kmap-graph svg {
   display: block;
   width: 100%;
   height: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .kg-edge {
   stroke: var(--muted);
   stroke-width: 1;
-  opacity: 0.4;
+  opacity: 0.34;
   transition: opacity 160ms ease;
 }
 
@@ -1142,22 +1176,45 @@ html:has(.viewer[open]) {
   opacity: 0.6;
 }
 
-/* Lines of the project on screen are drawn at full strength. */
 .kg-edge.is-on {
   stroke: var(--fg);
   opacity: 1;
 }
 
-.kg-hub {
-  fill: var(--fg);
-  font-size: 17px;
-  font-weight: 600;
+.kg-edge.is-dim {
+  opacity: 0.07;
 }
 
-.kg-count {
+/* The relation is written on a line only while its node is in focus. */
+.kg-rel {
+  display: none;
   fill: var(--muted);
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.kg-rel.is-on {
+  display: block;
+}
+
+.kg-node {
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  transition: opacity 160ms ease;
+}
+
+.kg-node:active {
+  cursor: grabbing;
+}
+
+.kg-node.is-dim {
+  opacity: 0.16;
 }
 
 .kg-hit {
@@ -1172,30 +1229,80 @@ html:has(.viewer[open]) {
 
 .kg-node text {
   fill: var(--muted);
-  font-size: 13.5px;
+  font-size: 13px;
   paint-order: stroke;
   stroke: var(--bg);
   stroke-width: 5px;
   stroke-linejoin: round;
 }
 
+.kg-node.is-field text {
+  fill: var(--fg);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kg-node.is-field .kg-count {
+  fill: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.kg-node.is-method text {
+  fill: var(--fg);
+  stroke: none;
+}
+
+.kg-pill {
+  fill: var(--bg);
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.kg-node.is-org text {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kg-dot {
+  fill: var(--muted);
+}
+
 .kg-node:hover text,
 .kg-node:focus-visible text,
-.kg-node[aria-current] text {
+.kg-node.is-current text,
+.kg-node.is-picked text {
   fill: var(--fg);
 }
 
-.kg-node:hover .kg-mark,
-.kg-node[aria-current] .kg-mark,
-.kmap-key-mark .kg-mark {
+.kg-node:hover .kg-pill,
+.kg-node:focus-visible .kg-pill,
+.kg-node.is-picked .kg-pill {
   stroke: var(--fg);
 }
 
-.kg-node[aria-current] .kg-mark {
+.kg-node:hover .kg-dot,
+.kg-node:focus-visible .kg-dot,
+.kg-node.is-picked .kg-dot {
   fill: var(--fg);
 }
 
-.kg-node[aria-current] text {
+.kg-node:focus-visible .kg-mark,
+.kg-node:focus-visible .kg-pill {
+  stroke-width: 2.25;
+}
+
+.kg-node.is-picked.is-field text,
+.kg-node:focus-visible.is-field text {
+  text-decoration: underline;
+}
+
+.kg-node.is-current .kg-mark {
+  fill: var(--fg);
+}
+
+.kg-node.is-current text {
   font-weight: 600;
 }
 
@@ -1270,16 +1377,17 @@ a.kmap-chip[aria-current] {
   }
 }
 
-@media (min-width: 1000px) {
-  .kmap-graph {
+@media (min-width: 760px) {
+  .kmap.has-graph .kmap-graph,
+  .kmap.has-graph .kmap-info {
     display: block;
   }
 
-  .kmap-key .kmap-key-lines {
+  .kmap.has-graph .kmap-key .kmap-key-graph {
     display: flex;
   }
 
-  .kmap-grid {
+  .kmap.has-graph .kmap-grid {
     display: none;
   }
 }
