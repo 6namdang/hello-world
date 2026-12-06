@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Projects by Hoang Nam Dang with live demos: BurnX, FaceHelper, Launch Control, Food Button, and more."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Projects — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#summary">Summary</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="projects.html" aria-current="page">Projects</a></li>
+            <li><a href="statistics.html">Statistics</a></li>
+            <li><a href="photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap dash">
+        <div class="deck-head">
+          <div>
+            <h1>Projects</h1>
+            <p class="lede dash-lede">8 projects with a live demo. Swipe, or use the arrow keys.</p>
+          </div>
+          <div class="deck-controls" id="deck-controls" hidden>
+            <p class="deck-count" id="deck-count" aria-live="polite"></p>
+            <button type="button" class="text-button" id="deck-prev">Previous</button>
+            <button type="button" class="text-button" id="deck-next">Next</button>
+          </div>
+        </div>
+
+        <section class="deck" id="deck" aria-roledescription="carousel" aria-label="Projects" tabindex="0">
+          <article
+            class="slide"
+            data-slug="burnx"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="1 of 8: BurnX"
+          >
+            <div class="slide-copy">
+              <p class="slide-index">01</p>
+              <h2>BurnX</h2>
+              <p class="slide-note">2026 · First place, MIT GrandHack</p>
+              <p class="slide-text">Burn monitoring and risk detection, with AI wound analysis and physician escalation.</p>
+              <dl class="slide-links">
+                <div>
+                  <dt>Demo</dt>
+                  <dd><a href="https://mitgrandhack.vercel.app" target="_blank" rel="noopener noreferrer">mitgrandhack.vercel.app</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd><a href="https://github.com/6namdang/mitgrandhack" target="_blank" rel="noopener noreferrer">github.com/6namdang/mitgrandhack</a></dd>
+                </div>
+              </dl>
+            </div>
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">mitgrandhack.vercel.app</span>
+              </div>
+              <a class="browser-shot" href="https://mitgrandhack.vercel.app" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/projects/burnx-1440.webp"
+                  srcset="assets/projects/burnx-1440.webp 1440w, assets/projects/burnx-2880.webp 2880w"
+                  sizes="(min-width: 900px) 56vw, 100vw"
+                  width="1440"
+                  height="900"
+                  loading="eager"
+                  decoding="async"
+                  alt="BurnX landing page with the headline “Burn care, reimagined.”"
+                />
+              </a>
+            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="facehelper"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="2 of 8: FaceHelper"
+          >
+            <div class="slide-copy">
+              <p class="slide-index">02</p>
+              <h2>FaceHelper</h2>
+              <p class="slide-note">2026</p>
+              <p class="slide-text">Progressive web app that helps people with prosopagnosia (face blindness) recognize the people in their lives. Recognition runs on the device and nothing is uploaded.</p>
+              <dl class="slide-links">
+                <div>
+                  <dt>Demo</dt>
+                  <dd><a href="https://ghostface-nine.vercel.app" target="_blank" rel="noopener noreferrer">ghostface-nine.vercel.app</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd><a href="https://github.com/6namdang/ghostface" target="_blank" rel="noopener noreferrer">github.com/6namdang/ghostface</a></dd>
+                </div>
+              </dl>
+            </div>
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">ghostface-nine.vercel.app</span>
+              </div>
+              <a class="browser-shot" href="https://ghostface-nine.vercel.app" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/projects/facehelper-1440.webp"
+                  srcset="assets/projects/facehelper-1440.webp 1440w, assets/projects/facehelper-2880.webp 2880w"
+                  sizes="(min-width: 900px) 56vw, 100vw"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="FaceHelper live recognition screen with the camera off and session controls."
+                />
+              </a>
+            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="launch-control"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="3 of 8: Launch Control"
+          >
+            <div class="slide-copy">
+              <p class="slide-index">03</p>
+              <h2>Launch Control</h2>
+              <p class="slide-note">2026</p>
+              <p class="slide-text">Buy, build, or pass. A decision dashboard that takes product trends from short videos to a purchase order a buyer can defend.</p>
+              <dl class="slide-links">
+                <div>
+                  <dt>Demo</dt>
+                  <dd><a href="https://demo1-fawn-psi.vercel.app" target="_blank" rel="noopener noreferrer">demo1-fawn-psi.vercel.app</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd><a href="https://github.com/6namdang/demo1" target="_blank" rel="noopener noreferrer">github.com/6namdang/demo1</a></dd>
+                </div>
+              </dl>
+            </div>
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">demo1-fawn-psi.vercel.app</span>
+              </div>
+              <a class="browser-shot" href="https://demo1-fawn-psi.vercel.app" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/projects/launch-control-1440.webp"
+                  srcset="assets/projects/launch-control-1440.webp 1440w, assets/projects/launch-control-2880.webp 2880w"
+                  sizes="(min-width: 900px) 56vw, 100vw"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Launch Control command dashboard with revenue figures, a weekly profit chart, and a product pipeline."
+                />
+              </a>
+            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="food-button"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="4 of 8: Food Button"
+          >
+            <div class="slide-copy">
+              <p class="slide-index">04</p>
+              <h2>Food Button</h2>
+              <p class="slide-note">2026</p>
+              <p class="slide-text">Tap-to-count group ordering across ten food categories, with nearby restaurant search and direct ordering handoffs.</p>
+              <dl class="slide-links">
+                <div>
+                  <dt>Demo</dt>
+                  <dd><a href="https://oneclicktoeat.vercel.app" target="_blank" rel="noopener noreferrer">oneclicktoeat.vercel.app</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd><a href="https://github.com/6namdang/oneclicktoeat" target="_blank" rel="noopener noreferrer">github.com/6namdang/oneclicktoeat</a></dd>
+                </div>
+              </dl>
+            </div>
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">oneclicktoeat.vercel.app</span>
+              </div>
+              <a class="browser-shot" href="https://oneclicktoeat.vercel.app" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/projects/food-button-1440.webp"
+                  srcset="assets/projects/food-button-1440.webp 1440w, assets/projects/food-button-2880.webp 2880w"
+                  sizes="(min-width: 900px) 56vw, 100vw"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Food Button screen with a large pizza button, a tap counter, and a delivery address form."
+                />
+              </a>
+            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="lives-in-erie"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="5 of 8: Lives in Erie"
+          >
+            <div class="slide-copy">
+              <p class="slide-index">05</p>
+              <h2>Lives in Erie</h2>
+              <p class="slide-note">2026</p>
+              <p class="slide-text">Website that brings life in Erie, Pennsylvania into one place: local events, student resources, housing, jobs, and community highlights.</p>
+              <dl class="slide-links">
+                <div>
+                  <dt>Demo</dt>
+                  <dd><a href="https://erie.vercel.app" target="_blank" rel="noopener noreferrer">erie.vercel.app</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd><a href="https://github.com/6namdang/LivesInErie" target="_blank" rel="noopener noreferrer">github.com/6namdang/LivesInErie</a></dd>
+                </div>
+              </dl>
+            </div>
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">erie.vercel.app</span>
+              </div>
+              <a class="browser-shot" href="https://erie.vercel.app" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/projects/lives-in-erie-1440.webp"
+                  srcset="assets/projects/lives-in-erie-1440.webp 1440w, assets/projects/lives-in-erie-2880.webp 2880w"
+                  sizes="(min-width: 900px) 56vw, 100vw"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Lives in Erie home page with “Erie PA” over an aerial photo of the bayfront at dusk."
+                />
+              </a>
+            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="dx-cartographer"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="6 of 8: Dx Cartographer"
+          >
+            <div class="slide-copy">
+              <p class="slide-index">06</p>
+              <h2>Dx Cartographer</h2>
+              <p class="slide-note">2026</p>
+              <p class="slide-text">AI-assisted diagnostic mapping. Enter symptoms and findings, and it charts what is confirmed, ruled out, still to ask, and the possible diagnoses.</p>
+              <dl class="slide-links">
+                <div>
+                  <dt>Demo</dt>
+                  <dd><a href="https://dx-cartographer.vercel.app" target="_blank" rel="noopener noreferrer">dx-cartographer.vercel.app</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd><a href="https://github.com/6namdang/Dx-Cartographer" target="_blank" rel="noopener noreferrer">github.com/6namdang/Dx-Cartographer</a></dd>
+                </div>
+              </dl>
+            </div>
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">dx-cartographer.vercel.app</span>
+              </div>
+              <a class="browser-shot" href="https://dx-cartographer.vercel.app" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/projects/dx-cartographer-1440.webp"
+                  srcset="assets/projects/dx-cartographer-1440.webp 1440w, assets/projects/dx-cartographer-2880.webp 2880w"
+                  sizes="(min-width: 900px) 56vw, 100vw"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Dx Cartographer interface with a findings chat panel beside an empty diagnostic map."
+                />
+              </a>
+            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="intern-so"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="7 of 8: Intern.so"
+          >
+            <div class="slide-copy">
+              <p class="slide-index">07</p>
+              <h2>Intern.so</h2>
+              <p class="slide-note">2025 · Built at an OpenAI hackathon</p>
+              <p class="slide-text">Team matching for students. Upload a resume, get matched with four complementary teammates, and build a real project in a 6 to 12 hour sprint.</p>
+              <dl class="slide-links">
+                <div>
+                  <dt>Demo</dt>
+                  <dd><a href="https://internso.vercel.app" target="_blank" rel="noopener noreferrer">internso.vercel.app</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd><a href="https://github.com/6namdang/intern.so" target="_blank" rel="noopener noreferrer">github.com/6namdang/intern.so</a></dd>
+                </div>
+              </dl>
+            </div>
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">internso.vercel.app</span>
+              </div>
+              <a class="browser-shot" href="https://internso.vercel.app" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/projects/intern-so-1440.webp"
+                  srcset="assets/projects/intern-so-1440.webp 1440w, assets/projects/intern-so-2880.webp 2880w"
+                  sizes="(min-width: 900px) 56vw, 100vw"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Intern.so landing page with the headline “Team Up. Build Fast. Ship Together.”"
+                />
+              </a>
+            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="mnist-experiment-manager"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="8 of 8: MNIST Experiment Manager"
+          >
+            <div class="slide-copy">
+              <p class="slide-index">08</p>
+              <h2>MNIST Experiment Manager</h2>
+              <p class="slide-note">2025</p>
+              <p class="slide-text">Web interface for running MNIST classification experiments: set hyperparameters, follow training in real time, and compare runs.</p>
+              <dl class="slide-links">
+                <div>
+                  <dt>Demo</dt>
+                  <dd><a href="https://mnist-paramtuner.vercel.app" target="_blank" rel="noopener noreferrer">mnist-paramtuner.vercel.app</a></dd>
+                </div>
+                <div>
+                  <dt>GitHub</dt>
+                  <dd><a href="https://github.com/6namdang/MNIST-Experiment-Manager" target="_blank" rel="noopener noreferrer">github.com/6namdang/MNIST-Experiment-Manager</a></dd>
+                </div>
+              </dl>
+            </div>
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">mnist-paramtuner.vercel.app</span>
+              </div>
+              <a class="browser-shot" href="https://mnist-paramtuner.vercel.app" target="_blank" rel="noopener noreferrer">
+                <img
+                  src="assets/projects/mnist-experiment-manager-1440.webp"
+                  srcset="assets/projects/mnist-experiment-manager-1440.webp 1440w, assets/projects/mnist-experiment-manager-2880.webp 2880w"
+                  sizes="(min-width: 900px) 56vw, 100vw"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="MNIST Experiment Manager form with sliders for learning rate, batch size, epochs, and layers."
+                />
+              </a>
+            </figure>
+          </article>
+        </section>
+
+        <div class="deck-ticks" id="deck-ticks" hidden>
+            <button type="button" class="deck-tick" data-go="0" aria-label="Go to BurnX"></button>
+            <button type="button" class="deck-tick" data-go="1" aria-label="Go to FaceHelper"></button>
+            <button type="button" class="deck-tick" data-go="2" aria-label="Go to Launch Control"></button>
+            <button type="button" class="deck-tick" data-go="3" aria-label="Go to Food Button"></button>
+            <button type="button" class="deck-tick" data-go="4" aria-label="Go to Lives in Erie"></button>
+            <button type="button" class="deck-tick" data-go="5" aria-label="Go to Dx Cartographer"></button>
+            <button type="button" class="deck-tick" data-go="6" aria-label="Go to Intern.so"></button>
+            <button type="button" class="deck-tick" data-go="7" aria-label="Go to MNIST Experiment Manager"></button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+    <script src="projects.js"></script>
+  </body>
+</html>
