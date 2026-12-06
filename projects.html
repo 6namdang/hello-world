@@ -283,23 +283,18 @@
                 <h2>Mantis</h2>
                 <p class="slide-tagline">A visual data science platform that turns multimodal knowledge into a shared map where people and AI reason together.</p>
               </header>
-              <figure class="slide-hero browser">
-                <div class="browser-bar" aria-hidden="true">
-                  <span class="browser-dots"><i></i><i></i><i></i></span>
-                  <span class="browser-url">home.withmantis.com</span>
-                </div>
-                <a class="browser-shot" href="https://home.withmantis.com" target="_blank" rel="noopener noreferrer">
+              <figure class="slide-hero fig">
+                <div class="fig-frame">
                   <img
-                    src="assets/projects/mantis-1440.webp"
-                    srcset="assets/projects/mantis-1440.webp 1440w, assets/projects/mantis-2880.webp 2880w"
-                    sizes="(min-width: 1000px) 928px, 100vw"
-                    width="1440"
-                    height="900"
+                    src="assets/projects/mantis-app-datasets.png"
+                    width="1524"
+                    height="1000"
                     loading="eager"
                     decoding="async"
-                    alt="Mantis home page with the headline “See the whole landscape.”"
+                    alt="Mantis home view with three dataset cards, each a scatter map of labelled clusters: COVID-19 PBMC, SEA-AD brain and the human proteome."
                   />
-                </a>
+                </div>
+                <figcaption>Curated public datasets in Mantis, each drawn as a map of labelled clusters: a COVID-19 atlas of blood immune cells, the SEA-AD brain atlas of Alzheimer&#x27;s disease, and the human proteome.</figcaption>
               </figure>
               <ul class="slide-links">
                 <li>
@@ -325,7 +320,8 @@
                 <h3>Overview</h3>
                 <div class="slide-prose">
                   <p>Mantis is the Kellis Lab&#x27;s platform for what the lab calls cognitive cartography. It embeds documents, tables, media and scientific data, clusters them, and draws them as a map that researchers and AI agents explore together, with the evidence behind each answer kept in view.</p>
-                  <p>I work on it as a research assistant. I lead the Mantis4Hospital integration and its ontology-based knowledge graph, which maps EHR codes and insurance claims, and I built security dashboards and performance checks for the platform.</p>
+                  <p>I work on Mantis as a research assistant. On the science side, I build computational pipelines that prepare Alzheimer&#x27;s disease single-cell data for analysis and exploration in Mantis.</p>
+                  <p>On the platform side, I work on its infrastructure: authentication and access control across the API and real-time layers, the WebGL map, and security dashboards and performance checks. I also lead the Mantis4Hospital integration and its ontology-based knowledge graph, which maps EHR codes and insurance claims.</p>
                 </div>
               </section>
               <section class="slide-section is-wide">
@@ -367,7 +363,7 @@
                   </div>
                   <div>
                     <dt>My work</dt>
-                    <dd>Mantis4Hospital integration; an ontology-based knowledge graph over EHR codes and insurance claims; security dashboards and performance frameworks.</dd>
+                    <dd>Computational pipelines for Alzheimer&#x27;s disease single-cell data; platform infrastructure, including authentication and access control; the Mantis4Hospital integration and its ontology-based knowledge graph over EHR codes and insurance claims; security dashboards and performance frameworks.</dd>
                   </div>
                   <div>
                     <dt>Interfaces</dt>
@@ -384,8 +380,21 @@
                 </dl>
               </section>
               <section class="slide-section">
-                <h3>Figure</h3>
+                <h3>Figures</h3>
                 <div class="figs">
+                  <figure class="fig">
+                    <div class="fig-frame">
+                      <img
+                        src="assets/projects/mantis-app-alzheimers.jpg"
+                        width="812"
+                        height="1166"
+                        loading="lazy"
+                        decoding="async"
+                        alt="A Mantis map of Alzheimer&#x27;s disease research, with clusters named for topics such as genetics and APOE, tau and neuropathology, and fluid biomarkers."
+                      />
+                    </div>
+                    <figcaption>A Mantis space of Alzheimer&#x27;s disease research. Abstracts are embedded, projected with UMAP and grouped into named topics, from genetics and APOE to tau neuropathology and fluid biomarkers.</figcaption>
+                  </figure>
                   <figure class="fig">
                     <div class="fig-frame">
                       <img
