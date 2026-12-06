@@ -1046,6 +1046,141 @@ html:has(.viewer[open]) {
   max-width: 44rem;
 }
 
+/* Map of the projects by theme. Each chip jumps to its slide. */
+.kmap {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.kmap > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.kmap > summary::-webkit-details-marker {
+  display: none;
+}
+
+.kmap > summary::after {
+  content: "Show";
+}
+
+.kmap[open] > summary::after {
+  content: "Hide";
+}
+
+.kmap > summary:hover {
+  color: var(--fg);
+}
+
+.kmap-body {
+  padding-bottom: 0.5rem;
+}
+
+.kmap-key,
+.kmap-cluster ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kmap-key {
+  margin-bottom: 0.9rem;
+}
+
+.kmap-key .kmap-chip {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.kmap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.kmap-cluster {
+  min-width: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.kmap-cluster h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.kmap-count {
+  margin-left: 0.35rem;
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The outline says where a project came from: solid research, dashed hackathon, dotted app. */
+.kmap-chip {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  color: var(--fg);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.kmap-chip.is-hackathons {
+  border-style: dashed;
+}
+
+.kmap-chip.is-apps {
+  border-style: dotted;
+}
+
+a.kmap-chip:hover {
+  border-color: var(--fg);
+}
+
+a.kmap-chip[aria-current] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@media (min-width: 640px) {
+  .kmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .kmap-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .kmap-cluster {
+    grid-column: span 2;
+  }
+
+  .kmap-cluster:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
 .deck-bar {
   position: sticky;
   top: var(--header-height);

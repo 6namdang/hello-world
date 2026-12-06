@@ -10,6 +10,8 @@
   var count = document.getElementById("deck-count");
   var prev = document.getElementById("deck-prev");
   var next = document.getElementById("deck-next");
+  var map = document.getElementById("kmap");
+  var chips = map ? Array.prototype.slice.call(map.querySelectorAll("a[data-map-go]")) : [];
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var current = -1;
   var goal = 0;
@@ -34,11 +36,12 @@
   }
 
   // Bring the top of the deck back under the sticky bar when a slide change happens further down.
-  function toTop() {
+  // The map sits above the deck, so a jump from it scrolls down to the deck as well (always).
+  function toTop(always) {
     var header = document.querySelector(".site-header");
     var offset = (header ? header.offsetHeight : 0) + bar.offsetHeight;
     var top = deck.getBoundingClientRect().top + window.pageYOffset - offset;
-    if (window.pageYOffset > top + 1) {
+    if (always || window.pageYOffset > top + 1) {
       window.scrollTo({ top: top, behavior: still.matches ? "auto" : "smooth" });
     }
   }
@@ -64,6 +67,12 @@
       else tab.removeAttribute("aria-current");
     });
 
+    var slug = slides[index].getAttribute("data-slug");
+    chips.forEach(function (chip) {
+      if (chip.getAttribute("data-map-go") === slug) chip.setAttribute("aria-current", "true");
+      else chip.removeAttribute("aria-current");
+    });
+
     jump.value = String(index);
     count.textContent = pad(index + 1) + " / " + pad(slides.length);
     prev.disabled = index === 0;
@@ -80,14 +89,14 @@
     }
   }
 
-  function go(index, instant) {
+  function go(index, instant, always) {
     var target = Math.max(0, Math.min(slides.length - 1, index));
     goal = target;
     deck.scrollTo({
       left: slides[target].offsetLeft - deck.offsetLeft,
       behavior: instant || still.matches ? "auto" : "smooth",
     });
-    if (!instant) toTop();
+    if (!instant) toTop(always);
   }
 
   function nearest() {
@@ -141,6 +150,18 @@
     });
   });
 
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function (event) {
+      var slug = chip.getAttribute("data-map-go");
+      var index = slides.findIndex(function (slide) {
+        return slide.getAttribute("data-slug") === slug;
+      });
+      if (index < 0) return;
+      event.preventDefault();
+      go(index, false, true);
+    });
+  });
+
   jump.addEventListener("change", function () {
     go(Number(jump.value));
   });
@@ -168,6 +189,9 @@
   });
 
   if ("ResizeObserver" in window) sizer = new ResizeObserver(fit);
+
+  // On a phone the open map would push the first slide far down, so it starts folded there.
+  if (map && window.matchMedia("(max-width: 699px)").matches) map.open = false;
 
   bar.hidden = false;
   deck.classList.add("is-live");
