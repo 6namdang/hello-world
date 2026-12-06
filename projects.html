@@ -307,7 +307,19 @@
                 <h2>MantisFlybase</h2>
                 <p class="slide-tagline">A single-cell RNA-seq platform that runs end to end and integrates FlyBase data.</p>
               </header>
-              <p class="slide-nopic">The code is in a private lab repository, so there is no public screenshot here yet.</p>
+              <figure class="slide-hero fig">
+                <div class="fig-frame is-paper">
+                  <img
+                    src="static/figures/flybase-scbench-bars.png"
+                    width="2340"
+                    height="1512"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Bar charts of runs passed on six scBench tasks for Mantis, mini-SWE-agent, Claude Code and Biomni, with two models."
+                  />
+                </div>
+                <figcaption>The MantisFlybase assistant (Mantis in the chart) against three other agent harnesses on the six public scBench tasks, with the same model in each. Runs that passed, out of three per task.</figcaption>
+              </figure>
               <ul class="slide-links">
                 <li>
                   <a href="https://flybase.org" target="_blank" rel="noopener noreferrer">
@@ -321,11 +333,18 @@
                     <span class="link-url">home.withmantis.com</span>
                   </a>
                 </li>
+                <li>
+                  <a href="https://arxiv.org/abs/2602.09063" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">scBench</span>
+                    <span class="link-url">arxiv.org/abs/2602.09063</span>
+                  </a>
+                </li>
               </ul>
               <section class="slide-section">
                 <h3>Overview</h3>
                 <div class="slide-prose">
                   <p>MantisFlybase is a single-cell RNA-seq platform I built in the Kellis Lab. It runs a single-cell analysis end to end and ties the results to FlyBase, the reference database of Drosophila genes and genomes.</p>
+                  <p>The platform has an assistant that carries out analysis steps. We measured it as an agent harness on scBench, a single-cell benchmark with deterministic graders, against other harnesses running the same model.</p>
                   <p>It is part of my wider work in the lab on machine learning methods that integrate transcriptomics with neuronal morphology.</p>
                 </div>
               </section>
@@ -341,6 +360,18 @@
                     <dd>Single-cell RNA-seq, with FlyBase gene and genome annotations.</dd>
                   </div>
                   <div>
+                    <dt>Benchmark</dt>
+                    <dd>scBench: the six public tasks (QC, normalization, PCA, clustering, cell typing and differential expression), three trials each.</dd>
+                  </div>
+                  <div>
+                    <dt>Result</dt>
+                    <dd>18 of 18 runs passed with GPT 6.2 Sol, and 17 of 18 with DeepSeek V4.1 Flash.</dd>
+                  </div>
+                  <div>
+                    <dt>Caveat</dt>
+                    <dd>The fixes were developed on these same six tasks, so the final scores are not an independent test. The other harnesses were measured once, unchanged.</dd>
+                  </div>
+                  <div>
                     <dt>Language</dt>
                     <dd>Python.</dd>
                   </div>
@@ -349,6 +380,24 @@
                     <dd>Private lab repository.</dd>
                   </div>
                 </dl>
+              </section>
+              <section class="slide-section">
+                <h3>Figure</h3>
+                <div class="figs">
+                  <figure class="fig">
+                    <div class="fig-frame is-paper">
+                      <img
+                        src="static/figures/flybase-scbench-hillclimb.png"
+                        width="2160"
+                        height="1548"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Line charts of mean pass rate on six scBench tasks after each fix, rising from 33% to 100% with GPT 6.2 Sol and from 17% to 94% with DeepSeek V4.1 Flash."
+                      />
+                    </div>
+                    <figcaption>Pass rate on the six public scBench tasks after each fix, three trials per task. Dashed lines show the same model in two other harnesses.</figcaption>
+                  </figure>
+                </div>
               </section>
             </div>
           </article>
