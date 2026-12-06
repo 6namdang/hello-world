@@ -93,20 +93,33 @@
           <h2 id="summary-title">Summary</h2>
           <article class="entry prose">
             <p>
-              I am a computational biologist with a background in backend and machine learning engineering. After two years building low&#8209;latency monitoring APIs and predictive models, I now work on single&#8209;cell RNA&#8209;seq (scRNA&#8209;seq) analysis and multimodal foundation&#8209;model representation learning, in Manolis Kellis&rsquo;s Computational Biology Lab at MIT CSAIL and the Broad Institute and at the Spaulding Neuromodulation Center, Harvard Medical School.
+              I am a computational biologist in Manolis Kellis&rsquo;s Computational Biology Lab at MIT CSAIL and the Broad Institute, and a research scholar at the Spaulding Neuromodulation Center, Harvard Medical School. My research covers single&#8209;cell transcriptomics, computational drug discovery, and machine learning for biomedical data. I came to biology after two years as a backend and machine learning engineer, and I build the systems my research runs on.
+            </p>
+
+            <h3>Single&#8209;cell genomics</h3>
+            <p>
+              I built <a href="projects.html#singlecell-ai">SingleCell AI</a>, an end&#8209;to&#8209;end scRNA&#8209;seq analysis platform for <i>Drosophila</i>. It takes a dataset from raw counts through quality control, doublet detection, normalization, PCA, batch integration with Harmony or scVI, and Leiden clustering. On the resulting embedding it supports marker&#8209;gene detection, cell&#8209;type composition and pseudotime analysis, with genes resolved against FlyBase annotations. Its analysis agent is evaluated on scBench, a single&#8209;cell benchmark scored by deterministic graders.
             </p>
             <p>
-              In single&#8209;cell genomics, I built <a href="projects.html#singlecell-ai">SingleCell AI</a>, an end&#8209;to&#8209;end scRNA&#8209;seq platform for <i>Drosophila</i> that covers quality control, normalization, principal component analysis, clustering, cell&#8209;type annotation and differential expression, and resolves its results against FlyBase gene and genome annotations. Its analysis agent is benchmarked as a harness on the public scBench tasks, which are scored by deterministic graders. This work sits within the lab&rsquo;s effort on methods that integrate transcriptomic profiles with neuronal morphology, and on <a href="projects.html#mantis">Mantis</a>, an embedding and clustering platform for multimodal scientific data, where I lead the hospital integration and its ontology&#8209;based knowledge graph over EHR codes and insurance claims.
+              Alongside it, I work on multimodal foundation&#8209;model representation learning that integrates single&#8209;cell transcriptomes with neuronal morphology. I also lead the hospital integration of <a href="projects.html#mantis">Mantis</a>, the lab&rsquo;s embedding&#8209;based platform for multimodal scientific data, including its ontology&#8209;based knowledge graph over EHR codes and insurance claims.
+            </p>
+
+            <h3>Drug discovery</h3>
+            <p>
+              I co&#8209;developed <a href="projects.html#dockshift">Dockshift</a>, a target&#8209;based virtual screening pipeline first applied to hTERT telomerase. It pairs literature&#8209;grounded candidate retrieval with a published QSAR model that predicts pIC50 from Morgan fingerprints and RDKit descriptors, checks each compound against the model&rsquo;s applicability domain, and carries the shortlisted chemotypes into AlphaFold&nbsp;3 structure prediction, pocket detection and AutoDock Vina docking.
             </p>
             <p>
-              In clinical research, I build the data&#8209;collection infrastructure for longitudinal studies of pain and rehabilitation: <a href="projects.html#valor-integral">Valor and Integral</a>, two mobile platforms for continuous patient monitoring, and ecological momentary assessment (EMA) tooling that captures patient&#8209;reported outcomes between clinic visits, for a cohort of more than 40 concussion and burn&#8209;injury patients across three clinical sites.
+              <a href="projects.html#foldforward">FoldForward</a>, also built with collaborators, ranks hypotheses about the &alpha;7 nicotinic acetylcholine receptor and its chaperone RIC&#8209;3 by ESMFold structural confidence and literature evidence, then writes the selected hypothesis out as an executable wet&#8209;lab protocol. <a href="projects.html#resistrace">Resistrace</a> predicts antibiotic susceptibility in <i>Klebsiella pneumoniae</i> from an assembled genome, combining AMRFinderPlus resistance determinants with clade features from a MinHash phylogeny.
+            </p>
+
+            <h3>Machine learning and AI</h3>
+            <p>
+              In medical imaging, I <a href="projects.html#fcd-classification">classify focal cortical dysplasia</a> in drug&#8209;resistant epilepsy from hemispheric intensity asymmetry in T1&#8209;weighted MRI. The model is a sparse, L1&#8209;regularized logistic regression, validated by leave&#8209;one&#8209;out cross&#8209;validation and permutation testing (medRxiv preprint). At Spaulding, I built <a href="projects.html#valor-integral">Valor and Integral</a>, mobile platforms for continuous monitoring and ecological momentary assessment in a cohort of more than 40 concussion and burn&#8209;injury patients across three clinical sites.
             </p>
             <p>
-              My earlier research is in applied machine learning: sparse, L1&#8209;regularized <a href="projects.html#fcd-classification">classification of focal cortical dysplasia</a> from hemispheric intensity asymmetry in T1&#8209;weighted MRI, validated by leave&#8209;one&#8209;out cross&#8209;validation and permutation testing (medRxiv preprint); a bidirectional LSTM <a href="projects.html#serverless-firewall">intrusion detector</a> trained on CICIDS2017 and deployed serverless (IEEE CSCloud 2025); and feature&#8209;selection and probability&#8209;calibration studies of student <a href="projects.html#transfer-intentions">transfer</a> and <a href="projects.html#matriculation">matriculation</a> (ICES 2026 and two manuscripts).
+              I developed the bidirectional LSTM <a href="projects.html#serverless-firewall">intrusion detector</a> behind a serverless firewall, trained on CICIDS2017 (IEEE CSCloud 2025), and predictive models of student <a href="projects.html#transfer-intentions">transfer intentions</a> (ICES 2026) and <a href="projects.html#matriculation">matriculation</a>, with temporal validation and probability calibration. For AI agents, I built <a href="projects.html#kiki">Kiki</a>, a Model Context Protocol server that provides deterministic, provenance&#8209;tracked retrieval from NCBI, Ensembl, UniProt and ENA.
             </p>
-            <p>
-              I also build infrastructure for AI&#8209;assisted science: <a href="projects.html#kiki">Kiki</a>, a Model Context Protocol server that gives agents deterministic, provenance&#8209;tracked retrieval from NCBI, Ensembl, UniProt and ENA, and hackathon prototypes for <a href="projects.html#foldforward">ESMFold&#8209;informed hypothesis ranking</a>, <a href="projects.html#dockshift">QSAR&#8209;based virtual screening against hTERT</a>, and <a href="projects.html#resistrace">genome&#8209;based prediction of antimicrobial resistance</a> in <i>Klebsiella pneumoniae</i>.
-            </p>
+
             <p class="interests">
               My research interests are
               <span class="term">AI4Science</span>,

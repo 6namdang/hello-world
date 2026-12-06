@@ -315,6 +315,18 @@ body {
   margin-top: 0.85rem;
 }
 
+.prose h3 {
+  margin-top: 1.6rem;
+}
+
+.prose h3 + p {
+  margin-top: 0.4rem;
+}
+
+.prose p.interests {
+  margin-top: 1.6rem;
+}
+
 .term {
   text-decoration: underline;
   text-decoration-thickness: 1px;
