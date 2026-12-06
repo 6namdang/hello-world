@@ -1021,17 +1021,6 @@ html:has(.viewer[open]) {
   opacity: 0.88;
 }
 
-.section-more {
-  margin: 0;
-  padding: 1.15rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.section-more a {
-  color: var(--fg);
-  text-underline-offset: 0.18em;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
