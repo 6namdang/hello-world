@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Projects by Hoang Nam Dang with live demos: BurnX, FoldForward, FaceHelper, Launch Control, and more."
+      content="Projects by Hoang Nam Dang: Mantis and MantisFlybase at MIT CSAIL, research papers, hackathon winners BurnX, FoldForward and Dockshift, and other apps, with screenshots, links and technical details."
     />
     <meta name="theme-color" id="theme-color" content="#101114" />
     <title>Projects — Hoang Nam Dang</title>
@@ -72,409 +72,2123 @@
     <main id="top">
       <div class="wrap dash">
         <div class="deck-head">
-          <div>
-            <h1>Projects</h1>
-            <p class="lede dash-lede">9 projects with a live demo. Swipe, or use the arrow keys.</p>
+          <h1>Projects</h1>
+          <p class="lede dash-lede">23 projects: 9 in research, 6 from hackathons, 8 apps and tools. Swipe sideways, or use the arrow keys.</p>
+        </div>
+
+        <div class="deck-bar" id="deck-bar" hidden>
+          <div class="deck-bar-row">
+            <div class="deck-tabs" role="group" aria-label="Jump to a group">
+              <button type="button" class="text-button deck-tab" data-group-go="research">Research</button>
+              <button type="button" class="text-button deck-tab" data-group-go="hackathons">Hackathons</button>
+              <button type="button" class="text-button deck-tab" data-group-go="apps">Apps and tools</button>
+            </div>
+            <div class="deck-controls">
+              <label class="deck-jump">
+                <span class="visually-hidden">Jump to a project</span>
+                <select id="deck-jump">
+                <optgroup label="Research">
+                  <option value="0">Mantis</option>
+                  <option value="1">MantisFlybase</option>
+                  <option value="2">Valor and Integral</option>
+                  <option value="3">Focal cortical dysplasia classification</option>
+                  <option value="4">Interview Grader</option>
+                  <option value="5">Serverless intelligent firewall</option>
+                  <option value="6">Student transfer intentions</option>
+                  <option value="7">Matriculation prediction</option>
+                  <option value="8">Kiki</option>
+                </optgroup>
+                <optgroup label="Hackathons">
+                  <option value="9">BurnX</option>
+                  <option value="10">FoldForward</option>
+                  <option value="11">Dockshift</option>
+                  <option value="12">DiseaseX</option>
+                  <option value="13">Resistrace</option>
+                  <option value="14">Intern.so</option>
+                </optgroup>
+                <optgroup label="Apps and tools">
+                  <option value="15">FaceHelper</option>
+                  <option value="16">Launch Control</option>
+                  <option value="17">Food Button</option>
+                  <option value="18">Dx Cartographer</option>
+                  <option value="19">Lives in Erie</option>
+                  <option value="20">MNIST Experiment Manager</option>
+                  <option value="21">NeoSync</option>
+                  <option value="22">Hecaia Lab</option>
+                </optgroup>
+                </select>
+              </label>
+              <p class="deck-count" id="deck-count" aria-live="polite"></p>
+              <button type="button" class="text-button" id="deck-prev">Previous</button>
+              <button type="button" class="text-button" id="deck-next">Next</button>
+            </div>
           </div>
-          <div class="deck-controls" id="deck-controls" hidden>
-            <p class="deck-count" id="deck-count" aria-live="polite"></p>
-            <button type="button" class="text-button" id="deck-prev">Previous</button>
-            <button type="button" class="text-button" id="deck-next">Next</button>
+          <div class="deck-ticks" id="deck-ticks">
+            <button type="button" class="deck-tick" data-go="0" aria-label="Go to Mantis"></button>
+            <button type="button" class="deck-tick" data-go="1" aria-label="Go to MantisFlybase"></button>
+            <button type="button" class="deck-tick" data-go="2" aria-label="Go to Valor and Integral"></button>
+            <button type="button" class="deck-tick" data-go="3" aria-label="Go to Focal cortical dysplasia classification"></button>
+            <button type="button" class="deck-tick" data-go="4" aria-label="Go to Interview Grader"></button>
+            <button type="button" class="deck-tick" data-go="5" aria-label="Go to Serverless intelligent firewall"></button>
+            <button type="button" class="deck-tick" data-go="6" aria-label="Go to Student transfer intentions"></button>
+            <button type="button" class="deck-tick" data-go="7" aria-label="Go to Matriculation prediction"></button>
+            <button type="button" class="deck-tick" data-go="8" aria-label="Go to Kiki"></button>
+            <button type="button" class="deck-tick is-group-start" data-go="9" aria-label="Go to BurnX"></button>
+            <button type="button" class="deck-tick" data-go="10" aria-label="Go to FoldForward"></button>
+            <button type="button" class="deck-tick" data-go="11" aria-label="Go to Dockshift"></button>
+            <button type="button" class="deck-tick" data-go="12" aria-label="Go to DiseaseX"></button>
+            <button type="button" class="deck-tick" data-go="13" aria-label="Go to Resistrace"></button>
+            <button type="button" class="deck-tick" data-go="14" aria-label="Go to Intern.so"></button>
+            <button type="button" class="deck-tick is-group-start" data-go="15" aria-label="Go to FaceHelper"></button>
+            <button type="button" class="deck-tick" data-go="16" aria-label="Go to Launch Control"></button>
+            <button type="button" class="deck-tick" data-go="17" aria-label="Go to Food Button"></button>
+            <button type="button" class="deck-tick" data-go="18" aria-label="Go to Dx Cartographer"></button>
+            <button type="button" class="deck-tick" data-go="19" aria-label="Go to Lives in Erie"></button>
+            <button type="button" class="deck-tick" data-go="20" aria-label="Go to MNIST Experiment Manager"></button>
+            <button type="button" class="deck-tick" data-go="21" aria-label="Go to NeoSync"></button>
+            <button type="button" class="deck-tick" data-go="22" aria-label="Go to Hecaia Lab"></button>
           </div>
         </div>
 
         <section class="deck" id="deck" aria-roledescription="carousel" aria-label="Projects" tabindex="0">
           <article
             class="slide"
-            data-slug="burnx"
+            data-slug="mantis"
+            data-group="research"
             role="group"
             aria-roledescription="slide"
-            aria-label="1 of 9: BurnX"
+            aria-label="1 of 23: Mantis"
           >
-            <div class="slide-copy">
-              <p class="slide-index">01</p>
-              <h2>BurnX</h2>
-              <p class="slide-note">2026 · First place, MIT GrandHack</p>
-              <p class="slide-text">Burn monitoring and risk detection, with AI wound analysis and physician escalation.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://mitgrandhack.vercel.app" target="_blank" rel="noopener noreferrer">mitgrandhack.vercel.app</a></dd>
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>MIT CSAIL · Kellis Lab</span>
+                  <span>Dec 2025 – Present</span>
+                </p>
+                <h2>Mantis</h2>
+                <p class="slide-tagline">A visual data science platform that turns multimodal knowledge into a shared map where people and AI reason together.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">home.withmantis.com</span>
                 </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/mitgrandhack" target="_blank" rel="noopener noreferrer">github.com/6namdang/mitgrandhack</a></dd>
+                <a class="browser-shot" href="https://home.withmantis.com" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/mantis-1440.webp"
+                    srcset="assets/projects/mantis-1440.webp 1440w, assets/projects/mantis-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="eager"
+                    decoding="async"
+                    alt="Mantis home page with the headline “See the whole landscape.”"
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://home.withmantis.com" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Site</span>
+                    <span class="link-url">home.withmantis.com</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://kellislab.github.io/MantisDiscovery/" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Research</span>
+                    <span class="link-url">kellislab.github.io/MantisDiscovery</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/KellisLab/Mantis_SDK" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">SDK</span>
+                    <span class="link-url">github.com/KellisLab/Mantis_SDK</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Mantis is the Kellis Lab&#x27;s platform for what the lab calls cognitive cartography. It embeds documents, tables, media and scientific data, clusters them, and draws them as a map that researchers and AI agents explore together, with the evidence behind each answer kept in view.</p>
+                  <p>I work on it as a research assistant. I lead the Mantis4Hospital integration and its ontology-based knowledge graph, which maps EHR codes and insurance claims, and I built security dashboards and performance checks for the platform.</p>
                 </div>
-              </dl>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 5">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Ingest</strong>
+                    <span class="step-text">Text, PDFs, tables, images, audio, video, molecules and H5AD files, from uploads, GitHub, Hugging Face and literature search.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Embed and cluster</strong>
+                    <span class="step-text">Each record becomes a point in a high-dimensional space, so records that say similar things sit close together.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Map</strong>
+                    <span class="step-text">The points are drawn as an interactive map with named clusters, lasso selection and paths.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Reason</strong>
+                    <span class="step-text">Composer and MantisGPT answer from the selected region of the map and link back to the evidence.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">05</span>
+                    <strong>Share</strong>
+                    <span class="step-text">Journeys, vignettes and node-based workflows make an analysis repeatable.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Role</dt>
+                    <dd>Research assistant. Advisor: Manolis Kellis.</dd>
+                  </div>
+                  <div>
+                    <dt>My work</dt>
+                    <dd>Mantis4Hospital integration; an ontology-based knowledge graph over EHR codes and insurance claims; security dashboards and performance frameworks.</dd>
+                  </div>
+                  <div>
+                    <dt>Interfaces</dt>
+                    <dd>MCP tools, a command-line interface, a Python SDK, notebooks and a developer API.</dd>
+                  </div>
+                  <div>
+                    <dt>Models</dt>
+                    <dd>OpenAI, or private vLLM services chosen per space.</dd>
+                  </div>
+                  <div>
+                    <dt>Code</dt>
+                    <dd>The lab repositories are private. The Python SDK is public.</dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="slide-section">
+                <h3>Figure</h3>
+                <div class="figs">
+                  <figure class="fig">
+                    <div class="fig-frame">
+                      <img
+                        src="assets/projects/mantis-detail-1440.webp"
+                        width="1440"
+                        height="900"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Mantis site section titled Semantic spaces, with a scatter map of labelled clusters."
+                      />
+                    </div>
+                    <figcaption>The semantic spaces section of the Mantis site: records drawn as a map with named clusters.</figcaption>
+                  </figure>
+                </div>
+              </section>
             </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">mitgrandhack.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://mitgrandhack.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/burnx-1440.webp"
-                  srcset="assets/projects/burnx-1440.webp 1440w, assets/projects/burnx-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="eager"
-                  decoding="async"
-                  alt="BurnX landing page with the headline “Burn care, reimagined.”"
-                />
-              </a>
-            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="mantis-flybase"
+            data-group="research"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="2 of 23: MantisFlybase"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>MIT CSAIL · Kellis Lab</span>
+                  <span>2026</span>
+                </p>
+                <h2>MantisFlybase</h2>
+                <p class="slide-tagline">A single-cell RNA-seq platform that runs end to end and integrates FlyBase data.</p>
+              </header>
+              <p class="slide-nopic">The code is in a private lab repository, so there is no public screenshot here yet.</p>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://flybase.org" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">FlyBase</span>
+                    <span class="link-url">flybase.org</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://home.withmantis.com" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Mantis</span>
+                    <span class="link-url">home.withmantis.com</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>MantisFlybase is a single-cell RNA-seq platform I built in the Kellis Lab. It runs a single-cell analysis end to end and ties the results to FlyBase, the reference database of Drosophila genes and genomes.</p>
+                  <p>It is part of my wider work in the lab on machine learning methods that integrate transcriptomics with neuronal morphology.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Role</dt>
+                    <dd>Built the platform as a research assistant in the Kellis Lab.</dd>
+                  </div>
+                  <div>
+                    <dt>Data</dt>
+                    <dd>Single-cell RNA-seq, with FlyBase gene and genome annotations.</dd>
+                  </div>
+                  <div>
+                    <dt>Language</dt>
+                    <dd>Python.</dd>
+                  </div>
+                  <div>
+                    <dt>Code</dt>
+                    <dd>Private lab repository.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="valor-integral"
+            data-group="research"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="3 of 23: Valor and Integral"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>Harvard Medical School · Spaulding Neuromodulation Center</span>
+                  <span>Mar 2026 – Present</span>
+                </p>
+                <h2>Valor and Integral</h2>
+                <p class="slide-tagline">Mobile platforms for continuous monitoring and longitudinal outcome research in rehabilitation.</p>
+              </header>
+              <p class="slide-nopic">These apps handle patient data, so there are no public screenshots.</p>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>As a research scholar at the Spaulding Neuromodulation Center I work on chronic and phantom limb pain. I built Valor and Integral, two mobile platforms for continuous monitoring and longitudinal research of patient outcomes.</p>
+                  <p>Alongside them I built ecological momentary assessment (EMA) tooling, which collects patient-reported data between clinic visits.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Role</dt>
+                    <dd>Research scholar. Advisor: Kevin Pacheco-Barrios.</dd>
+                  </div>
+                  <div>
+                    <dt>Cohort</dt>
+                    <dd>More than 40 concussion and burn-injury patients across 3 clinical sites.</dd>
+                  </div>
+                  <div>
+                    <dt>EMA</dt>
+                    <dd>The assessment tooling captures 40 patient-reported data points.</dd>
+                  </div>
+                  <div>
+                    <dt>Research areas</dt>
+                    <dd>Burn injury rehabilitation, traumatic brain injury, and brain-computer interfaces for pain neuromodulation.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="fcd-classification"
+            data-group="research"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="4 of 23: Focal cortical dysplasia classification"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>Epilepsy imaging · medRxiv preprint</span>
+                  <span>2026</span>
+                </p>
+                <h2>Focal cortical dysplasia classification</h2>
+                <p class="slide-tagline">Detecting focal cortical dysplasia in drug-resistant epilepsy from hemispheric asymmetry in T1-weighted MRI.</p>
+              </header>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://doi.org/10.64898/2026.07.02.26357180" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Paper</span>
+                    <span class="link-url">doi.org/10.64898/2026.07.02.26357180</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/Focal-Cortical-Dysplasia-Classification-in-Drug-Resistant-Epilepsy" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/Focal-Cortical-Dysplasia-Classification-in-Drug-Resistant-Epilepsy</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/FCD-Epilepsy-MRI" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Explorer</span>
+                    <span class="link-url">github.com/6namdang/FCD-Epilepsy-MRI</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>A machine learning pipeline that classifies focal cortical dysplasia (FCD) from structural T1-weighted MRI. Instead of looking for the lesion directly, it measures how much each brain region differs from its counterpart in the other hemisphere, and classifies on that asymmetry.</p>
+                  <p>The work is written up in a medRxiv preprint on hemispheric asymmetry in FCD.</p>
+                </div>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Preprocess</strong>
+                    <span class="step-text">Skull-stripping with ANTsPyNet, then non-linear SyN registration to MNI152 space.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Extract</strong>
+                    <span class="step-text">Mean and standard deviation of intensity asymmetry between hemispheric counterparts, across 96 Harvard-Oxford atlas regions.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Classify</strong>
+                    <span class="step-text">Random forest, SVM and L1-regularized logistic regression, compared.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Validate</strong>
+                    <span class="step-text">Leave-one-out cross-validation and a 100-iteration permutation test.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Result</dt>
+                    <dd>L1 logistic regression reached 78.0% accuracy (p = 0.02).</dd>
+                  </div>
+                  <div>
+                    <dt>Top features</dt>
+                    <dd>Asymmetry in the inferior frontal gyrus and the temporal pole.</dd>
+                  </div>
+                  <div>
+                    <dt>Data</dt>
+                    <dd>OpenNeuro ds004199: 85 people with epilepsy due to FCD type II and 85 healthy controls.</dd>
+                  </div>
+                  <div>
+                    <dt>Companion app</dt>
+                    <dd>A Streamlit explorer for FLAIR-to-T1 registration with ANTs or SimpleITK, group template building, and a small diffusion model demo.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="interview-grader"
+            data-group="research"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="5 of 23: Interview Grader"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>Gannon University senior design · Sponsored by Lockheed Martin</span>
+                  <span>Aug 2024 – May 2025</span>
+                </p>
+                <h2>Interview Grader</h2>
+                <p class="slide-tagline">A computer vision system that estimates cognitive load from emotion and body-language cues in interview video.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">happydev123.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://happydev123.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/interview-grader-1440.webp"
+                    srcset="assets/projects/interview-grader-1440.webp 1440w, assets/projects/interview-grader-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Interview AI landing page with a Get Started button on a dark network background."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://happydev123.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">happydev123.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/AI-interview-grader" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/AI-interview-grader</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/emotionPose" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Prototype</span>
+                    <span class="link-url">github.com/6namdang/emotionPose</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>My senior design project at Gannon University, sponsored by Lockheed Martin. A Python and PyTorch computer vision system estimates cognitive load from emotion and body-language cues.</p>
+                  <p>A web app runs the analysis on live or recorded interview video and shows the result on a timeline.</p>
+                </div>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Capture</strong>
+                    <span class="step-text">Webcam video at 30 frames per second, with live transcription through the Web Speech API.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Track</strong>
+                    <span class="step-text">Face mesh with 468 landmarks, 17-joint body pose, hands and gaze direction, in the browser.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Classify</strong>
+                    <span class="step-text">A SmolVLM vision-language model hosted on Hugging Face reads frames for seven emotions.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Review</strong>
+                    <span class="step-text">Sessions are stored in S3 and replayed with emotion badges, flagged behaviors and a timeline of key moments.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>Next.js, React 19, Tailwind CSS, TensorFlow.js, AWS S3, Hugging Face inference.</dd>
+                  </div>
+                  <div>
+                    <dt>Emotions</dt>
+                    <dd>Anger, contempt, disgust, fear, happiness, sadness and surprise.</dd>
+                  </div>
+                  <div>
+                    <dt>Prototype</dt>
+                    <dd>MediaPipe holistic landmarks exported to CSV and four classical classifiers, at about 97% accuracy.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="serverless-firewall"
+            data-group="research"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="6 of 23: Serverless intelligent firewall"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>Gannon Network Security Lab · IEEE CSCloud 2025</span>
+                  <span>Jan 2024 – Jan 2026</span>
+                </p>
+                <h2>Serverless intelligent firewall</h2>
+                <p class="slide-tagline">An AI-driven firewall that runs serverless, with an LSTM intrusion detector trained on CICIDS2017.</p>
+              </header>
+              <figure class="slide-hero fig">
+                <div class="fig-frame is-paper">
+                  <img
+                    src="static/figures/firewall-fig4.webp"
+                    width="849"
+                    height="518"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Bar chart of class-wise performance of the LSTM model."
+                  />
+                </div>
+                <figcaption>Fig. 4 of the paper: class-wise performance of the LSTM model.</figcaption>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://doi.org/10.1109/cscloud66326.2025.00018" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Paper</span>
+                    <span class="link-url">doi.org/10.1109/cscloud66326.2025.00018</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/ids-cicids2017" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/ids-cicids2017</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Research with Ronny Bazan-Antequera at Gannon&#x27;s Network Security Lab. We proposed a cost-effective, reliable, serverless AI firewall for on-premises and virtual settings.</p>
+                  <p>I built and fine-tuned the LSTM intrusion detector on CICIDS2017. It reached 98% accuracy and outperformed SVM, k-NN and a neural network baseline.</p>
+                </div>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Data</strong>
+                    <span class="step-text">CICIDS2017 labelled network flows, with feature importance analysis.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Model</strong>
+                    <span class="step-text">A bidirectional LSTM in PyTorch classifies each flow.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Compare</strong>
+                    <span class="step-text">Benchmarked against SVM, k-NN and a feed-forward neural network.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Deploy</strong>
+                    <span class="step-text">Packaged as a container with an AWS Lambda handler, so inference runs serverless.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Result</dt>
+                    <dd>98% accuracy on CICIDS2017.</dd>
+                  </div>
+                  <div>
+                    <dt>Published</dt>
+                    <dd>Towards a Serverless Intelligent Firewall: AI-Driven Security, and Zero-Trust Architectures. IEEE CSCloud 2025, pp. 1–6.</dd>
+                  </div>
+                  <div>
+                    <dt>Authors</dt>
+                    <dd>Md Anisur Rahman Chowdhury, Hoang Nam Dang, Ronny Bazan-Antequera, Md. Sayham Khan, Md Razaul Karim and Sheheeda Manakkadu.</dd>
+                  </div>
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>Python, PyTorch, Docker, AWS Lambda.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="transfer-intentions"
+            data-group="research"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="7 of 23: Student transfer intentions"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>Gannon University · ICES 2026</span>
+                  <span>Jan 2026</span>
+                </p>
+                <h2>Student transfer intentions</h2>
+                <p class="slide-tagline">Predicting which students intend to transfer, with a feature selection method designed for the problem.</p>
+              </header>
+              <figure class="slide-hero fig">
+                <div class="fig-frame is-paper">
+                  <img
+                    src="static/figures/transfer-table3.webp"
+                    width="1043"
+                    height="502"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Table of model evaluation results under 7-fold cross-validation."
+                  />
+                </div>
+                <figcaption>Table III of the paper: model evaluation results under 7-fold cross-validation. Lasso regression reached R² = 0.334.</figcaption>
+              </figure>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>A study with Longfei Zhou on predicting student transfer intentions with machine learning. The paper benchmarks a set of models under 7-fold cross-validation and introduces a feature selection methodology for the task.</p>
+                  <p>It appeared in the proceedings of the 2nd International Conference on Education and Society (ICES 2026) at the University of Aizu.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Title</dt>
+                    <dd>Predictive Modeling of Student Transfer Intentions: A Comprehensive Machine Learning Approach with Novel Feature Selection Methodology.</dd>
+                  </div>
+                  <div>
+                    <dt>Authors</dt>
+                    <dd>Hoang Nam Dang and Longfei Zhou.</dd>
+                  </div>
+                  <div>
+                    <dt>Venue</dt>
+                    <dd>Proceedings of ICES 2026, University of Aizu, Fukushima, Japan.</dd>
+                  </div>
+                  <div>
+                    <dt>Best model</dt>
+                    <dd>Lasso regression, R² = 0.334.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="matriculation"
+            data-group="research"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="8 of 23: Matriculation prediction"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>Gannon Computer Science and Information Lab · Manuscripts</span>
+                  <span>2023 – 2025</span>
+                </p>
+                <h2>Matriculation prediction</h2>
+                <p class="slide-tagline">Predicting which admitted students will enroll, validated across time and checked for fairness.</p>
+              </header>
+              <figure class="slide-hero fig">
+                <div class="fig-frame is-paper">
+                  <img
+                    src="static/figures/matriculation-fig1.webp"
+                    width="710"
+                    height="1162"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Two panels: ROC curves and precision-recall curves for the benchmarked models."
+                  />
+                </div>
+                <figcaption>Fig. 1: (A) ROC and (B) precision-recall curves for the benchmarked models. CatBoost AUC-ROC = 0.829.</figcaption>
+              </figure>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Two manuscripts with Kefei Wang on university admissions data. The first builds a temporally valid deep ensemble for predicting international student matriculation, with fairness guarantees. The second predicts which admitted students will not matriculate.</p>
+                  <p>I benchmarked CatBoost, XGBoost and SVM models and calibrated the predicted probabilities.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Manuscript 1</dt>
+                    <dd>Temporally Valid Deep Ensemble Framework for International Student Matriculation Prediction with Fairness Guarantees.</dd>
+                  </div>
+                  <div>
+                    <dt>Manuscript 2</dt>
+                    <dd>Predicting Non-matriculating Admitted Students Using Machine Learning.</dd>
+                  </div>
+                  <div>
+                    <dt>Authors</dt>
+                    <dd>Hoang Nam Dang and Kefei Wang.</dd>
+                  </div>
+                  <div>
+                    <dt>Results</dt>
+                    <dd>CatBoost AUC-ROC of 0.829. Average precision of 0.451 on the test set after calibration.</dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="slide-section">
+                <h3>Figure</h3>
+                <div class="figs">
+                  <figure class="fig">
+                    <div class="fig-frame is-paper">
+                      <img
+                        src="static/figures/nonmatriculation-fig5.webp"
+                        width="629"
+                        height="479"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Precision-recall curve on the test set after probability calibration."
+                      />
+                    </div>
+                    <figcaption>Fig. 5 of the second manuscript: precision-recall curve on the test set after probability calibration (average precision 0.451).</figcaption>
+                  </figure>
+                </div>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="kiki"
+            data-group="research"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="9 of 23: Kiki"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Research</span>
+                  <span>Agents for biology · MCP server</span>
+                  <span>2026</span>
+                </p>
+                <h2>Kiki</h2>
+                <p class="slide-tagline">Deterministic biological data retrieval for AI agents, with provenance on every answer.</p>
+              </header>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://github.com/6namdang/kiki" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/kiki</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Kiki is a Model Context Protocol server that lets agents query biological databases and get the same answer for the same question.</p>
+                  <p>Every successful response comes back in a QueryManifest envelope with a deterministic query ID, a structured result and a provenance block. Errors use stable machine-readable codes.</p>
+                </div>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Call</strong>
+                    <span class="step-text">An agent calls one of 24 tools to search metadata, count records, fetch sequences or map identifiers.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Query</strong>
+                    <span class="step-text">Kiki queries NCBI Virus, NCBI E-utilities and BLAST, Ensembl, UniProt or ENA.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Return</strong>
+                    <span class="step-text">The result is wrapped in a QueryManifest with a deterministic query ID and provenance.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Audit</strong>
+                    <span class="step-text">A query history tool lists earlier runs, so a result can be traced and repeated.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Tools</dt>
+                    <dd>24 tools across six data domains.</dd>
+                  </div>
+                  <div>
+                    <dt>Sources</dt>
+                    <dd>NCBI Virus (through gget), NCBI nucleotide and assembly, BLAST, Ensembl REST and SQL, UniProt and ENA.</dd>
+                  </div>
+                  <div>
+                    <dt>Transports</dt>
+                    <dd>HTTP and stdio, for Cursor and Claude Desktop.</dd>
+                  </div>
+                  <div>
+                    <dt>Language</dt>
+                    <dd>Python.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="burnx"
+            data-group="hackathons"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="10 of 23: BurnX"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Hackathons</span>
+                  <span>MIT GrandHack</span>
+                  <span>Mar 2026</span>
+                </p>
+                <h2>BurnX</h2>
+                <p class="slide-tagline">Burn monitoring and risk detection, with AI wound analysis and escalation to clinicians.</p>
+                <p class="slide-note">First place, Trauma and Rehab track</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">mitgrandhack.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://mitgrandhack.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/burnx-1440.webp"
+                    srcset="assets/projects/burnx-1440.webp 1440w, assets/projects/burnx-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="BurnX landing page with the headline “Burn care, reimagined.”"
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://mitgrandhack.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">mitgrandhack.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/mitgrandhack" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Web</span>
+                    <span class="link-url">github.com/6namdang/mitgrandhack</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/BurnX" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Mobile</span>
+                    <span class="link-url">github.com/6namdang/BurnX</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/burnai" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">iOS</span>
+                    <span class="link-url">github.com/6namdang/burnai</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>BurnX helps people recovering from a burn at home, in the gap between discharge and the first follow-up visit. Patients photograph the wound and log symptoms each day, a vision model analyses the photo, and high-risk cases are flagged to clinicians.</p>
+                  <p>It won first place in the Trauma and Rehab track at MIT GrandHack 2026.</p>
+                </div>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 5">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Onboard</strong>
+                    <span class="step-text">Hospital onboarding collects baseline recovery information.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Log</strong>
+                    <span class="step-text">A daily four-step log: photo, symptom check, pain rating and care checklist.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Analyse</strong>
+                    <span class="step-text">A vision-language model analyses each photo and compares it with earlier ones.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Escalate</strong>
+                    <span class="step-text">High-risk cases are flagged, and the iOS app notifies nursing staff by SMS through Twilio.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">05</span>
+                    <strong>Track</strong>
+                    <span class="step-text">A recovery dashboard charts healing over time.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Web app</dt>
+                    <dd>React, React Router, Supabase, OpenRouter.</dd>
+                  </div>
+                  <div>
+                    <dt>Mobile app</dt>
+                    <dd>Expo React Native, Expo Router, TypeScript and AsyncStorage, with an Express API server.</dd>
+                  </div>
+                  <div>
+                    <dt>iOS app</dt>
+                    <dd>Swift, with a computer vision model and Twilio SMS.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
           </article>
           <article
             class="slide"
             data-slug="foldforward"
+            data-group="hackathons"
             role="group"
             aria-roledescription="slide"
-            aria-label="2 of 9: FoldForward"
+            aria-label="11 of 23: FoldForward"
           >
-            <div class="slide-copy">
-              <p class="slide-index">02</p>
-              <h2>FoldForward</h2>
-              <p class="slide-note">2026 · First place, HackNation AI</p>
-              <p class="slide-text">Agentic AI co-scientist for protein structure prediction. It takes a research question through a literature check and ranked hypotheses to a runnable wet-lab experiment plan.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://foldforward.vercel.app" target="_blank" rel="noopener noreferrer">foldforward.vercel.app</a></dd>
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Hackathons</span>
+                  <span>HackNation 5th Global AI Hackathon</span>
+                  <span>Apr 2026</span>
+                </p>
+                <h2>FoldForward</h2>
+                <p class="slide-tagline">An agentic co-scientist that takes a research question to a runnable wet-lab experiment plan.</p>
+                <p class="slide-note">First place, AI Scientist challenge</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">foldforward.vercel.app</span>
                 </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/foldforward" target="_blank" rel="noopener noreferrer">github.com/6namdang/foldforward</a></dd>
+                <a class="browser-shot" href="https://foldforward.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/foldforward-1440.webp"
+                    srcset="assets/projects/foldforward-1440.webp 1440w, assets/projects/foldforward-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="FoldForward landing page with the headline “Research question to runnable experiment.”"
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://foldforward.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">foldforward.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/foldforward" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/foldforward</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>FoldForward is a research-planning tool focused on the α7 nicotinic acetylcholine receptor and its RIC-3 chaperone. You type a scientific question. It checks the literature for prior work, ranks hypotheses using ESMFold folding confidence, and writes a wet-lab plan with materials, budget, timeline and validation.</p>
                 </div>
-              </dl>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Question</strong>
+                    <span class="step-text">Type a research question or pick an example.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Literature check</strong>
+                    <span class="step-text">One agent expands the query and scans OpenAlex and PubMed Central. A second flags whether similar or identical work exists.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Hypotheses</strong>
+                    <span class="step-text">ESMFold predicts structures for α7 and RIC-3, and hypotheses are ranked against the literature and folding confidence.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Experiment</strong>
+                    <span class="step-text">The chosen hypothesis becomes a structured masterplan and an executable Markdown protocol.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Frontend</dt>
+                    <dd>Next.js 16, React 19, Tailwind CSS v4.</dd>
+                  </div>
+                  <div>
+                    <dt>Backend</dt>
+                    <dd>Python 3.12, FastAPI, SQLite.</dd>
+                  </div>
+                  <div>
+                    <dt>Services</dt>
+                    <dd>OpenAI, OpenAlex, PubMed Central, UniProt, and ESMFold through the ESM Atlas.</dd>
+                  </div>
+                  <div>
+                    <dt>Fallbacks</dt>
+                    <dd>Without an API key, deterministic fallbacks still produce a complete plan.</dd>
+                  </div>
+                  <div>
+                    <dt>Team</dt>
+                    <dd>Constanze, Aleena Iraqui, Jakob Koch and Hoang Nam Dang.</dd>
+                  </div>
+                </dl>
+              </section>
             </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">foldforward.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://foldforward.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/foldforward-1440.webp"
-                  srcset="assets/projects/foldforward-1440.webp 1440w, assets/projects/foldforward-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="FoldForward landing page with the headline “Research question to runnable experiment.”"
-                />
-              </a>
-            </figure>
           </article>
           <article
             class="slide"
-            data-slug="facehelper"
+            data-slug="dockshift"
+            data-group="hackathons"
             role="group"
             aria-roledescription="slide"
-            aria-label="3 of 9: FaceHelper"
+            aria-label="12 of 23: Dockshift"
           >
-            <div class="slide-copy">
-              <p class="slide-index">03</p>
-              <h2>FaceHelper</h2>
-              <p class="slide-note">2026</p>
-              <p class="slide-text">Progressive web app that helps people with prosopagnosia (face blindness) recognize the people in their lives. Recognition runs on the device and nothing is uploaded.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://ghostface-nine.vercel.app" target="_blank" rel="noopener noreferrer">ghostface-nine.vercel.app</a></dd>
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Hackathons</span>
+                  <span>ScienceClaw · MIT Media Lab</span>
+                  <span>Oct – Nov 2026</span>
+                </p>
+                <h2>Dockshift</h2>
+                <p class="slide-tagline">Shortlists candidate small-molecule inhibitors for a protein target, starting with hTERT telomerase.</p>
+                <p class="slide-note">NVIDIA BioNeMo special prize · Third place, Nebius prize</p>
+              </header>
+              <figure class="slide-hero fig">
+                <div class="fig-frame">
+                  <img
+                    src="static/figures/dockshift.webp"
+                    width="1280"
+                    height="743"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Dockshift web interface showing the hTERT inhibitor pipeline with a target panel."
+                  />
                 </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/ghostface" target="_blank" rel="noopener noreferrer">github.com/6namdang/ghostface</a></dd>
+                <figcaption>Pipeline view of the Dockshift web interface.</figcaption>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://github.com/6namdang/dockshift" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/dockshift</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://scienceclawhack.ai/" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Event</span>
+                    <span class="link-url">scienceclawhack.ai</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Dockshift combines a literature search across PubMed, bioRxiv, ChemRxiv and PubChem with a published QSAR model that estimates inhibitory potency. It ranks candidates by predicted potency alongside their applicability-domain status and drug-likeness. The current target is hTERT telomerase (ChEMBL CHEMBL2916).</p>
+                  <p>Built with Aleena Iraqui, Kiki Chen and Klaus Park at ScienceClaw, October 30 to November 1, 2026.</p>
                 </div>
-              </dl>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Screen</strong>
+                    <span class="step-text">Scores the target&#x27;s defined candidate set: six prospective compounds from the source paper.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Literature</strong>
+                    <span class="step-text">A language model proposes compounds grounded in retrieved abstracts. Each must resolve in PubChem and pass a small-molecule size check.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Library</strong>
+                    <span class="step-text">Ranks 10,000 ChEMBL compounds by similarity to a known active, then clusters the top hits into distinct chemotypes.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Structure</strong>
+                    <span class="step-text">An AlphaFold 3 structure, TM-align and fpocket pocket detection, then AutoDock Vina docking after a scientist approves the plan.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>QSAR model</dt>
+                    <dd>An XGBoost regressor predicting pIC50, reused as published.</dd>
+                  </div>
+                  <div>
+                    <dt>Features</dt>
+                    <dd>A 2,048-bit Morgan fingerprint plus 195 RDKit descriptors.</dd>
+                  </div>
+                  <div>
+                    <dt>Training data</dt>
+                    <dd>616 ChEMBL compounds for CHEMBL2916.</dd>
+                  </div>
+                  <div>
+                    <dt>Held-out</dt>
+                    <dd>R² 0.533, RMSE 0.507, MAE 0.407.</dd>
+                  </div>
+                  <div>
+                    <dt>Interfaces</dt>
+                    <dd>A FastAPI REST API, a React web interface and an MCP server.</dd>
+                  </div>
+                  <div>
+                    <dt>Speed</dt>
+                    <dd>A library screen takes about 2.3 seconds once the library is cached.</dd>
+                  </div>
+                </dl>
+              </section>
             </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">ghostface-nine.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://ghostface-nine.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/facehelper-1440.webp"
-                  srcset="assets/projects/facehelper-1440.webp 1440w, assets/projects/facehelper-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="FaceHelper live recognition screen with the camera off and session controls."
-                />
-              </a>
-            </figure>
           </article>
           <article
             class="slide"
-            data-slug="launch-control"
+            data-slug="diseasex"
+            data-group="hackathons"
             role="group"
             aria-roledescription="slide"
-            aria-label="4 of 9: Launch Control"
+            aria-label="13 of 23: DiseaseX"
           >
-            <div class="slide-copy">
-              <p class="slide-index">04</p>
-              <h2>Launch Control</h2>
-              <p class="slide-note">2026</p>
-              <p class="slide-text">Buy, build, or pass. A decision dashboard that takes product trends from short videos to a purchase order a buyer can defend.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://demo1-fawn-psi.vercel.app" target="_blank" rel="noopener noreferrer">demo1-fawn-psi.vercel.app</a></dd>
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Hackathons</span>
+                  <span>HackPrinceton</span>
+                  <span>Apr 2026</span>
+                </p>
+                <h2>DiseaseX</h2>
+                <p class="slide-tagline">An offline, on-device triage companion for children at risk of severe malaria.</p>
+              </header>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://github.com/6namdang/diseaseX" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/diseaseX</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>DiseaseX is a mobile app for caregivers, community health workers and clinicians in places with little connectivity. It guides a structured assessment, answers questions with a language model that runs on the phone, and sends a full case summary to a clinician when a red flag appears.</p>
+                  <p>Only that alert needs a network connection.</p>
                 </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/demo1" target="_blank" rel="noopener noreferrer">github.com/6namdang/demo1</a></dd>
-                </div>
-              </dl>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 5">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Profile</strong>
+                    <span class="step-text">Age, weight, conditions and GPS location, checked against the WHO list of malaria-endemic regions.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Assess</strong>
+                    <span class="step-text">A guided questionnaire with six red flags adapted from WHO severe-malaria criteria, plus photos.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Ask</strong>
+                    <span class="step-text">Qwen3-0.6B runs on the device, with MiniLM embeddings and retrieval over a malaria knowledge base.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Smear</strong>
+                    <span class="step-text">Optional blood-smear analysis with MobileNetV2 on the device.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">05</span>
+                    <strong>Alert</strong>
+                    <span class="step-text">A red flag pushes the case summary and photos to the clinician through ntfy.sh.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Runtime</dt>
+                    <dd>Expo SDK 54, React Native 0.81, Expo Router.</dd>
+                  </div>
+                  <div>
+                    <dt>On-device AI</dt>
+                    <dd>llama.rn with Qwen3-0.6B (Q8), all-MiniLM-L6-v2 embeddings, and MobileNetV2 in TFLite.</dd>
+                  </div>
+                  <div>
+                    <dt>Storage</dt>
+                    <dd>SQLite on the device, with versioned migrations.</dd>
+                  </div>
+                  <div>
+                    <dt>Privacy</dt>
+                    <dd>No account and no cloud. Patient data stays on the phone.</dd>
+                  </div>
+                </dl>
+              </section>
             </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">demo1-fawn-psi.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://demo1-fawn-psi.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/launch-control-1440.webp"
-                  srcset="assets/projects/launch-control-1440.webp 1440w, assets/projects/launch-control-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Launch Control command dashboard with revenue figures, a weekly profit chart, and a product pipeline."
-                />
-              </a>
-            </figure>
           </article>
           <article
             class="slide"
-            data-slug="food-button"
+            data-slug="resistrace"
+            data-group="hackathons"
             role="group"
             aria-roledescription="slide"
-            aria-label="5 of 9: Food Button"
+            aria-label="14 of 23: Resistrace"
           >
-            <div class="slide-copy">
-              <p class="slide-index">05</p>
-              <h2>Food Button</h2>
-              <p class="slide-note">2026</p>
-              <p class="slide-text">Tap-to-count group ordering across ten food categories, with nearby restaurant search and direct ordering handoffs.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://oneclicktoeat.vercel.app" target="_blank" rel="noopener noreferrer">oneclicktoeat.vercel.app</a></dd>
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Hackathons</span>
+                  <span>Hack-Nation 6th Global AI Hackathon · Genome Firewall challenge</span>
+                  <span>Jul 2026</span>
+                </p>
+                <h2>Resistrace</h2>
+                <p class="slide-tagline">Predicts antibiotic resistance from a bacterial genome, before the lab results arrive.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">aaa-lyart-eight-77.vercel.app</span>
                 </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/oneclicktoeat" target="_blank" rel="noopener noreferrer">github.com/6namdang/oneclicktoeat</a></dd>
+                <a class="browser-shot" href="https://aaa-lyart-eight-77.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/resistrace-1440.webp"
+                    srcset="assets/projects/resistrace-1440.webp 1440w, assets/projects/resistrace-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Resistrace workbench showing a five-step Klebsiella pneumoniae dual-track analysis."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://aaa-lyart-eight-77.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">aaa-lyart-eight-77.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/aaa" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Frontend</span>
+                    <span class="link-url">github.com/6namdang/aaa</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/Resistrac" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">API</span>
+                    <span class="link-url">github.com/6namdang/Resistrac</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Resistrace turns an assembled bacterial genome into an early prediction of which antibiotics are likely to work. It keeps two lines of evidence independent: resistance genes found directly in the genome, and the lineage the genome belongs to.</p>
+                  <p>It is a decision-support tool for Klebsiella pneumoniae, and every result still needs confirmation by standard laboratory testing.</p>
                 </div>
-              </dl>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 5">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Load</strong>
+                    <span class="step-text">Assembled genomes come from NCBI or a FASTA file.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Annotate</strong>
+                    <span class="step-text">Pyrodigal predicts genes, and AMRFinderPlus calls resistance genes and mutations.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Phylogeny</strong>
+                    <span class="step-text">MinHash sketches with sourmash, Jaccard distances, a neighbor-joining tree and clade clustering.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Features</strong>
+                    <span class="step-text">Resistance markers and clade labels are combined in one feature table.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">05</span>
+                    <strong>Predict</strong>
+                    <span class="step-text">Five logistic-regression models score meropenem, gentamicin, piperacillin/tazobactam, ciprofloxacin and ceftazidime.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Frontend</dt>
+                    <dd>React, Tailwind CSS, shadcn/ui.</dd>
+                  </div>
+                  <div>
+                    <dt>API</dt>
+                    <dd>Python: NCBI genome search, in-memory gene prediction and hosted AMRFinderPlus.</dd>
+                  </div>
+                  <div>
+                    <dt>Models</dt>
+                    <dd>scikit-learn logistic regression, one per antibiotic.</dd>
+                  </div>
+                  <div>
+                    <dt>Scope</dt>
+                    <dd>Defensive decision support only.</dd>
+                  </div>
+                </dl>
+              </section>
             </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">oneclicktoeat.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://oneclicktoeat.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/food-button-1440.webp"
-                  srcset="assets/projects/food-button-1440.webp 1440w, assets/projects/food-button-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Food Button screen with a large pizza button, a tap counter, and a delivery address form."
-                />
-              </a>
-            </figure>
-          </article>
-          <article
-            class="slide"
-            data-slug="lives-in-erie"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="6 of 9: Lives in Erie"
-          >
-            <div class="slide-copy">
-              <p class="slide-index">06</p>
-              <h2>Lives in Erie</h2>
-              <p class="slide-note">2026</p>
-              <p class="slide-text">Website that brings life in Erie, Pennsylvania into one place: local events, student resources, housing, jobs, and community highlights.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://erie.vercel.app" target="_blank" rel="noopener noreferrer">erie.vercel.app</a></dd>
-                </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/LivesInErie" target="_blank" rel="noopener noreferrer">github.com/6namdang/LivesInErie</a></dd>
-                </div>
-              </dl>
-            </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">erie.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://erie.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/lives-in-erie-1440.webp"
-                  srcset="assets/projects/lives-in-erie-1440.webp 1440w, assets/projects/lives-in-erie-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Lives in Erie home page with “Erie PA” over an aerial photo of the bayfront at dusk."
-                />
-              </a>
-            </figure>
-          </article>
-          <article
-            class="slide"
-            data-slug="dx-cartographer"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="7 of 9: Dx Cartographer"
-          >
-            <div class="slide-copy">
-              <p class="slide-index">07</p>
-              <h2>Dx Cartographer</h2>
-              <p class="slide-note">2026</p>
-              <p class="slide-text">AI-assisted diagnostic mapping. Enter symptoms and findings, and it charts what is confirmed, ruled out, still to ask, and the possible diagnoses.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://dx-cartographer.vercel.app" target="_blank" rel="noopener noreferrer">dx-cartographer.vercel.app</a></dd>
-                </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/Dx-Cartographer" target="_blank" rel="noopener noreferrer">github.com/6namdang/Dx-Cartographer</a></dd>
-                </div>
-              </dl>
-            </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">dx-cartographer.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://dx-cartographer.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/dx-cartographer-1440.webp"
-                  srcset="assets/projects/dx-cartographer-1440.webp 1440w, assets/projects/dx-cartographer-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Dx Cartographer interface with a findings chat panel beside an empty diagnostic map."
-                />
-              </a>
-            </figure>
           </article>
           <article
             class="slide"
             data-slug="intern-so"
+            data-group="hackathons"
             role="group"
             aria-roledescription="slide"
-            aria-label="8 of 9: Intern.so"
+            aria-label="15 of 23: Intern.so"
           >
-            <div class="slide-copy">
-              <p class="slide-index">08</p>
-              <h2>Intern.so</h2>
-              <p class="slide-note">2025 · Built at an OpenAI hackathon</p>
-              <p class="slide-text">Team matching for students. Upload a resume, get matched with four complementary teammates, and build a real project in a 6 to 12 hour sprint.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://internso.vercel.app" target="_blank" rel="noopener noreferrer">internso.vercel.app</a></dd>
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Hackathons</span>
+                  <span>OpenAI hackathon</span>
+                  <span>Sep 2025</span>
+                </p>
+                <h2>Intern.so</h2>
+                <p class="slide-tagline">Team matching for students: upload a resume, get complementary teammates, and ship a project in a short sprint.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">internso.vercel.app</span>
                 </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/intern.so" target="_blank" rel="noopener noreferrer">github.com/6namdang/intern.so</a></dd>
+                <a class="browser-shot" href="https://internso.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/intern-so-1440.webp"
+                    srcset="assets/projects/intern-so-1440.webp 1440w, assets/projects/intern-so-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Intern.so landing page with the headline “Team Up. Build Fast. Ship Together.”"
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://internso.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">internso.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/intern.so" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/intern.so</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Intern.so matches students from different backgrounds into teams that complement each other, then gives each team a project to build in a sprint of a few hours.</p>
+                  <p>Inside a room the team gets a project brief generated from everyone&#x27;s resumes, a kanban board and real-time chat.</p>
                 </div>
-              </dl>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Onboard</strong>
+                    <span class="step-text">Sign up and upload a resume. Files go to Supabase storage.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Parse</strong>
+                    <span class="step-text">PyMuPDF splits the resume into sections, which are embedded and stored in Qdrant.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Match</strong>
+                    <span class="step-text">A queue groups people whose skills complement each other.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Build</strong>
+                    <span class="step-text">GPT-OSS proposes a project from the team&#x27;s resumes. The room has a kanban board and chat over Supabase broadcast.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Frontend</dt>
+                    <dd>Vite, React, React Router, Supabase.</dd>
+                  </div>
+                  <div>
+                    <dt>Backend</dt>
+                    <dd>Python, FastAPI, Qdrant, Supabase, and GPT-OSS 20B through OpenRouter.</dd>
+                  </div>
+                  <div>
+                    <dt>Hard part</dt>
+                    <dd>Race conditions when several people joined a team at the same moment.</dd>
+                  </div>
+                </dl>
+              </section>
             </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">internso.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://internso.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/intern-so-1440.webp"
-                  srcset="assets/projects/intern-so-1440.webp 1440w, assets/projects/intern-so-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Intern.so landing page with the headline “Team Up. Build Fast. Ship Together.”"
-                />
-              </a>
-            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="facehelper"
+            data-group="apps"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="16 of 23: FaceHelper"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Apps and tools</span>
+                  <span>Accessibility · Progressive web app</span>
+                  <span>2026</span>
+                </p>
+                <h2>FaceHelper</h2>
+                <p class="slide-tagline">Helps people with prosopagnosia (face blindness) recognize the people in their lives.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">ghostface-nine.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://ghostface-nine.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/facehelper-1440.webp"
+                    srcset="assets/projects/facehelper-1440.webp 1440w, assets/projects/facehelper-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="FaceHelper live recognition screen with the camera off and session controls."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://ghostface-nine.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">ghostface-nine.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/ghostface" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/ghostface</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>FaceHelper is an installable web app that recognizes enrolled faces through the phone camera and shows, or speaks, the person&#x27;s name.</p>
+                  <p>All recognition runs on the device and nothing is uploaded. It keeps working offline after the first load.</p>
+                </div>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Enroll</strong>
+                    <span class="step-text">Capture 3 to 20 photos of a person from different angles.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Detect</strong>
+                    <span class="step-text">Tiny Face Detector finds faces and 68 landmarks in each camera frame.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Match</strong>
+                    <span class="step-text">A 128-dimensional face descriptor is compared with the enrolled people.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Announce</strong>
+                    <span class="step-text">The name appears on screen, with optional text-to-speech.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>Vanilla JavaScript, face-api on TensorFlow.js, IndexedDB and a service worker.</dd>
+                  </div>
+                  <div>
+                    <dt>Models</dt>
+                    <dd>TinyFaceDetector, FaceLandmark68 and FaceRecognition, about 7 MB in total.</dd>
+                  </div>
+                  <div>
+                    <dt>Privacy</dt>
+                    <dd>Face data is stored only in the browser. No account.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="launch-control"
+            data-group="apps"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="17 of 23: Launch Control"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Apps and tools</span>
+                  <span>Retail decisions · Dashboard</span>
+                  <span>2026</span>
+                </p>
+                <h2>Launch Control</h2>
+                <p class="slide-tagline">Buy, build, or pass: a decision dashboard that takes product trends from short videos to a purchase order.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">demo1-fawn-psi.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://demo1-fawn-psi.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/launch-control-1440.webp"
+                    srcset="assets/projects/launch-control-1440.webp 1440w, assets/projects/launch-control-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Launch Control command dashboard with revenue figures, a weekly profit chart, and a product pipeline."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://demo1-fawn-psi.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">demo1-fawn-psi.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/demo1" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/demo1</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Launch Control is a command dashboard for a buyer deciding what to stock. It follows products from trend signal to purchase order, with revenue figures, a weekly profit chart and a product pipeline, so each decision can be defended.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>TypeScript and Python: Next.js, React, Recharts, Framer Motion and Zod.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="food-button"
+            data-group="apps"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="18 of 23: Food Button"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Apps and tools</span>
+                  <span>Group ordering</span>
+                  <span>2026</span>
+                </p>
+                <h2>Food Button</h2>
+                <p class="slide-tagline">Tap once per person, pick a cuisine, and find a place to order from.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">oneclicktoeat.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://oneclicktoeat.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/food-button-1440.webp"
+                    srcset="assets/projects/food-button-1440.webp 1440w, assets/projects/food-button-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Food Button screen with a large pizza button, a tap counter, and a delivery address form."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://oneclicktoeat.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">oneclicktoeat.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/oneclicktoeat" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/oneclicktoeat</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Food Button is a tap-to-count group ordering experience across ten food categories. It searches nearby restaurants, compares them on a board, remembers the places you liked, and hands off to the restaurant&#x27;s own ordering page.</p>
+                </div>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 4">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Count</strong>
+                    <span class="step-text">Tap the food button once per person.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Locate</strong>
+                    <span class="step-text">Share the device location to search nearby restaurants through Google Places.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Compare</strong>
+                    <span class="step-text">A comparison board shows checked, passed and finalist restaurants.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">04</span>
+                    <strong>Order</strong>
+                    <span class="step-text">Open the chosen restaurant&#x27;s website or its Google Maps ordering options.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>Vite, React and TypeScript, with an Express API.</dd>
+                  </div>
+                  <div>
+                    <dt>Keys</dt>
+                    <dd>API keys stay on the server. With no keys it falls back to local merchant data.</dd>
+                  </div>
+                  <div>
+                    <dt>Categories</dt>
+                    <dd>Pizza, burgers, sushi, Chinese, Mexican, Thai, Indian, breakfast, desserts and healthy.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="dx-cartographer"
+            data-group="apps"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="19 of 23: Dx Cartographer"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Apps and tools</span>
+                  <span>Clinical reasoning</span>
+                  <span>2026</span>
+                </p>
+                <h2>Dx Cartographer</h2>
+                <p class="slide-tagline">AI-assisted diagnostic mapping: chart what is confirmed, what is ruled out, and what to ask next.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">dx-cartographer.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://dx-cartographer.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/dx-cartographer-1440.webp"
+                    srcset="assets/projects/dx-cartographer-1440.webp 1440w, assets/projects/dx-cartographer-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Dx Cartographer interface with a findings chat panel beside an empty diagnostic map."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://dx-cartographer.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">dx-cartographer.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/Dx-Cartographer" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/Dx-Cartographer</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Dx Cartographer turns a list of symptoms and findings into a map of the diagnostic picture. As you enter findings in the chat panel, it charts what is confirmed, what is ruled out, what to ask next, and the possible diagnoses.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>A single-page app in HTML and JavaScript.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="lives-in-erie"
+            data-group="apps"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="20 of 23: Lives in Erie"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Apps and tools</span>
+                  <span>Community</span>
+                  <span>2026</span>
+                </p>
+                <h2>Lives in Erie</h2>
+                <p class="slide-tagline">Life in Erie, Pennsylvania in one place.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">erie.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://erie.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/lives-in-erie-1440.webp"
+                    srcset="assets/projects/lives-in-erie-1440.webp 1440w, assets/projects/lives-in-erie-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Lives in Erie home page with “Erie PA” over an aerial photo of the bayfront at dusk."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://erie.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">erie.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/LivesInErie" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/LivesInErie</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/livesInErie-backend" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Backend</span>
+                    <span class="link-url">github.com/6namdang/livesInErie-backend</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Lives in Erie brings together local events, student resources, housing, jobs and community highlights for the City of Erie. It is built to be fast, simple and easy to contribute to.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>Vite, React, TypeScript, Tailwind CSS, Leaflet and Recharts.</dd>
+                  </div>
+                  <div>
+                    <dt>Tooling</dt>
+                    <dd>ESLint, Prettier, and CI/CD pipelines for testing and deployment.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
           </article>
           <article
             class="slide"
             data-slug="mnist-experiment-manager"
+            data-group="apps"
             role="group"
             aria-roledescription="slide"
-            aria-label="9 of 9: MNIST Experiment Manager"
+            aria-label="21 of 23: MNIST Experiment Manager"
           >
-            <div class="slide-copy">
-              <p class="slide-index">09</p>
-              <h2>MNIST Experiment Manager</h2>
-              <p class="slide-note">2025</p>
-              <p class="slide-text">Web interface for running MNIST classification experiments: set hyperparameters, follow training in real time, and compare runs.</p>
-              <dl class="slide-links">
-                <div>
-                  <dt>Demo</dt>
-                  <dd><a href="https://mnist-paramtuner.vercel.app" target="_blank" rel="noopener noreferrer">mnist-paramtuner.vercel.app</a></dd>
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Apps and tools</span>
+                  <span>Machine learning tooling</span>
+                  <span>2025</span>
+                </p>
+                <h2>MNIST Experiment Manager</h2>
+                <p class="slide-tagline">Run MNIST classification experiments from the browser and compare the results.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">mnist-paramtuner.vercel.app</span>
                 </div>
-                <div>
-                  <dt>GitHub</dt>
-                  <dd><a href="https://github.com/6namdang/MNIST-Experiment-Manager" target="_blank" rel="noopener noreferrer">github.com/6namdang/MNIST-Experiment-Manager</a></dd>
+                <a class="browser-shot" href="https://mnist-paramtuner.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/mnist-experiment-manager-1440.webp"
+                    srcset="assets/projects/mnist-experiment-manager-1440.webp 1440w, assets/projects/mnist-experiment-manager-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="MNIST Experiment Manager form with sliders for learning rate, batch size, epochs, and layers."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://mnist-paramtuner.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Demo</span>
+                    <span class="link-url">mnist-paramtuner.vercel.app</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/6namdang/MNIST-Experiment-Manager" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">GitHub</span>
+                    <span class="link-url">github.com/6namdang/MNIST-Experiment-Manager</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>A web interface for MNIST experiments. Set the hyperparameters, follow training in real time, and compare runs side by side with interactive charts. Configurations and results are stored, so experiments can be revisited.</p>
                 </div>
-              </dl>
+              </section>
+              <section class="slide-section is-wide">
+                <h3>How it works</h3>
+                <ol class="steps" style="--steps: 3">
+                  <li>
+                    <span class="step-n">01</span>
+                    <strong>Configure</strong>
+                    <span class="step-text">Learning rate, batch size, epochs and layers.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">02</span>
+                    <strong>Train</strong>
+                    <span class="step-text">The Flask API runs the job and reports progress in real time.</span>
+                  </li>
+                  <li>
+                    <span class="step-n">03</span>
+                    <strong>Compare</strong>
+                    <span class="step-text">Charts of training metrics across experiments.</span>
+                  </li>
+                </ol>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>A Next.js frontend, a Flask API and SQLite.</dd>
+                  </div>
+                </dl>
+              </section>
             </div>
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="browser-dots"><i></i><i></i><i></i></span>
-                <span class="browser-url">mnist-paramtuner.vercel.app</span>
-              </div>
-              <a class="browser-shot" href="https://mnist-paramtuner.vercel.app" target="_blank" rel="noopener noreferrer">
-                <img
-                  src="assets/projects/mnist-experiment-manager-1440.webp"
-                  srcset="assets/projects/mnist-experiment-manager-1440.webp 1440w, assets/projects/mnist-experiment-manager-2880.webp 2880w"
-                  sizes="(min-width: 900px) 56vw, 100vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="MNIST Experiment Manager form with sliders for learning rate, batch size, epochs, and layers."
-                />
-              </a>
-            </figure>
+          </article>
+          <article
+            class="slide"
+            data-slug="neosync"
+            data-group="apps"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="22 of 23: NeoSync"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Apps and tools</span>
+                  <span>Lab website · Spaulding Rehabilitation, Harvard Medical School</span>
+                  <span>2026</span>
+                </p>
+                <h2>NeoSync</h2>
+                <p class="slide-tagline">Website for the NeoSync lab, which studies the neurobiology of pain and the complexity of rehabilitation.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">neosync-gilt.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://neosync-gilt.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/neosync-1440.webp"
+                    srcset="assets/projects/neosync-1440.webp 1440w, assets/projects/neosync-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="NeoSync home page with the lab name over a fluorescence image of brain tissue."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://neosync-gilt.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Site</span>
+                    <span class="link-url">neosync-gilt.vercel.app</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>The site for the NeoSync lab at Spaulding Rehabilitation Hospital, led by Kevin Pacheco-Barrios. It has pages for people, research areas, publications, figures and lab life.</p>
+                  <p>Content lives in typed collections, so lab members can add a publication or a photo without touching the layout. The site is still being filled in.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>Astro, Tailwind CSS and TypeScript.</dd>
+                  </div>
+                  <div>
+                    <dt>Sections</dt>
+                    <dd>People, Research, Publications, Figures, Lab Life and Contact.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </article>
+          <article
+            class="slide"
+            data-slug="hecaia"
+            data-group="apps"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="23 of 23: Hecaia Lab"
+          >
+            <div class="slide-inner">
+              <header class="slide-head">
+                <p class="slide-kicker">
+                  <span>Apps and tools</span>
+                  <span>Wet-lab research platform · Landing site</span>
+                  <span>2026</span>
+                </p>
+                <h2>Hecaia Lab</h2>
+                <p class="slide-tagline">Landing site for Hecaia Lab, a tool for safe, interpretable and verifiable AI-assisted wet-lab research.</p>
+              </header>
+              <figure class="slide-hero browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">hecaia.vercel.app</span>
+                </div>
+                <a class="browser-shot" href="https://hecaia.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <img
+                    src="assets/projects/hecaia-1440.webp"
+                    srcset="assets/projects/hecaia-1440.webp 1440w, assets/projects/hecaia-2880.webp 2880w"
+                    sizes="(min-width: 1000px) 928px, 100vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Hecaia Lab landing page with the word Hecaia over a forested mountain landscape."
+                  />
+                </a>
+              </figure>
+              <ul class="slide-links">
+                <li>
+                  <a href="https://hecaia.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span class="link-kind">Site</span>
+                    <span class="link-url">hecaia.vercel.app</span>
+                  </a>
+                </li>
+              </ul>
+              <section class="slide-section">
+                <h3>Overview</h3>
+                <div class="slide-prose">
+                  <p>Hecaia Lab is working on reliable, interpretable and verifiable scientific discovery with AI. This is its landing site, with product, team and FAQ sections and sign-up.</p>
+                </div>
+              </section>
+              <section class="slide-section">
+                <h3>Technical details</h3>
+                <dl class="facts">
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>Next.js, React, Supabase and Vercel Analytics.</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
           </article>
         </section>
-
-        <div class="deck-ticks" id="deck-ticks" hidden>
-            <button type="button" class="deck-tick" data-go="0" aria-label="Go to BurnX"></button>
-            <button type="button" class="deck-tick" data-go="1" aria-label="Go to FoldForward"></button>
-            <button type="button" class="deck-tick" data-go="2" aria-label="Go to FaceHelper"></button>
-            <button type="button" class="deck-tick" data-go="3" aria-label="Go to Launch Control"></button>
-            <button type="button" class="deck-tick" data-go="4" aria-label="Go to Food Button"></button>
-            <button type="button" class="deck-tick" data-go="5" aria-label="Go to Lives in Erie"></button>
-            <button type="button" class="deck-tick" data-go="6" aria-label="Go to Dx Cartographer"></button>
-            <button type="button" class="deck-tick" data-go="7" aria-label="Go to Intern.so"></button>
-            <button type="button" class="deck-tick" data-go="8" aria-label="Go to MNIST Experiment Manager"></button>
-        </div>
       </div>
     </main>
 

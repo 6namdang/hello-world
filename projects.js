@@ -3,9 +3,10 @@
   if (!deck) return;
 
   var slides = Array.prototype.slice.call(deck.querySelectorAll(".slide"));
-  var controls = document.getElementById("deck-controls");
-  var tickRow = document.getElementById("deck-ticks");
-  var ticks = Array.prototype.slice.call(tickRow.querySelectorAll(".deck-tick"));
+  var bar = document.getElementById("deck-bar");
+  var ticks = Array.prototype.slice.call(bar.querySelectorAll(".deck-tick"));
+  var tabs = Array.prototype.slice.call(bar.querySelectorAll(".deck-tab"));
+  var jump = document.getElementById("deck-jump");
   var count = document.getElementById("deck-count");
   var prev = document.getElementById("deck-prev");
   var next = document.getElementById("deck-next");
@@ -13,6 +14,7 @@
   var current = -1;
   var goal = 0;
   var settle = 0;
+  var sizer = null;
 
   function fromHash() {
     var slug = window.location.hash.slice(1);
@@ -25,13 +27,31 @@
     return number < 10 ? "0" + number : String(number);
   }
 
+  // The deck is as tall as the slide on screen, so a short slide is not followed by blank space.
+  function fit() {
+    if (current < 0) return;
+    deck.style.height = slides[current].offsetHeight + "px";
+  }
+
+  // Bring the top of the deck back under the sticky bar when a slide change happens further down.
+  function toTop() {
+    var header = document.querySelector(".site-header");
+    var offset = (header ? header.offsetHeight : 0) + bar.offsetHeight;
+    var top = deck.getBoundingClientRect().top + window.pageYOffset - offset;
+    if (window.pageYOffset > top + 1) {
+      window.scrollTo({ top: top, behavior: still.matches ? "auto" : "smooth" });
+    }
+  }
+
   function setCurrent(index, updateHash) {
     if (index === current) return;
     current = index;
+    var group = slides[index].getAttribute("data-group");
 
     slides.forEach(function (slide, position) {
       var active = position === index;
       slide.inert = !active;
+      slide.classList.toggle("is-shown", active);
     });
 
     ticks.forEach(function (tick, position) {
@@ -39,9 +59,21 @@
       else tick.removeAttribute("aria-current");
     });
 
+    tabs.forEach(function (tab) {
+      if (tab.getAttribute("data-group-go") === group) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    });
+
+    jump.value = String(index);
     count.textContent = pad(index + 1) + " / " + pad(slides.length);
     prev.disabled = index === 0;
     next.disabled = index === slides.length - 1;
+
+    if (sizer) {
+      sizer.disconnect();
+      sizer.observe(slides[index]);
+    }
+    fit();
 
     if (updateHash && window.history && history.replaceState) {
       history.replaceState(null, "", "#" + slides[index].getAttribute("data-slug"));
@@ -55,6 +87,7 @@
       left: slides[target].offsetLeft - deck.offsetLeft,
       behavior: instant || still.matches ? "auto" : "smooth",
     });
+    if (!instant) toTop();
   }
 
   function nearest() {
@@ -74,6 +107,7 @@
   deck.addEventListener("scroll", function () {
     window.clearTimeout(settle);
     settle = window.setTimeout(function () {
+      if (goal !== current) toTop();
       goal = current;
     }, 200);
     if (frame) return;
@@ -97,6 +131,20 @@
     });
   });
 
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var group = tab.getAttribute("data-group-go");
+      var first = slides.findIndex(function (slide) {
+        return slide.getAttribute("data-group") === group;
+      });
+      if (first >= 0) go(first);
+    });
+  });
+
+  jump.addEventListener("change", function () {
+    go(Number(jump.value));
+  });
+
   document.addEventListener("keydown", function (event) {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     var tag = event.target && event.target.tagName;
@@ -104,8 +152,6 @@
 
     if (event.key === "ArrowRight") go(current + 1);
     else if (event.key === "ArrowLeft") go(current - 1);
-    else if (event.key === "Home") go(0);
-    else if (event.key === "End") go(slides.length - 1);
     else return;
 
     event.preventDefault();
@@ -113,6 +159,7 @@
 
   window.addEventListener("resize", function () {
     go(goal, true);
+    fit();
   });
 
   window.addEventListener("hashchange", function () {
@@ -120,23 +167,10 @@
     if (index >= 0) go(index);
   });
 
-  controls.hidden = false;
-  tickRow.hidden = false;
+  if ("ResizeObserver" in window) sizer = new ResizeObserver(fit);
 
-  if ("IntersectionObserver" in window) {
-    var reveal = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          entry.target.classList.toggle("is-shown", entry.intersectionRatio > 0.12);
-        });
-      },
-      { root: deck, threshold: [0, 0.12, 0.5] }
-    );
-    slides.forEach(function (slide) {
-      reveal.observe(slide);
-    });
-    deck.classList.add("is-live");
-  }
+  bar.hidden = false;
+  deck.classList.add("is-live");
 
   var start = fromHash();
   if (start > 0) go(start, true);
