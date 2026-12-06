@@ -1046,7 +1046,7 @@ html:has(.viewer[open]) {
   max-width: 44rem;
 }
 
-/* Map of the projects by theme. Each chip jumps to its slide. */
+/* Map of the projects: a graph on wide screens, grouped chips on narrow ones. */
 .kmap {
   margin-top: 1.5rem;
   border-top: 1px solid var(--line);
@@ -1085,23 +1085,118 @@ html:has(.viewer[open]) {
   padding-bottom: 0.5rem;
 }
 
-.kmap-key,
-.kmap-cluster ul {
+.kmap-key {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0;
+  gap: 0.4rem 1.4rem;
+  margin: 0 0 0.9rem;
   padding: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
   list-style: none;
 }
 
-.kmap-key {
-  margin-bottom: 0.9rem;
+.kmap-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-.kmap-key .kmap-chip {
-  color: var(--muted);
-  font-size: 0.75rem;
+.kmap-key-mark {
+  width: 1rem;
+  height: 1rem;
+}
+
+.kmap-key .kmap-key-lines {
+  display: none;
+}
+
+.kmap-key-line {
+  width: 1.6rem;
+  border-top: 1px solid var(--muted);
+}
+
+.kmap-key-line.is-related {
+  border-top-style: dashed;
+}
+
+.kmap-graph {
+  display: none;
+}
+
+.kmap-graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kg-edge {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.4;
+  transition: opacity 160ms ease;
+}
+
+.kg-edge.is-related {
+  stroke-dasharray: 2 5;
+  opacity: 0.6;
+}
+
+/* Lines of the project on screen are drawn at full strength. */
+.kg-edge.is-on {
+  stroke: var(--fg);
+  opacity: 1;
+}
+
+.kg-hub {
+  fill: var(--fg);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.kg-count {
+  fill: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.kg-hit {
+  fill: transparent;
+}
+
+.kg-mark {
+  fill: var(--bg);
+  stroke: var(--fg);
+  stroke-width: 1.25;
+}
+
+.kg-node text {
+  fill: var(--muted);
+  font-size: 13.5px;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.kg-node:hover text,
+.kg-node:focus-visible text,
+.kg-node[aria-current] text {
+  fill: var(--fg);
+}
+
+.kg-node:hover .kg-mark,
+.kg-node[aria-current] .kg-mark,
+.kmap-key-mark .kg-mark {
+  stroke: var(--fg);
+}
+
+.kg-node[aria-current] .kg-mark {
+  fill: var(--fg);
+}
+
+.kg-node[aria-current] text {
+  font-weight: 600;
 }
 
 .kmap-grid {
@@ -1124,6 +1219,15 @@ html:has(.viewer[open]) {
   letter-spacing: 0;
 }
 
+.kmap-cluster ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .kmap-count {
   margin-left: 0.35rem;
   color: var(--muted);
@@ -1131,7 +1235,6 @@ html:has(.viewer[open]) {
   font-variant-numeric: tabular-nums;
 }
 
-/* The outline says where a project came from: solid research, dashed hackathon, dotted app. */
 .kmap-chip {
   display: inline-block;
   padding: 0.28rem 0.7rem;
@@ -1148,7 +1251,7 @@ html:has(.viewer[open]) {
 }
 
 .kmap-chip.is-apps {
-  border-style: dotted;
+  border-radius: 4px;
 }
 
 a.kmap-chip:hover {
@@ -1168,16 +1271,16 @@ a.kmap-chip[aria-current] {
 }
 
 @media (min-width: 1000px) {
+  .kmap-graph {
+    display: block;
+  }
+
+  .kmap-key .kmap-key-lines {
+    display: flex;
+  }
+
   .kmap-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .kmap-cluster {
-    grid-column: span 2;
-  }
-
-  .kmap-cluster:nth-child(-n + 2) {
-    grid-column: span 3;
+    display: none;
   }
 }
 

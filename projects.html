@@ -77,13 +77,80 @@
         </div>
 
         <details class="kmap" id="kmap" open>
-          <summary>Map of all 23 projects by theme</summary>
+          <summary>Projects and connections</summary>
           <div class="kmap-body">
             <ul class="kmap-key" aria-label="Key">
-              <li><span class="kmap-chip is-research">Research</span></li>
-              <li><span class="kmap-chip is-hackathons">Hackathon</span></li>
-              <li><span class="kmap-chip is-apps">App or tool</span></li>
+              <li><svg class="kmap-key-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="kg-mark" cx="8" cy="8" r="4.5"/></svg>Research</li>
+              <li><svg class="kmap-key-mark" viewBox="0 0 16 16" aria-hidden="true"><path class="kg-mark" d="M8 2L14 8L8 14L2 8Z"/></svg>Hackathon</li>
+              <li><svg class="kmap-key-mark" viewBox="0 0 16 16" aria-hidden="true"><rect class="kg-mark" x="3.5" y="3.5" width="9" height="9"/></svg>App or tool</li>
+              <li class="kmap-key-lines"><span class="kmap-key-line"></span>Theme</li>
+              <li class="kmap-key-lines"><span class="kmap-key-line is-related"></span>Related projects</li>
             </ul>
+            <div class="kmap-graph">
+              <svg viewBox="0 32 1160 694" role="group" aria-label="Graph of the projects and the themes they connect to">
+                <line class="kg-edge" data-node="kiki" x1="234.4" y1="214.3" x2="102.5" y2="125"/>
+                <line class="kg-edge" data-node="mantis-flybase" x1="203.6" y1="251.2" x2="83.7" y2="282.7"/>
+                <line class="kg-edge" data-node="mantis" x1="252.5" y1="256.8" x2="169.5" y2="402.2"/>
+                <line class="kg-edge" data-node="mantis" x1="289.8" y1="543.5" x2="171.1" y2="416.6"/>
+                <line class="kg-edge" data-node="foldforward" x1="262.3" y1="213" x2="246.1" y2="83.9"/>
+                <line class="kg-edge" data-node="hecaia" x1="289.4" y1="213.8" x2="408.2" y2="110.9"/>
+                <line class="kg-edge" data-node="dockshift" x1="308.4" y1="254.3" x2="436.8" y2="311.3"/>
+                <line class="kg-edge" data-node="resistrace" x1="331.8" y1="220.2" x2="481.2" y2="187"/>
+                <line class="kg-edge" data-node="resistrace" x1="625" y1="204.3" x2="498.9" y2="186.3"/>
+                <line class="kg-edge" data-node="valor-integral" x1="686.3" y1="193.3" x2="619.8" y2="87.6"/>
+                <line class="kg-edge" data-node="neosync" x1="715.5" y1="193.4" x2="794.8" y2="82.3"/>
+                <line class="kg-edge" data-node="diseasex" x1="677.2" y1="236.2" x2="566.6" y2="338.9"/>
+                <line class="kg-edge" data-node="dx-cartographer" x1="700.6" y1="237" x2="704.7" y2="381"/>
+                <line class="kg-edge" data-node="burnx" x1="775.9" y1="225.3" x2="876.1" y2="238.8"/>
+                <line class="kg-edge" data-node="burnx" x1="972.8" y1="393.6" x2="889.5" y2="247.8"/>
+                <line class="kg-edge" data-node="fcd-classification" x1="717.9" y1="236.5" x2="844.2" y2="388.1"/>
+                <line class="kg-edge" data-node="fcd-classification" x1="934.6" y1="407.5" x2="858.9" y2="396.3"/>
+                <line class="kg-edge" data-node="interview-grader" x1="999.1" y1="393.8" x2="1070" y2="287.5"/>
+                <line class="kg-edge" data-node="facehelper" x1="974.7" y1="436.6" x2="938.9" y2="511.9"/>
+                <line class="kg-edge" data-node="facehelper" x1="821.3" y1="594.5" x2="927.5" y2="524.9"/>
+                <line class="kg-edge" data-node="intern-so" x1="756.9" y1="594.7" x2="642.7" y2="524.7"/>
+                <line class="kg-edge" data-node="launch-control" x1="743.7" y1="633.5" x2="648.4" y2="671.7"/>
+                <line class="kg-edge" data-node="food-button" x1="820.2" y1="635.6" x2="892.6" y2="684.9"/>
+                <line class="kg-edge" data-node="lives-in-erie" x1="874.6" y1="618.7" x2="1011" y2="624.6"/>
+                <line class="kg-edge" data-node="serverless-firewall" x1="239.4" y1="580.5" x2="113.8" y2="608.1"/>
+                <line class="kg-edge" data-node="transfer-intentions" x1="303.9" y1="587" x2="277.4" y2="681.3"/>
+                <line class="kg-edge" data-node="matriculation" x1="345" y1="585.6" x2="472.2" y2="660.4"/>
+                <line class="kg-edge" data-node="mnist-experiment-manager" x1="350.2" y1="544.9" x2="482" y2="479"/>
+                <line class="kg-edge is-related" data-node="mantis" data-node-2="mantis-flybase" x1="159.7" y1="402.7" x2="80.3" y2="292.3"/>
+                <line class="kg-edge is-related" data-node="foldforward" data-node-2="hecaia" x1="253.9" y1="76.6" x2="406.1" y2="103.4"/>
+                <line class="kg-edge is-related" data-node="valor-integral" data-node-2="neosync" x1="624" y1="79.8" x2="791" y2="75.2"/>
+                <line class="kg-edge is-related" data-node="valor-integral" data-node-2="burnx" x1="622.7" y1="84.6" x2="877.3" y2="235.4"/>
+                <line class="kg-edge is-related" data-node="transfer-intentions" data-node-2="matriculation" x1="283.9" y1="688.9" x2="471.1" y2="666.1"/>
+                <text class="kg-hub" x="265" y="235" text-anchor="middle" dominant-baseline="central">AI for biology<tspan class="kg-count" dx="7">7</tspan></text>
+                <text class="kg-hub" x="700" y="215" text-anchor="middle" dominant-baseline="central">Clinical care<tspan class="kg-count" dx="7">7</tspan></text>
+                <text class="kg-hub" x="985" y="415" text-anchor="middle" dominant-baseline="central">Vision<tspan class="kg-count" dx="7">4</tspan></text>
+                <text class="kg-hub" x="310" y="565" text-anchor="middle" dominant-baseline="central">Machine learning<tspan class="kg-count" dx="7">5</tspan></text>
+                <text class="kg-hub" x="790" y="615" text-anchor="middle" dominant-baseline="central">Everyday apps<tspan class="kg-count" dx="7">5</tspan></text>
+                <a class="kg-node" href="#kiki" data-map-go="kiki" aria-label="Kiki: research, AI for biology"><rect class="kg-hit" x="73.6" y="110" width="42.8" height="39"/><circle class="kg-mark" cx="95" cy="120" r="4.5"/><text x="95" y="142" text-anchor="middle"><tspan x="95" dy="0">Kiki</tspan></text></a>
+                <a class="kg-node" href="#mantis-flybase" data-map-go="mantis-flybase" aria-label="MantisFlybase: research, AI for biology"><rect class="kg-hit" x="21.2" y="275" width="107.6" height="39"/><circle class="kg-mark" cx="75" cy="285" r="4.5"/><text x="75" y="307" text-anchor="middle"><tspan x="75" dy="0">MantisFlybase</tspan></text></a>
+                <a class="kg-node" href="#mantis" data-map-go="mantis" aria-label="Mantis: research, AI for biology and Machine learning"><rect class="kg-hit" x="136.4" y="400" width="57.2" height="39"/><circle class="kg-mark" cx="165" cy="410" r="4.5"/><text x="165" y="432" text-anchor="middle"><tspan x="165" dy="0">Mantis</tspan></text></a>
+                <a class="kg-node" href="#foldforward" data-map-go="foldforward" aria-label="FoldForward: hackathon, AI for biology"><rect class="kg-hit" x="198.4" y="47" width="93.2" height="41"/><path class="kg-mark" d="M245 69L251 75L245 81L239 75Z"/><text x="245" y="61" text-anchor="middle"><tspan x="245" dy="0">FoldForward</tspan></text></a>
+                <a class="kg-node" href="#hecaia" data-map-go="hecaia" aria-label="Hecaia Lab: app or tool, AI for biology"><rect class="kg-hit" x="372" y="77" width="86" height="41"/><rect class="kg-mark" x="410.5" y="100.5" width="9" height="9"/><text x="415" y="91" text-anchor="middle"><tspan x="415" dy="0">Hecaia Lab</tspan></text></a>
+                <a class="kg-node" href="#dockshift" data-map-go="dockshift" aria-label="Dockshift: hackathon, AI for biology"><rect class="kg-hit" x="405.6" y="305" width="78.8" height="39"/><path class="kg-mark" d="M445 309L451 315L445 321L439 315Z"/><text x="445" y="337" text-anchor="middle"><tspan x="445" dy="0">Dockshift</tspan></text></a>
+                <a class="kg-node" href="#resistrace" data-map-go="resistrace" aria-label="Resistrace: hackathon, AI for biology and Clinical care"><rect class="kg-hit" x="447" y="157" width="86" height="41"/><path class="kg-mark" d="M490 179L496 185L490 191L484 185Z"/><text x="490" y="171" text-anchor="middle"><tspan x="490" dy="0">Resistrace</tspan></text></a>
+                <a class="kg-node" href="#valor-integral" data-map-go="valor-integral" aria-label="Valor and Integral: research, Clinical care"><rect class="kg-hit" x="543.2" y="52" width="143.6" height="41"/><circle class="kg-mark" cx="615" cy="80" r="4.5"/><text x="615" y="66" text-anchor="middle"><tspan x="615" dy="0">Valor and Integral</tspan></text></a>
+                <a class="kg-node" href="#neosync" data-map-go="neosync" aria-label="NeoSync: app or tool, Clinical care"><rect class="kg-hit" x="767.8" y="47" width="64.4" height="41"/><rect class="kg-mark" x="795.5" y="70.5" width="9" height="9"/><text x="800" y="61" text-anchor="middle"><tspan x="800" dy="0">NeoSync</tspan></text></a>
+                <a class="kg-node" href="#diseasex" data-map-go="diseasex" aria-label="DiseaseX: hackathon, Clinical care"><rect class="kg-hit" x="524.2" y="335" width="71.6" height="39"/><path class="kg-mark" d="M560 339L566 345L560 351L554 345Z"/><text x="560" y="367" text-anchor="middle"><tspan x="560" dy="0">DiseaseX</tspan></text></a>
+                <a class="kg-node" href="#dx-cartographer" data-map-go="dx-cartographer" aria-label="Dx Cartographer: app or tool, Clinical care"><rect class="kg-hit" x="644" y="380" width="122" height="39"/><rect class="kg-mark" x="700.5" y="385.5" width="9" height="9"/><text x="705" y="412" text-anchor="middle"><tspan x="705" dy="0">Dx Cartographer</tspan></text></a>
+                <a class="kg-node" href="#burnx" data-map-go="burnx" aria-label="BurnX: hackathon, Clinical care and Vision"><rect class="kg-hit" x="875" y="228" width="68" height="24"/><path class="kg-mark" d="M885 234L891 240L885 246L879 240Z"/><text x="898" y="244.5" text-anchor="start"><tspan x="898" dy="0">BurnX</tspan></text></a>
+                <a class="kg-node" href="#fcd-classification" data-map-go="fcd-classification" aria-label="Focal cortical dysplasia classification: research, Clinical care and Vision"><rect class="kg-hit" x="778.2" y="385" width="143.6" height="39"/><circle class="kg-mark" cx="850" cy="395" r="4.5"/><text x="850" y="417" text-anchor="middle"><tspan x="850" dy="0">FCD classification</tspan></text></a>
+                <a class="kg-node" href="#interview-grader" data-map-go="interview-grader" aria-label="Interview Grader: research, Vision"><rect class="kg-hit" x="1010.4" y="252" width="129.2" height="41"/><circle class="kg-mark" cx="1075" cy="280" r="4.5"/><text x="1075" y="266" text-anchor="middle"><tspan x="1075" dy="0">Interview Grader</tspan></text></a>
+                <a class="kg-node" href="#facehelper" data-map-go="facehelper" aria-label="FaceHelper: app or tool, Vision and Everyday apps"><rect class="kg-hit" x="925" y="508" width="104" height="24"/><rect class="kg-mark" x="930.5" y="515.5" width="9" height="9"/><text x="948" y="524.5" text-anchor="start"><tspan x="948" dy="0">FaceHelper</tspan></text></a>
+                <a class="kg-node" href="#intern-so" data-map-go="intern-so" aria-label="Intern.so: hackathon, Everyday apps"><rect class="kg-hit" x="595.6" y="492" width="78.8" height="41"/><path class="kg-mark" d="M635 514L641 520L635 526L629 520Z"/><text x="635" y="506" text-anchor="middle"><tspan x="635" dy="0">Intern.so</tspan></text></a>
+                <a class="kg-node" href="#launch-control" data-map-go="launch-control" aria-label="Launch Control: app or tool, Everyday apps"><rect class="kg-hit" x="582.6" y="665" width="114.8" height="39"/><rect class="kg-mark" x="635.5" y="670.5" width="9" height="9"/><text x="640" y="697" text-anchor="middle"><tspan x="640" dy="0">Launch Control</tspan></text></a>
+                <a class="kg-node" href="#food-button" data-map-go="food-button" aria-label="Food Button: app or tool, Everyday apps"><rect class="kg-hit" x="853.4" y="680" width="93.2" height="39"/><rect class="kg-mark" x="895.5" y="685.5" width="9" height="9"/><text x="900" y="712" text-anchor="middle"><tspan x="900" dy="0">Food Button</tspan></text></a>
+                <a class="kg-node" href="#lives-in-erie" data-map-go="lives-in-erie" aria-label="Lives in Erie: app or tool, Everyday apps"><rect class="kg-hit" x="966.2" y="615" width="107.6" height="39"/><rect class="kg-mark" x="1015.5" y="620.5" width="9" height="9"/><text x="1020" y="647" text-anchor="middle"><tspan x="1020" dy="0">Lives in Erie</tspan></text></a>
+                <a class="kg-node" href="#serverless-firewall" data-map-go="serverless-firewall" aria-label="Serverless intelligent firewall: research, Machine learning"><rect class="kg-hit" x="29.6" y="600" width="150.8" height="39"/><circle class="kg-mark" cx="105" cy="610" r="4.5"/><text x="105" y="632" text-anchor="middle"><tspan x="105" dy="0">Serverless firewall</tspan></text></a>
+                <a class="kg-node" href="#transfer-intentions" data-map-go="transfer-intentions" aria-label="Student transfer intentions: research, Machine learning"><rect class="kg-hit" x="199.6" y="680" width="150.8" height="39"/><circle class="kg-mark" cx="275" cy="690" r="4.5"/><text x="275" y="712" text-anchor="middle"><tspan x="275" dy="0">Transfer intentions</tspan></text></a>
+                <a class="kg-node" href="#matriculation" data-map-go="matriculation" aria-label="Matriculation prediction: research, Machine learning"><rect class="kg-hit" x="386.6" y="655" width="186.8" height="39"/><circle class="kg-mark" cx="480" cy="665" r="4.5"/><text x="480" y="687" text-anchor="middle"><tspan x="480" dy="0">Matriculation prediction</tspan></text></a>
+                <a class="kg-node" href="#mnist-experiment-manager" data-map-go="mnist-experiment-manager" aria-label="MNIST Experiment Manager: app or tool, Machine learning"><rect class="kg-hit" x="425.4" y="430" width="129.2" height="58"/><rect class="kg-mark" x="485.5" y="470.5" width="9" height="9"/><text x="490" y="444" text-anchor="middle"><tspan x="490" dy="0">MNIST Experiment</tspan><tspan x="490" dy="17">Manager</tspan></text></a>
+              </svg>
+            </div>
             <div class="kmap-grid">
               <section class="kmap-cluster">
                 <h2>AI for biology and drug discovery <span class="kmap-count">7</span></h2>

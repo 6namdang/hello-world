@@ -12,6 +12,7 @@
   var next = document.getElementById("deck-next");
   var map = document.getElementById("kmap");
   var chips = map ? Array.prototype.slice.call(map.querySelectorAll("a[data-map-go]")) : [];
+  var edges = map ? Array.prototype.slice.call(map.querySelectorAll(".kg-edge")) : [];
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var current = -1;
   var goal = 0;
@@ -71,6 +72,11 @@
     chips.forEach(function (chip) {
       if (chip.getAttribute("data-map-go") === slug) chip.setAttribute("aria-current", "true");
       else chip.removeAttribute("aria-current");
+    });
+
+    edges.forEach(function (edge) {
+      var on = edge.getAttribute("data-node") === slug || edge.getAttribute("data-node-2") === slug;
+      edge.classList.toggle("is-on", on);
     });
 
     jump.value = String(index);
