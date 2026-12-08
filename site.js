@@ -4,7 +4,7 @@
   var navToggle = document.getElementById("nav-toggle");
   var nav = document.getElementById("site-nav");
   var navLabel = navToggle.querySelector(".nav-toggle-label");
-  var desktop = window.matchMedia("(min-width: 840px)");
+  var desktop = window.matchMedia("(min-width: 1100px)");
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);

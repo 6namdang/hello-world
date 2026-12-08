@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Why hemispheric asymmetry is a useful feature for focal cortical dysplasia, and how far 50 subjects can take it."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Classifying a lesion without looking for it — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="../index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="../index.html#summary">Summary</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../news.html">News</a></li>
+            <li><a href="../blog.html" aria-current="page">Blog</a></li>
+            <li><a href="../statistics.html">Statistics</a></li>
+            <li><a href="../photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <article class="wrap dash post">
+        <p class="post-back"><a href="../blog.html">Blog</a></p>
+        <h1>Classifying a lesion without looking for it</h1>
+        <p class="post-meta"><time datetime="2026-12-07">December 7, 2026</time></p>
+        <p class="lede post-lede">Why hemispheric asymmetry is a useful feature for focal cortical dysplasia, and how far 50 subjects can take it.</p>
+        <div class="post-body">
+<p>Focal cortical dysplasia (FCD) is a malformation of cortical development and a frequent cause of drug&#8209;resistant focal epilepsy. Its lesions can be subtle on MRI. Most automated methods try to find the lesion. In our <a href="https://doi.org/10.64898/2026.07.02.26357180" target="_blank" rel="noopener noreferrer">preprint</a>, Aleena Iraqui and I took a simpler route: classify a scan as FCD or control from how different the two hemispheres are, without locating anything.</p>
+
+<h2>The feature</h2>
+<p>A focal lesion sits in one hemisphere, so it should make that region differ from its mirror image on the other side. We skull&#8209;stripped each T1&#8209;weighted scan, registered it to MNI152 space with a non&#8209;linear SyN transform, and compared each Harvard&#8209;Oxford atlas region with its counterpart in the opposite hemisphere. The mean and standard deviation of the intensity asymmetry gave 96 features per subject.</p>
+
+<h2>The test</h2>
+<p>The data were 50 subjects from OpenNeuro ds004199: 25 with FCD and 25 age&#8209;matched controls. Under leave&#8209;one&#8209;out cross&#8209;validation, a random forest reached 66% accuracy, a linear SVM 68%, gradient boosting 40%, and an L1&#8209;regularized logistic regression 78.0%.</p>
+<p>With 50 subjects, 78% could be luck. We shuffled the labels 100 times and reran the classification each time. The observed accuracy exceeded all but two of the shuffled runs (p = 0.02).</p>
+<figure class="post-figure is-paper">
+  <img src="../static/figures/fcd-fig5-permutation.png" width="2070" height="1469" loading="lazy" alt="Histogram of accuracy under 100 label permutations, centered near 52%, with the observed 78% marked by a red line and p = 0.02." />
+  <figcaption>Fig. 5 of the manuscript: accuracy under 100 random permutations of the labels, with the observed 78.0% marked.</figcaption>
+</figure>
+
+<h2>What the sparse model kept</h2>
+<p>The L1 penalty kept 21 of the 96 features. The largest coefficients were for asymmetry in the inferior frontal gyrus and the temporal pole. A model this small can be read region by region, which matters if a clinician is going to trust it.</p>
+
+<h2>Limits</h2>
+<p>This is 50 subjects from one dataset, with no external cohort. A hundred permutations cannot resolve a p&#8209;value below 0.01. The classifier says whether a scan looks like FCD; it does not say where the lesion is. The source dataset holds 85 patients and 85 controls, and the result needs that full set and an independent cohort before it says anything clinical.</p>
+<p>More detail, figures and code are on the <a href="../projects.html#fcd-classification">project page</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Publications by Hoang Nam Dang: preprints on epilepsy imaging and telomerase inhibitors, and conference papers on machine learning and network security."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Publications — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#summary">Summary</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="publications.html" aria-current="page">Publications</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="statistics.html">Statistics</a></li>
+            <li><a href="photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap dash">
+        <h1>Publications</h1>
+        <p class="lede dash-lede">4 papers and preprints, newest first, followed by manuscripts not yet published.</p>
+
+        <section class="part" aria-labelledby="pub-preprints">
+          <h2 class="part-title" id="pub-preprints">Preprints</h2>
+          <ol class="pub-list">
+            <li class="pub">
+              <p class="when">2026</p>
+              <h3 class="pub-title"><a href="https://doi.org/10.64898/2026.07.02.26357180" target="_blank" rel="noopener noreferrer">Hemispheric asymmetry features and interpretable machine learning for focal cortical dysplasia classification in drug-resistant epilepsy</a></h3>
+              <p class="pub-authors"><b>Hoang Nam Dang</b> and Aleena Iraqui</p>
+              <p class="pub-venue"><i>medRxiv</i> preprint, July 2026. First and corresponding author.</p>
+              <p class="pub-summary">Classifies focal cortical dysplasia from T1-weighted MRI using intensity asymmetry between the hemispheres, without locating the lesion. A sparse logistic regression reached 78.0% accuracy under leave-one-out cross-validation (permutation test, p = 0.02) and kept 21 of 96 features.</p>
+              <ul class="pub-links"><li><a href="https://doi.org/10.64898/2026.07.02.26357180" target="_blank" rel="noopener noreferrer">Paper</a></li><li><a href="projects.html#fcd-classification">Project</a></li><li><a href="https://github.com/6namdang/Focal-Cortical-Dysplasia-Classification-in-Drug-Resistant-Epilepsy" target="_blank" rel="noopener noreferrer">Code</a></li><li><a href="blog/fcd-asymmetry.html">Note</a></li></ul>
+            </li>
+            <li class="pub">
+              <p class="when">2026</p>
+              <h3 class="pub-title"><a href="https://doi.org/10.26434/chemrxiv.15005669/v2" target="_blank" rel="noopener noreferrer">A machine learning QSAR model for predicting hTERT telomerase inhibitor potency: ChEMBL dataset curation, algorithm benchmarking, and prospective application to natural and synthetic anticancer compounds</a></h3>
+              <p class="pub-authors">Aleena Iraqui and <b>Hoang Nam Dang</b></p>
+              <p class="pub-venue"><i>ChemRxiv</i> preprint, July 2026.</p>
+              <ul class="pub-links"><li><a href="https://doi.org/10.26434/chemrxiv.15005669/v2" target="_blank" rel="noopener noreferrer">Paper</a></li><li><a href="projects.html#dockshift">Related project</a></li></ul>
+            </li>
+          </ol>
+        </section>
+
+        <section class="part" aria-labelledby="pub-conference-papers">
+          <h2 class="part-title" id="pub-conference-papers">Conference papers</h2>
+          <ol class="pub-list">
+            <li class="pub">
+              <p class="when">2026</p>
+              <h3 class="pub-title">Predictive modeling of student transfer intentions: A comprehensive machine learning approach with novel feature selection methodology</h3>
+              <p class="pub-authors"><b>Hoang Nam Dang</b> and Longfei Zhou</p>
+              <p class="pub-venue">In <i>Proceedings of the 2nd International Conference on Education and Society (ICES 2026)</i>, University of Aizu, Japan, January 2026. First author.</p>
+              <p class="pub-summary">Benchmarks models of student transfer intentions under 7-fold cross-validation and introduces a feature selection method for the task. Lasso regression performed best (R² = 0.334).</p>
+              <ul class="pub-links"><li><a href="projects.html#transfer-intentions">Project</a></li></ul>
+            </li>
+            <li class="pub">
+              <p class="when">2025</p>
+              <h3 class="pub-title"><a href="https://doi.org/10.1109/cscloud66326.2025.00018" target="_blank" rel="noopener noreferrer">Towards a serverless intelligent firewall: AI-driven security, and zero-trust architectures</a></h3>
+              <p class="pub-authors">M. A. R. Chowdhury, <b>Hoang Nam Dang</b>, R. Bazan-Antequera, M. S. Khan, M. R. Karim, and S. Manakkadu</p>
+              <p class="pub-venue">In <i>2025 IEEE 12th International Conference on Cyber Security and Cloud Computing (CSCloud)</i>, 2025, pp. 1–6.</p>
+              <p class="pub-summary">Proposes a serverless architecture for an AI-driven firewall. Its intrusion detector is a bidirectional LSTM trained on CICIDS2017 and benchmarked against SVM, k-NN and a feed-forward network.</p>
+              <ul class="pub-links"><li><a href="https://doi.org/10.1109/cscloud66326.2025.00018" target="_blank" rel="noopener noreferrer">Paper</a></li><li><a href="projects.html#serverless-firewall">Project</a></li><li><a href="https://github.com/6namdang/ids-cicids2017" target="_blank" rel="noopener noreferrer">Code</a></li></ul>
+            </li>
+          </ol>
+        </section>
+
+        <section class="part" aria-labelledby="pub-manuscripts">
+          <h2 class="part-title" id="pub-manuscripts">Manuscripts</h2>
+          <ol class="pub-list">
+            <li class="pub">
+              <p class="when"><span class="visually-hidden">Not yet published</span></p>
+              <h3 class="pub-title">Temporally valid deep ensemble framework for international student matriculation prediction with fairness guarantees</h3>
+              <p class="pub-authors"><b>Hoang Nam Dang</b> and Kefei Wang</p>
+              <p class="pub-venue">Manuscript.</p>
+              <ul class="pub-links"><li><a href="projects.html#matriculation">Project</a></li></ul>
+            </li>
+            <li class="pub">
+              <p class="when"><span class="visually-hidden">Not yet published</span></p>
+              <h3 class="pub-title">Predicting non-matriculating admitted students using machine learning</h3>
+              <p class="pub-authors"><b>Hoang Nam Dang</b> and Kefei Wang</p>
+              <p class="pub-venue">Manuscript.</p>
+              <p class="pub-summary">CatBoost reached an AUC-ROC of 0.829, with an average precision of 0.451 on the test set after probability calibration.</p>
+              <ul class="pub-links"><li><a href="projects.html#matriculation">Project</a></li></ul>
+            </li>
+          </ol>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>

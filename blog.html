@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Research notes by Hoang Nam Dang on computational biology, medical imaging and evaluating machine learning."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Blog — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#summary">Summary</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="blog.html" aria-current="page">Blog</a></li>
+            <li><a href="statistics.html">Statistics</a></li>
+            <li><a href="photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap dash">
+        <h1>Blog</h1>
+        <p class="lede dash-lede">Research notes: what a project taught me beyond its result.</p>
+
+        <ol class="post-list">
+          <li class="post-row">
+            <p class="when"><time datetime="2026-12-07">December 7, 2026</time></p>
+            <h2 class="post-row-title"><a href="blog/label-noise-ceiling.html">The ceiling was the labels</a></h2>
+            <p class="post-row-summary">What building a benchmark for AI scientists taught me about scoring predictions against single-guide base-editing labels.</p>
+          </li>
+          <li class="post-row">
+            <p class="when"><time datetime="2026-12-07">December 7, 2026</time></p>
+            <h2 class="post-row-title"><a href="blog/fcd-asymmetry.html">Classifying a lesion without looking for it</a></h2>
+            <p class="post-row-summary">Why hemispheric asymmetry is a useful feature for focal cortical dysplasia, and how far 50 subjects can take it.</p>
+          </li>
+        </ol>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>

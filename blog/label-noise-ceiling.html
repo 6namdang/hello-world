@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="What building a benchmark for AI scientists taught me about scoring predictions against single-guide base-editing labels."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>The ceiling was the labels — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="../index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="../index.html#summary">Summary</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../news.html">News</a></li>
+            <li><a href="../blog.html" aria-current="page">Blog</a></li>
+            <li><a href="../statistics.html">Statistics</a></li>
+            <li><a href="../photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <article class="wrap dash post">
+        <p class="post-back"><a href="../blog.html">Blog</a></p>
+        <h1>The ceiling was the labels</h1>
+        <p class="post-meta"><time datetime="2026-12-07">December 7, 2026</time></p>
+        <p class="lede post-lede">What building a benchmark for AI scientists taught me about scoring predictions against single-guide base-editing labels.</p>
+        <div class="post-body">
+<p>At the BroadBox Science Hackathon (December 1 to 2, 2026) our team built <a href="../projects.html#function-follows-form">Function Follows Form</a>, a sandbox in which an AI scientist receives one protein and a small experimental budget, and has to predict which amino&#8209;acid changes kill the cell and why. The answers come from public base&#8209;editing screens (Hanna et al. 2021): 39 genes, five cell lines and 3,650 distinct amino&#8209;acid changes. My part was the knowledge layer, the prediction harness and the integrity checks around a run.</p>
+
+<h2>A baseline that would not improve</h2>
+<p>Our physics baseline predicted lethality from physical features of each substitution. On the held&#8209;out labels it scored a Matthews correlation coefficient (MCC) of 0.120. The usual reaction to a number like that is to add features or a larger model.</p>
+<p>We looked at the labels first. 84% of the held&#8209;out labels rest on a single guide RNA. When we required two or more guides per label and changed nothing else, the same baseline with the same features scored 0.298. The score more than doubled once the labels were cleaner, with no change to the model.</p>
+
+<h2>Measuring the ceiling</h2>
+<p>One cell line in the screen, A375, was edited with two different base editors, so 3,256 changes were measured twice in the same cells. Using one editor&rsquo;s label to predict the other&rsquo;s gives an MCC of 0.758. That is what a second real experiment achieves, so it is a fair upper bound for any predictor scored on these labels.</p>
+<p>Only 64.8% of the &ldquo;fatal&rdquo; calls replicate: 472 changes are fatal under one editor and 306 under both. A model that disagrees with a single&#8209;editor label is sometimes right, and no metric computed against that label can tell.</p>
+
+<h2>What I took from it</h2>
+<ul>
+  <li>Report a score against the measured ceiling of the assay. An MCC of 0.3 means something different when the ceiling is 0.76 than when it is 1.</li>
+  <li>Check how reliable the labels are before spending effort on model capacity.</li>
+  <li>State what the assay cannot see. Cytosine base editors reach only 26 of the 380 possible amino&#8209;acid substitutions, so a benchmark built on them says little about most charge changes.</li>
+  <li>Make the agent&rsquo;s evidence auditable. We froze submissions write&#8209;once with a hash and used a canary value to tell a measured answer from one retrieved from the web.</li>
+</ul>
+<p>The code and the full write&#8209;up are on <a href="https://github.com/xX-its-amit-Xx/functionfollowsform" target="_blank" rel="noopener noreferrer">GitHub</a>. Built with Amit Shenoy, Aleena Iraqui, Patrick Prochazka and Yoochan.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>
