@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An agent that queries a live biological database can get a different answer each run, and not know it. Kiki is my attempt to make retrieval reproducible and auditable."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>The same question twice — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="../index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="../index.html#summary">Summary</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../news.html">News</a></li>
+            <li><a href="../blog.html" aria-current="page">Blog</a></li>
+            <li><a href="../statistics.html">Statistics</a></li>
+            <li><a href="../photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <article class="wrap dash post">
+        <p class="post-back"><a href="../blog.html">Blog</a></p>
+        <h1>The same question twice</h1>
+        <p class="post-meta"><time datetime="2026-12-09">December 9, 2026</time></p>
+        <p class="lede post-lede">An agent that queries a live biological database can get a different answer each run, and not know it. Kiki is my attempt to make retrieval reproducible and auditable.</p>
+        <div class="post-body">
+<p>Agentic tools for biology are mostly judged on what they can reach: this many databases, that many endpoints. Reach is the easy half. The hard half is whether the same question, asked twice, returns the same answer, and whether a year later you can say what the answer was made of. <a href="../projects.html#kiki">Kiki</a> is an MCP server I built around that second question. It exposes 24 tools across NCBI Virus, NCBI nucleotide and assembly records, BLAST, Ensembl, UniProt and ENA, and every one of them answers in the same envelope.</p>
+
+<h2>Three ways a retrieval quietly changes</h2>
+<p><strong>The database moves.</strong> Ensembl ships a new release several times a year; gene models change, identifiers retire. An agent that asks for a gene&rsquo;s coordinates in March and September gets two different right answers, and nothing in the response says which release produced it.</p>
+<p><strong>The wrapper filters locally.</strong> Convenience libraries accept filters the upstream API does not support and apply them in the client, after downloading. The result can be correct and still misleading: a count that looks like it came from the server was computed on whatever subset the client happened to hold. Unless the response says where each filter was applied, there is no way to tell from the data.</p>
+<p><strong>The agent paraphrases.</strong> Two calls that differ only in argument order, or in whether an optional parameter was spelled out, look like two different queries in a log and like one query to the database. Without a canonical form you cannot tell a repeat from a genuinely new question, so you cannot cache safely and you cannot audit.</p>
+
+<h2>One envelope for every answer</h2>
+<p>Every successful tool call returns the same structure: the tool name, a <code>query_id</code>, the normalized <code>query</code>, the <code>result</code>, a <code>provenance</code> block and a human&#8209;readable message. Failures return stable machine&#8209;readable codes rather than prose, so an agent can branch on an error instead of pattern&#8209;matching an English sentence that may be reworded in the next version.</p>
+<p>The <code>query_id</code> is a deterministic hash of the normalized parameters: same inputs, same id, regardless of how the call was spelled. That one property is what makes everything else possible. It identifies a repeat, keys the cache, and gives a run&#8209;to&#8209;run comparison something to join on.</p>
+<p>The <code>provenance</code> block records the engine and the operation, and for virus queries it goes further: each filter is tagged with the stage that applied it, whether that was the NCBI Virus API, a deferred local pass or a local metadata filter. When a dataset is downloaded, the upstream tool&rsquo;s own command summary is carried through. The point is that the response explains how the answer was assembled, not only what it is.</p>
+
+<h2>Pinning, logging, and failing safely</h2>
+<p>The Ensembl release is pinned by configuration, defaulting to release 114, so a result is tied to a stated version of the reference rather than to the day it was fetched. Every manifest is appended to a local audit log, and a <code>get_query_history</code> tool reads it back, which means an agent can be asked what it already looked up instead of guessing. On read&#8209;only hosts, the log and downloads fall back to temporary directories, and a failure to write the audit log never fails the tool call: observability that breaks the thing it observes does not survive contact with real deployments.</p>
+<p>The tools are also split by consequence. Query and count tools never write to disk and are safe to explore with. The two bulk dataset tools write files and require <code>confirm_download</code> to be set explicitly, so an agent cannot fill a disk by being curious. Counts come from endpoints that count, rather than from the length of a preview, which sounds obvious until you see an agent report a total of 50 because that was the page size.</p>
+
+<h2>What I took from it</h2>
+<ul>
+  <li>Determinism is a property of the interface, not of the model. Normalize the query, hash it, and the agent&rsquo;s nondeterminism stops leaking into the data layer.</li>
+  <li>Provenance has to say <em>where</em> a filter ran, not only that filtering happened.</li>
+  <li>Pin the version. An unpinned reference turns an old result into something you cannot reproduce or refute.</li>
+  <li>Separate tools that read from tools that write, and make the writing one ask.</li>
+  <li>Errors are an interface too. Stable codes beat sentences.</li>
+</ul>
+<p>The code is on <a href="https://github.com/6namdang/kiki" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Why hemispheric asymmetry is a useful feature for focal cortical dysplasia, and how far 50 subjects can take it."
+      content="Why hemispheric asymmetry is a useful feature for focal cortical dysplasia, how far 50 subjects can take it, and what the failures tell you."
     />
     <meta name="theme-color" id="theme-color" content="#101114" />
     <title>Classifying a lesion without looking for it — Hoang Nam Dang</title>
@@ -77,27 +77,47 @@
         <p class="post-back"><a href="../blog.html">Blog</a></p>
         <h1>Classifying a lesion without looking for it</h1>
         <p class="post-meta"><time datetime="2026-12-07">December 7, 2026</time></p>
-        <p class="lede post-lede">Why hemispheric asymmetry is a useful feature for focal cortical dysplasia, and how far 50 subjects can take it.</p>
+        <p class="lede post-lede">Why hemispheric asymmetry is a useful feature for focal cortical dysplasia, how far 50 subjects can take it, and what the failures tell you.</p>
         <div class="post-body">
-<p>Focal cortical dysplasia (FCD) is a malformation of cortical development and a frequent cause of drug&#8209;resistant focal epilepsy. Its lesions can be subtle on MRI. Most automated methods try to find the lesion. In our <a href="https://doi.org/10.64898/2026.07.02.26357180" target="_blank" rel="noopener noreferrer">preprint</a>, Aleena Iraqui and I took a simpler route: classify a scan as FCD or control from how different the two hemispheres are, without locating anything.</p>
+<p>Focal cortical dysplasia (FCD) is a malformation of cortical development and a frequent cause of drug&#8209;resistant focal epilepsy. Surgery can stop the seizures when the lesion is found, and the lesion is often subtle enough on MRI to be reported as normal. Most automated methods attack that directly and try to segment it. In our <a href="https://doi.org/10.64898/2026.07.02.26357180" target="_blank" rel="noopener noreferrer">preprint</a>, Aleena Iraqui and I took a deliberately smaller problem: decide whether a scan comes from a patient or a control, from how different the two hemispheres are, without locating anything.</p>
+<p>The smaller problem is worth asking because the two tasks need different amounts of data. Segmentation needs voxel&#8209;level labels drawn by a radiologist. Classification needs one bit per subject, and that bit exists for every patient who had surgery.</p>
 
-<h2>The feature</h2>
-<p>A focal lesion sits in one hemisphere, so it should make that region differ from its mirror image on the other side. We skull&#8209;stripped each T1&#8209;weighted scan, registered it to MNI152 space with a non&#8209;linear SyN transform, and compared each Harvard&#8209;Oxford atlas region with its counterpart in the opposite hemisphere. The mean and standard deviation of the intensity asymmetry gave 96 features per subject.</p>
+<h2>From a scan to 96 numbers</h2>
+<p>A focal lesion sits in one hemisphere, so it should make its region differ from the mirror&#8209;image region on the other side. Each T1&#8209;weighted scan is skull&#8209;stripped and registered to MNI152 space with a non&#8209;linear SyN transform, which puts every brain in a frame where the left and right counterparts of a Harvard&#8209;Oxford atlas region can be compared voxel by voxel. For each region pair we take the mean and the standard deviation of the intensity asymmetry: 96 features per subject, and no step anywhere that knows where a lesion might be.</p>
+<p>Two properties of that representation matter. It is small, so it can be fitted on 50 subjects without immediately memorizing them. And it is symmetric by construction, so a global difference in brightness or contrast between scanners cancels: both hemispheres shift together, and their difference does not.</p>
+
+<h2>Registration is a choice, not a given</h2>
+<p>Everything above depends on the registration being right. If the warp is slightly off, the mirrored regions no longer correspond and the asymmetry you measure is a registration artifact that happens to be reproducible. So the preprocessing went into <a href="https://github.com/6namdang/FCD-Epilepsy-MRI" target="_blank" rel="noopener noreferrer">a small Streamlit tool</a> that runs ANTs and SimpleITK side by side on the same subject and reports the time each takes and the similarity each achieves, and that builds an unbiased group template from several volumes. Being able to see a subject&rsquo;s registration, rather than trusting a pipeline log, changed which defaults we kept.</p>
 
 <h2>The test</h2>
-<p>The data were 50 subjects from OpenNeuro ds004199: 25 with FCD and 25 age&#8209;matched controls. Under leave&#8209;one&#8209;out cross&#8209;validation, a random forest reached 66% accuracy, a linear SVM 68%, gradient boosting 40%, and an L1&#8209;regularized logistic regression 78.0%.</p>
-<p>With 50 subjects, 78% could be luck. We shuffled the labels 100 times and reran the classification each time. The observed accuracy exceeded all but two of the shuffled runs (p = 0.02).</p>
+<p>The data are 50 subjects from OpenNeuro ds004199: 25 with FCD type II and 25 age&#8209;matched controls. With a sample that size, a single train and test split throws away half the information and lands wherever the split falls, so every model was scored under leave&#8209;one&#8209;out cross&#8209;validation: fit on 49, predict the one left out, 50 times.</p>
+<p>A random forest reached 66%, a linear SVM 68%, gradient boosting 40%, and an L1&#8209;regularized logistic regression 78.0%.</p>
+<figure class="post-figure is-paper">
+  <img src="../static/figures/fcd-fig4-accuracy.png" width="2070" height="1470" loading="lazy" alt="Bar chart of leave-one-out accuracy for four classifiers, with L1 logistic regression highest at 78%." />
+  <figcaption>Fig. 4: leave&#8209;one&#8209;out accuracy by classifier.</figcaption>
+</figure>
+
+<h2>The 40% is the informative number</h2>
+<p>Gradient boosting scoring below chance on a balanced set is not a sign that the features are inverted. It is what overfitting looks like at this sample size: a high&#8209;capacity model with 96 features and 49 training subjects fits the noise in each fold, and because the folds differ by one subject, those fits are unstable in a way that can push accuracy under 50%. It is a useful reading of the dataset. The models that did well are the ones with strong constraints &mdash; a linear boundary, an L1 penalty &mdash; which is the expected ordering when the signal is weak and the sample is small, and it is a reason to distrust any complicated model that suddenly does well here.</p>
+
+<h2>Is 78% real?</h2>
+<p>With 50 subjects, 78% could be luck. We shuffled the labels 100 times and reran the whole classification each time, so the null distribution includes the feature selection and the fitting, not just the final fit. The observed accuracy exceeded all but two of the shuffled runs (p = 0.02).</p>
 <figure class="post-figure is-paper">
   <img src="../static/figures/fcd-fig5-permutation.png" width="2070" height="1469" loading="lazy" alt="Histogram of accuracy under 100 label permutations, centered near 52%, with the observed 78% marked by a red line and p = 0.02." />
-  <figcaption>Fig. 5 of the manuscript: accuracy under 100 random permutations of the labels, with the observed 78.0% marked.</figcaption>
+  <figcaption>Fig. 5: accuracy under 100 random permutations of the labels, with the observed 78.0% marked.</figcaption>
 </figure>
 
 <h2>What the sparse model kept</h2>
-<p>The L1 penalty kept 21 of the 96 features. The largest coefficients were for asymmetry in the inferior frontal gyrus and the temporal pole. A model this small can be read region by region, which matters if a clinician is going to trust it.</p>
+<p>The L1 penalty kept 21 of the 96 features. The largest coefficients were for asymmetry in the inferior frontal gyrus and the temporal pole, both regions where FCD is commonly reported. A model this small can be read region by region, which is the difference between a result a clinician can argue with and one they can only accept or reject.</p>
+<figure class="post-figure is-paper">
+  <img src="../static/figures/fcd-fig6-coefficients.webp" width="2200" height="1756" loading="lazy" alt="Horizontal bar chart of the largest L1 logistic regression coefficients by brain region." />
+  <figcaption>Fig. 6: the regions the L1 model kept, by coefficient.</figcaption>
+</figure>
 
 <h2>Limits</h2>
-<p>This is 50 subjects from one dataset, with no external cohort. A hundred permutations cannot resolve a p&#8209;value below 0.01. The classifier says whether a scan looks like FCD; it does not say where the lesion is. The source dataset holds 85 patients and 85 controls, and the result needs that full set and an independent cohort before it says anything clinical.</p>
-<p>More detail, figures and code are on the <a href="../projects.html#fcd-classification">project page</a>.</p>
+<p>This is 50 subjects from one dataset, with no external cohort, and leave&#8209;one&#8209;out cross&#8209;validation is known to be high&#8209;variance, so the 78% itself carries a wide interval even though the permutation test says the signal is there. A hundred permutations cannot resolve a p&#8209;value below 0.01.</p>
+<p>The method also inherits its assumption: asymmetry only helps for a lesion on one side. Bilateral or near&#8209;midline lesions are invisible to it by construction, and the labelled subtype here is FCD type II, which tends to be the more conspicuous one. And the classifier says whether a scan looks like FCD, not where to operate.</p>
+<p>The source dataset holds 85 patients and 85 controls. The result needs that full set and an independent cohort before it says anything clinical. More detail, figures and code are on the <a href="../projects.html#fcd-classification">project page</a>.</p>
         </div>
       </article>
     </main>

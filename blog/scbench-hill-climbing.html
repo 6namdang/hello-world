@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Our single-cell agent went from 33% to 100% on six scBench tasks. The interesting part is why that final number is not a result."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Hill-climbing on your own benchmark — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="../index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="../index.html#summary">Summary</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../news.html">News</a></li>
+            <li><a href="../blog.html" aria-current="page">Blog</a></li>
+            <li><a href="../statistics.html">Statistics</a></li>
+            <li><a href="../photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <article class="wrap dash post">
+        <p class="post-back"><a href="../blog.html">Blog</a></p>
+        <h1>Hill-climbing on your own benchmark</h1>
+        <p class="post-meta"><time datetime="2026-12-09">December 9, 2026</time></p>
+        <p class="lede post-lede">Our single-cell agent went from 33% to 100% on six scBench tasks. The interesting part is why that final number is not a result.</p>
+        <div class="post-body">
+<p>In the Kellis Lab I built <a href="../projects.html#singlecell-ai">SingleCell AI</a>, a platform that takes a single&#8209;cell RNA&#8209;seq dataset from raw counts to an annotated map of cells, with every gene resolved against FlyBase. It has an assistant that can carry out the analysis steps itself, which raises the obvious question: is the assistant any good?</p>
+<p>To answer it we measured the assistant as an agent harness on <a href="https://arxiv.org/abs/2602.09063" target="_blank" rel="noopener noreferrer">scBench</a>, a single&#8209;cell benchmark whose tasks are scored by deterministic graders. Six public task types, from quality control through normalization, PCA, clustering and cell typing to differential expression, three trials each: 18 runs per model.</p>
+
+<h2>Why a deterministic grader matters</h2>
+<p>Most agent evaluations in biology end with a human or a language model judging the output, which measures how plausible the answer looks. A deterministic grader checks the artifact: the object the agent produced, against conditions that are fixed before the run. It cannot be charmed by a confident summary. It also cannot give partial credit, which makes the pass rate blunt but honest, and it is reproducible, so the same run scores the same way next month.</p>
+
+<h2>The climb</h2>
+<p>The first pass was poor. Averaged over the six tasks, the harness passed 33% of trials with GPT 6.2 Sol and 17% with DeepSeek V4.1 Flash. The loop from there was unglamorous: read the transcript of a failing trial, find the step where the agent lost the thread, change the harness, then rerun all 18 trials rather than the one that failed. Rerunning everything is the only way to see a fix that quietly breaks a task that used to pass.</p>
+<figure class="post-figure is-paper">
+  <img src="../static/figures/flybase-scbench-hillclimb.png" width="2160" height="1548" loading="lazy" alt="Line charts of mean pass rate on six scBench tasks after each fix, rising from 33% to 100% with one model and from 17% to 94% with another." />
+  <figcaption>Mean pass rate on the six public scBench tasks after each fix, three trials per task. Dashed lines show the same model in other harnesses.</figcaption>
+</figure>
+<p>It ended at 18 of 18 with GPT 6.2 Sol and 17 of 18 with DeepSeek V4.1 Flash.</p>
+
+<h2>Why that number is not a result</h2>
+<p>Every fix was developed by reading failures on these same six tasks. By the end, the harness had been shaped against the exact set it was scored on, so the final figure is a training score, not a test score. The honest statement is narrow: on six tasks we iterated against, the harness passes almost every trial. What it would do on a seventh task is not measured, and nothing in the chart predicts it.</p>
+<p>This is the same trap as a model selected on its validation set. The difference is that in agent work there is rarely a held&#8209;out set at all, because the benchmark is small and public and the fixes are hand&#8209;made, so the overfitting happens through the developer rather than through gradient descent. It leaves no trace in the code.</p>
+<p>I keep the caveat attached to the number wherever the number appears, including on the project page, because a pass rate of 100% is exactly the kind of figure that travels without its footnote.</p>
+
+<h2>What a fair comparison looks like</h2>
+<p>The comparison against other harnesses is the part I trust more, and only because of how it was run: mini&#8209;SWE&#8209;agent, Claude Code and Biomni were measured once, unchanged, with the same model underneath and the same tasks and graders. No one tuned them, including us.</p>
+<figure class="post-figure is-paper">
+  <img src="../static/figures/flybase-scbench-bars.png" width="2340" height="1512" loading="lazy" alt="Bar charts of runs passed on six scBench tasks for four agent harnesses under two models." />
+  <figcaption>The assistant against three other harnesses on the six tasks, same model in each. Runs passed, out of three per task.</figcaption>
+</figure>
+<p>That asymmetry is worth saying out loud rather than hiding in a methods line: our harness had many attempts at these tasks and the others had one. A reader who knows that can discount the comparison correctly. A reader who does not will take a bar chart at face value.</p>
+
+<h2>What I took from it</h2>
+<ul>
+  <li>Say which set a number came from. &ldquo;100% on the tasks we tuned against&rdquo; is a different claim from &ldquo;100% on scBench&rdquo;, and only one of them is true.</li>
+  <li>Rerun the whole suite after every fix. A repair that breaks a passing task is common and invisible if you only rerun the failure.</li>
+  <li>Prefer graders that check artifacts over judges that check prose, and keep the grader fixed before the first run.</li>
+  <li>When you compare against baselines you did not tune, the gap is partly your extra attempts. Report the attempts.</li>
+  <li>Hill&#8209;climbing is still worth doing. It found real defects in the harness. It just cannot also be the evidence that the harness is good.</li>
+</ul>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>

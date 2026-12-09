@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Predicting antibiotic resistance from a genome is easy to do and easy to fool yourself about. Keeping the gene evidence and the lineage evidence independent is most of the work."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>Two tracks that must not see each other — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="../index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="../index.html#summary">Summary</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../news.html">News</a></li>
+            <li><a href="../blog.html" aria-current="page">Blog</a></li>
+            <li><a href="../statistics.html">Statistics</a></li>
+            <li><a href="../photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <article class="wrap dash post">
+        <p class="post-back"><a href="../blog.html">Blog</a></p>
+        <h1>Two tracks that must not see each other</h1>
+        <p class="post-meta"><time datetime="2026-12-09">December 9, 2026</time></p>
+        <p class="lede post-lede">Predicting antibiotic resistance from a genome is easy to do and easy to fool yourself about. Keeping the gene evidence and the lineage evidence independent is most of the work.</p>
+        <div class="post-body">
+<p><a href="../projects.html#resistrace">Resistrace</a> takes an assembled bacterial genome and predicts which antibiotics are likely to work, before culture results come back. We built it at the Hack&#8209;Nation Genome Firewall challenge for <i>Klebsiella pneumoniae</i>, with five logistic&#8209;regression models, one each for meropenem, gentamicin, piperacillin&#8209;tazobactam, ciprofloxacin and ceftazidime.</p>
+<p>The modelling is not the hard part. Resistance prediction is a domain where a careless pipeline reports excellent accuracy and has learned almost nothing, and both failure modes come from the same source: the two kinds of evidence you have about a genome are not independent unless you make them so.</p>
+
+<figure class="post-figure">
+  <img src="../assets/projects/resistrace-1440.webp" width="1440" height="900" loading="lazy" alt="The Resistrace workbench showing a five-step dual-track analysis of a Klebsiella pneumoniae genome." />
+  <figcaption>The workbench: load, annotate, phylogeny, features, predict, with the two evidence tracks kept apart until the last step.</figcaption>
+</figure>
+
+<h2>Track one: what the genome carries</h2>
+<p>The first track is mechanistic. Pyrodigal predicts protein&#8209;coding genes in memory, the translated proteins go to AMRFinderPlus, and the output is a sparse set of positive features: a beta&#8209;lactamase gene is present, a point mutation in <i>gyrA</i> is present. This track is interpretable in the way a clinician needs. If the model says ciprofloxacin is unlikely to work, you can point at the mutation.</p>
+
+<h2>Track two: where the genome sits</h2>
+<p>The second track is phylogenetic. Related strains resist the same drugs, because they inherited the same machinery, including the parts nobody has catalogued yet. Lineage therefore carries real predictive signal beyond the known markers.</p>
+<p>It is also the most dangerous feature in the pipeline, for two separate reasons.</p>
+<p><strong>It can double&#8209;count.</strong> Build the tree from gene content and the resistance genes end up inside the distance metric, so the model sees the same evidence twice and treats an echo as corroboration. Resistrace builds the tree from whole&#8209;genome k&#8209;mer content only &mdash; sourmash MinHash sketches, pairwise distances as one minus Jaccard, neighbor&#8209;joining with midpoint rooting, then hierarchical clustering into discrete clades. AMR gene and mutation calls are deliberately excluded from that computation. Lineage stays an independent track, which is the only way its agreement with the marker track means anything.</p>
+<p><strong>It leaks across the split.</strong> Public collections are full of near&#8209;identical isolates from the same outbreak. Split those at random and the test set contains the training set&rsquo;s cousins; the model scores beautifully and has memorized a clade. This is why the clustering produces explicit clade assignments: they exist to make grouped train and test splits, so a whole clade sits on one side of the line. The honest score is the one measured on a lineage the model has never seen, and it is lower.</p>
+
+<h2>Saying nothing, on purpose</h2>
+<p>Each drug model has an uncertainty margin, and inside it the service makes no call rather than a weak one. A no&#8209;call is a useful output in a clinical decision&#8209;support tool: it tells the user to wait for the laboratory, which is what they would have done anyway, instead of handing them a coin flip dressed as a prediction.</p>
+<p>The asymmetry between the two answers also matters, and it is a property of the data rather than of the model. AMRFinderPlus reports resistance markers, not the complete set of molecular mechanisms. Finding a marker is positive evidence that a drug will fail. Finding none is weak evidence that it will work, because the mechanism may simply be one nobody has catalogued. A prediction of &ldquo;likely to work&rdquo; deserves less confidence than a prediction of &ldquo;likely to fail&rdquo;, even when the model reports the same probability for both, and the interface says so.</p>
+
+<h2>What I took from it</h2>
+<ul>
+  <li>Two evidence tracks are only worth having if one cannot see the other. Check what actually went into each feature.</li>
+  <li>In genomics, random splits are usually wrong. Split by the structure that makes samples similar &mdash; here, by clade.</li>
+  <li>An explicit no&#8209;call is a feature, not a gap in coverage.</li>
+  <li>Absence of a known marker is not evidence of susceptibility. Say which direction your data can support.</li>
+  <li>This is decision support, and every result still needs standard laboratory confirmation.</li>
+</ul>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>

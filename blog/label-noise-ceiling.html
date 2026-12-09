@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="What building a benchmark for AI scientists taught me about scoring predictions against single-guide base-editing labels."
+      content="Building a benchmark for AI scientists taught me more about label noise, exact nulls and auditing a run than about the agents themselves."
     />
     <meta name="theme-color" id="theme-color" content="#101114" />
     <title>The ceiling was the labels — Hoang Nam Dang</title>
@@ -77,24 +77,44 @@
         <p class="post-back"><a href="../blog.html">Blog</a></p>
         <h1>The ceiling was the labels</h1>
         <p class="post-meta"><time datetime="2026-12-07">December 7, 2026</time></p>
-        <p class="lede post-lede">What building a benchmark for AI scientists taught me about scoring predictions against single-guide base-editing labels.</p>
+        <p class="lede post-lede">Building a benchmark for AI scientists taught me more about label noise, exact nulls and auditing a run than about the agents themselves.</p>
         <div class="post-body">
-<p>At the BroadBox Science Hackathon (December 1 to 2, 2026) our team built <a href="../projects.html#function-follows-form">Function Follows Form</a>, a sandbox in which an AI scientist receives one protein and a small experimental budget, and has to predict which amino&#8209;acid changes kill the cell and why. The answers come from public base&#8209;editing screens (Hanna et al. 2021): 39 genes, five cell lines and 3,650 distinct amino&#8209;acid changes. My part was the knowledge layer, the prediction harness and the integrity checks around a run.</p>
+<p>At the BroadBox Science Hackathon (December 1 to 2, 2026) our team built <a href="../projects.html#function-follows-form">Function Follows Form</a>, a sandbox in which an AI scientist receives one protein and a small experimental budget, and has to predict which amino&#8209;acid changes kill the cell and why. The answers come from public base&#8209;editing screens (Hanna et al. 2021): 39 genes, five cell lines and 3,650 distinct amino&#8209;acid changes, held in a store the agent never sees. My part was the knowledge layer, the prediction harness and the integrity checks around a run.</p>
+
+<figure class="post-figure">
+  <img src="../assets/projects/function-follows-form-1440.webp" width="1440" height="900" loading="lazy" alt="The Function Follows Form workbench with target proteins, a 3D structure with probed residues marked, and recommended mutations to explore." />
+  <figcaption>The sandbox: a target protein, the residues probed so far, and the changes the agent can spend its budget on.</figcaption>
+</figure>
+
+<h2>What the agent has to do</h2>
+<p>Each run gives the agent one protein and a limited number of credits to spend on a priced menu of evidence, such as base&#8209;editing results for nearby residues. For every change it then answers three things: fatal or not, the predicted log fold change, and the mechanism in the named cell line. The budget is the point. An agent with unlimited measurements is not doing science, it is doing a lookup, and the interesting behavior is which experiment it chooses when it can only afford a few.</p>
 
 <h2>A baseline that would not improve</h2>
 <p>Our physics baseline predicted lethality from physical features of each substitution. On the held&#8209;out labels it scored a Matthews correlation coefficient (MCC) of 0.120. The usual reaction to a number like that is to add features or a larger model.</p>
 <p>We looked at the labels first. 84% of the held&#8209;out labels rest on a single guide RNA. When we required two or more guides per label and changed nothing else, the same baseline with the same features scored 0.298. The score more than doubled once the labels were cleaner, with no change to the model.</p>
 
 <h2>Measuring the ceiling</h2>
-<p>One cell line in the screen, A375, was edited with two different base editors, so 3,256 changes were measured twice in the same cells. Using one editor&rsquo;s label to predict the other&rsquo;s gives an MCC of 0.758. That is what a second real experiment achieves, so it is a fair upper bound for any predictor scored on these labels.</p>
-<p>Only 64.8% of the &ldquo;fatal&rdquo; calls replicate: 472 changes are fatal under one editor and 306 under both. A model that disagrees with a single&#8209;editor label is sometimes right, and no metric computed against that label can tell.</p>
+<p>One cell line in the screen, A375, was edited with two different base editors, so 3,256 changes were measured twice in the same cells. Using one editor&rsquo;s label to predict the other&rsquo;s gives an MCC of 0.758. That is what a second real experiment achieves against the first, so it is a fair upper bound for any predictor scored on these labels.</p>
+<p>Only 64.8% of the &ldquo;fatal&rdquo; calls replicate: 472 changes are fatal under one editor and 306 under both. A model that disagrees with a single&#8209;editor label is sometimes right, and no metric computed against that label can tell which case you are in. Reporting 0.3 next to a measured ceiling of 0.76 is a different statement from reporting 0.3 out of 1.</p>
+
+<h2>Scoring against an exact null</h2>
+<p>Lethal changes are a minority of each protein&rsquo;s label set, so accuracy is dominated by the majority class and a model that predicts &ldquo;survives&rdquo; everywhere looks competent. MCC is robust to that, but its distribution under chance depends on how many positives the agent predicted and how many exist, which varies by protein and by run.</p>
+<p>So runs are scored per protein against an exact hypergeometric null: given this protein&rsquo;s number of true positives and the number the agent called, what is the full distribution of MCC under random guessing? That makes scores comparable across proteins with different base rates, and it needs no permutation sampling, so there is no simulation noise in the null itself. Missense changes and stop&#8209;gains are scored separately, because stop&#8209;gains are mostly fatal and mixing them in rewards an agent for knowing what a stop codon does.</p>
+
+<h2>What the priors were worth</h2>
+<p>The knowledge layer is a library of 25 priors in four groups. Each carries an action, a scope, its evidence with provenance, and a confidence, and each is validated with pydantic, so a prior is a structured object rather than a paragraph of advice. Before entering the sandbox an agent receives up to seven of them within a 4,000&#8209;character budget.</p>
+<p>That layer is what lifted the agent from chance to +0.155 MCC. The budget is deliberate: with the whole library in context the agent stops reasoning and starts reciting, and we wanted to see which priors it would pick up and act on.</p>
+
+<h2>Keeping a run honest</h2>
+<p>An agent with web access can sometimes retrieve the answer to a benchmark question, which looks identical to deriving it. The controls came out of an audit of 31 agent runs. Submissions are frozen write&#8209;once with a SHA&#8209;256 hash, so a prediction cannot be revised after the labels are revealed. A canary value is planted where a retrieved answer would come from, so a run that returns it has told us how it got there. The exact null closes the third gap, which is an agent that games the metric by calling almost everything fatal.</p>
 
 <h2>What I took from it</h2>
 <ul>
-  <li>Report a score against the measured ceiling of the assay. An MCC of 0.3 means something different when the ceiling is 0.76 than when it is 1.</li>
-  <li>Check how reliable the labels are before spending effort on model capacity.</li>
+  <li>Report a score against the measured ceiling of the assay, not against 1.</li>
+  <li>Check how reliable the labels are before spending effort on model capacity. Replication structure is usually in the metadata already.</li>
+  <li>Choose a null you can compute exactly, and make it respect each item&rsquo;s base rate.</li>
   <li>State what the assay cannot see. Cytosine base editors reach only 26 of the 380 possible amino&#8209;acid substitutions, so a benchmark built on them says little about most charge changes.</li>
-  <li>Make the agent&rsquo;s evidence auditable. We froze submissions write&#8209;once with a hash and used a canary value to tell a measured answer from one retrieved from the web.</li>
+  <li>Make the agent&rsquo;s evidence auditable: hash the submission, plant a canary, and decide in advance what counts as having derived an answer.</li>
 </ul>
 <p>The code and the full write&#8209;up are on <a href="https://github.com/xX-its-amit-Xx/functionfollowsform" target="_blank" rel="noopener noreferrer">GitHub</a>. Built with Amit Shenoy, Aleena Iraqui, Patrick Prochazka and Yoochan.</p>
         </div>

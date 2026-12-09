@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Choosing marker genes from a clustered single-cell reference means testing a hypothesis on the data that produced it. What I replaced the p-values with."
+    />
+    <meta name="theme-color" id="theme-color" content="#101114" />
+    <title>You cannot test a cluster with the data that made it — Hoang Nam Dang</title>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (!window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "light";
+          }
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101114" : "#f3f4f6");
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="../index.html">Hoang Nam Dang</a>
+        <div class="site-header-actions">
+          <button
+            type="button"
+            class="theme-switch"
+            id="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Dark mode"
+          >
+            <span class="theme-switch-label">Dark</span>
+            <span class="theme-switch-track" aria-hidden="true">
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="text-button nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="../index.html#summary">Summary</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../news.html">News</a></li>
+            <li><a href="../blog.html" aria-current="page">Blog</a></li>
+            <li><a href="../statistics.html">Statistics</a></li>
+            <li><a href="../photos.html">Photos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <article class="wrap dash post">
+        <p class="post-back"><a href="../blog.html">Blog</a></p>
+        <h1>You cannot test a cluster with the data that made it</h1>
+        <p class="post-meta"><time datetime="2026-12-09">December 9, 2026</time></p>
+        <p class="lede post-lede">Choosing marker genes from a clustered single-cell reference means testing a hypothesis on the data that produced it. What I replaced the p-values with.</p>
+        <div class="post-body">
+<p>A marker panel is a small set of genes that identifies a cell type. You need one whenever you label cells, design a targeted assay, or check that a cluster in a new dataset is the thing you think it is. The usual recipe is three lines of code: cluster the cells, run a differential&#8209;expression test of each cluster against the rest, take the top genes by p&#8209;value.</p>
+<p>That recipe is wrong twice over, and both mistakes point the same way: they make the panel look better than it is. I spent part of this year building a marker&#8209;selection method in the <a href="../projects.html#singlecell-ai">Kellis Lab</a> that tries to avoid them, and an evidence&#8209;graded review of 176 studies on marker selection, pseudoreplication and double dipping to decide what the method had to do.</p>
+
+<h2>Mistake one: testing the hypothesis the data suggested</h2>
+<p>Clustering finds groups by maximizing the difference between them. Testing whether those groups differ, on the same cells, asks the data a question it was already optimized to answer. The null hypothesis of the test is &ldquo;these two groups of cells have the same expression&rdquo;, but the groups were constructed so that they would not. Even on pure noise, a clustering step followed by a between&#8209;cluster test produces small p&#8209;values, because the partition carries the signal the test then rediscovers. This is double dipping, or selective inference, and it is not a small correction: the p&#8209;values are not merely optimistic, they are uncalibrated. No multiple&#8209;testing adjustment repairs them, because the problem is not the number of tests but the fact that the hypothesis was chosen by looking.</p>
+
+<h2>Mistake two: counting cells as replicates</h2>
+<p>The second mistake is quieter. A cell&#8209;level test treats every cell as an independent observation, so 8,000 cells from two libraries look like 8,000 replicates. They are not. Cells from one library share a dissociation, a capture, a sequencing run and, in most designs, one animal. The unit that varies between biological conditions is the library or the donor, not the cell. Treat cells as replicates and the effective sample size is inflated by three orders of magnitude, which turns any consistent batch effect into an extremely significant gene. The pseudobulk literature has shown this repeatedly: sum counts within each library, test across libraries, and the false&#8209;positive rate comes back to where it belongs.</p>
+
+<h2>What the method does instead</h2>
+<p>The design follows from those two problems.</p>
+<ul>
+  <li><strong>Aggregate before testing.</strong> When a cell type has at least three independent libraries, counts are summed per library and tested with pseudobulk DESeq2, so the replication unit is the library. Below three libraries there is nothing to aggregate, so the method falls back to a Wilcoxon rank&#8209;sum test on cells and says so in the output. The fallback is not a quiet default; a panel built that way is labelled as resting on one library.</li>
+  <li><strong>Rank against the right competitor.</strong> The standard one&#8209;against&#8209;rest comparison measures a cell type against an average of everything else, which is dominated by whatever is most abundant. The genes it returns separate the type from the bulk of the tissue, which is the easy problem. The confusions that actually happen are between neighbors. So each gene is ranked against the most closely related cell types rather than an averaged background, and a gene only enters the panel if it survives that harder comparison.</li>
+  <li><strong>Demote the p&#8209;value.</strong> Because the clusters came from the data, p&#8209;values computed on them are reported as exploratory and never used as a selection threshold. Selection rests on three things that survive the circularity: effect size, consistency across libraries, and prediction on data the panel never saw.</li>
+</ul>
+
+<figure class="post-figure">
+  <img src="../assets/projects/singlecell-ai-markers.png" width="1920" height="1080" loading="lazy" alt="A single-cell viewer with the cell map colored by one gene beside a table of marker genes with scores and fold changes." />
+  <figcaption>Marker detection in the platform: the candidate genes for one cell type, beside the map colored by expression of a single gene.</figcaption>
+</figure>
+
+<h2>Validating a panel without circularity</h2>
+<p>The last point is the one that took the longest to get right. A panel is a claim that these genes identify this cell type in data you have not seen, so the validation has to withhold something real.</p>
+<p>The design is leave&#8209;one&#8209;library&#8209;out: build the panel on all libraries but one, then score how well it recovers the held&#8209;out library&rsquo;s labels. Any threshold the method needs is tuned inside a nested inner hold&#8209;out, never on the outer fold, so the reported number is not the number that was optimized. The annotator and the clustering are fixed across all folds, which isolates the panel&rsquo;s contribution: if accuracy moves, it moved because the gene list changed and not because the pipeline re&#8209;clustered.</p>
+<p>A number on its own means nothing, so the panel is compared against four baselines: curated panels from the literature, an unpruned differential&#8209;expression list, randomly chosen genes, and housekeeping genes. The last two matter more than they look. Random genes measure how much of the accuracy comes from the annotator rather than the panel, and housekeeping genes catch the case where a classifier is really keyed on library depth.</p>
+
+<h2>What I took from it</h2>
+<ul>
+  <li>When a statistic is circular, do not try to correct it. Replace it with a quantity that is not: effect size, reproducibility across units, held&#8209;out prediction.</li>
+  <li>The replication unit is a biological decision, not a software default. Write it down before running the test.</li>
+  <li>One&#8209;against&#8209;rest comparisons answer an easier question than the one you have. Compare against the nearest neighbor, which is what a user will confuse your cell type with.</li>
+  <li>Grade the evidence. Reviewing 176 studies was slow, but it turned &ldquo;everyone does this&rdquo; into a defensible standard, and when I departed from common practice I could say why.</li>
+</ul>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Hoang Nam Dang</p>
+        <p class="footer-meta">
+          <span>Cambridge, Massachusetts</span>
+          <a href="https://www.linkedin.com/in/dang004/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/6namdang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>
