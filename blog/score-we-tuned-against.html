@@ -88,7 +88,7 @@
 <h2>From 33% to 100%</h2>
 <p>The first pass was poor. Averaged over the six tasks, the harness passed 33% of trials with GPT 6.2 Sol and 17% with DeepSeek V4.1 Flash. The loop from there was unglamorous: read the transcript of a failing trial, find the step where the agent lost the thread, change the harness, then rerun all 18 trials rather than the one that failed. Rerunning everything is the only way to see a fix that quietly breaks a task that used to pass.</p>
 <figure class="post-figure is-paper">
-  <img src="../static/figures/flybase-scbench-hillclimb.png" width="2160" height="1548" loading="lazy" alt="Line charts of mean pass rate on six scBench tasks after each fix, rising from 33% to 100% with one model and from 17% to 94% with another." />
+  <img src="../static/figures/flybase-scbench-progress.png" width="2160" height="1548" loading="lazy" alt="Line charts of mean pass rate on six scBench tasks after each fix, rising from 33% to 100% with one model and from 17% to 94% with another." />
   <figcaption>Mean pass rate on the six public scBench tasks after each fix, three trials per task. Dashed lines show the same model in other harnesses.</figcaption>
 </figure>
 <p>It ended at 18 of 18 with GPT 6.2 Sol and 17 of 18 with DeepSeek V4.1 Flash.</p>
