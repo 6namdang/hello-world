@@ -230,9 +230,9 @@ POSTS = [
 """,
     ),
     dict(
-        slug="scbench-hill-climbing",
+        slug="score-we-tuned-against",
         date="2026-12-09", when="December 9, 2026",
-        title="Hill-climbing on your own benchmark",
+        title="The score we tuned against",
         summary="Our single-cell agent went from 33% to 100% on six scBench tasks. The interesting part is why that final number is not a result.",
         body="""
 <p>In the Kellis Lab I built <a href="projects.html#singlecell-ai">SingleCell AI</a>, a platform that takes a single&#8209;cell RNA&#8209;seq dataset from raw counts to an annotated map of cells, with every gene resolved against FlyBase. It has an assistant that can carry out the analysis steps itself, which raises the obvious question: is the assistant any good?</p>
@@ -241,7 +241,7 @@ POSTS = [
 <h2>Why a deterministic grader matters</h2>
 <p>Most agent evaluations in biology end with a human or a language model judging the output, which measures how plausible the answer looks. A deterministic grader checks the artifact: the object the agent produced, against conditions that are fixed before the run. It cannot be charmed by a confident summary. It also cannot give partial credit, which makes the pass rate blunt but honest, and it is reproducible, so the same run scores the same way next month.</p>
 
-<h2>The climb</h2>
+<h2>From 33% to 100%</h2>
 <p>The first pass was poor. Averaged over the six tasks, the harness passed 33% of trials with GPT 6.2 Sol and 17% with DeepSeek V4.1 Flash. The loop from there was unglamorous: read the transcript of a failing trial, find the step where the agent lost the thread, change the harness, then rerun all 18 trials rather than the one that failed. Rerunning everything is the only way to see a fix that quietly breaks a task that used to pass.</p>
 <figure class="post-figure is-paper">
   <img src="static/figures/flybase-scbench-hillclimb.png" width="2160" height="1548" loading="lazy" alt="Line charts of mean pass rate on six scBench tasks after each fix, rising from 33% to 100% with one model and from 17% to 94% with another." />
@@ -268,7 +268,7 @@ POSTS = [
   <li>Rerun the whole suite after every fix. A repair that breaks a passing task is common and invisible if you only rerun the failure.</li>
   <li>Prefer graders that check artifacts over judges that check prose, and keep the grader fixed before the first run.</li>
   <li>When you compare against baselines you did not tune, the gap is partly your extra attempts. Report the attempts.</li>
-  <li>Hill&#8209;climbing is still worth doing. It found real defects in the harness. It just cannot also be the evidence that the harness is good.</li>
+  <li>Iterating against failures is still worth doing. It found real defects in the harness. It just cannot also be the evidence that the harness is good.</li>
 </ul>
 """,
     ),
