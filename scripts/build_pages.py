@@ -188,6 +188,100 @@ NEWS = [
 
 POSTS = [
     dict(
+        slug="cure-all-diseases",
+        date="2026-12-14", when="December 14, 2026",
+        title="What would it take to cure all diseases?",
+        summary="A back-of-the-envelope model: disease counts, trial success rates, global R&D spend, and what changes if AI cuts cost or failure.",
+        body=r"""
+<p>I am heading toward an MD/PhD because I want to work on hard medical problems with quantitative tools. This note is not a forecast. It is a transparent order-of-magnitude model for a question I keep hearing: what would it actually take to <em>cure all diseases</em>? The arithmetic is easy to argue with. That is the point.</p>
+
+<h2>First: &ldquo;cure&rdquo; is not a number</h2>
+<p>Physicians rarely use <em>cure</em> the way headlines do. Many conditions are chronic, multifactorial, or only preventable, not reversible. Aging-related diseases share pathways; fixing one does not fix the rest. Large parts of biology still lack causal models good enough to design a therapy. Any total here is a bookkeeping exercise on <strong>approved disease-modifying treatments</strong>, not a promise of eradication. The model also assumes <strong>one new successful drug per untreated disease entity</strong>, which is wrong in both directions: one molecule can treat many diseases, and some diseases need cocktails, surgery, or public-health interventions with no pill at all.</p>
+
+<h2>How many diseases?</h2>
+<p>Counts depend on taxonomy. Regulators and clinicians do not agree on a single ledger.</p>
+<ul>
+  <li>The FDA cites <strong>10,000+</strong> rare diseases in the United States (<a href="https://www.fda.gov/patients/rare-diseases-fda" target="_blank" rel="noopener noreferrer">FDA patient page</a>).</li>
+  <li>Orphanet&rsquo;s July 2025 nomenclature lists <strong>6,527 disorder-level</strong> rare diseases, explicitly counting at one granularity to avoid double-counting subtypes (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13392525/" target="_blank" rel="noopener noreferrer">JMIR Med Informatics, 2026</a>).</li>
+  <li>Mondo&rsquo;s cross-database harmonization suggests <strong>10,393</strong> rare-disease leaf terms if you merge ontologies without pruning parents (<a href="https://ncbi.nlm.nih.gov/pmc/articles/PMC7771654/" target="_blank" rel="noopener noreferrer">Nat Rev Drug Discov editorial</a>).</li>
+</ul>
+<p><strong>Baseline catalog (this model):</strong> 10,000 rare entities (FDA round number) plus <strong>250 major common diseases</strong>. The second term is an <em>assumption</em> so the ledger is not blind to hypertension, diabetes, and the other high-burden conditions that are not &ldquo;rare&rdquo; by prevalence thresholds. It is not sourced from a single official list; change it in the script if you prefer.</p>
+
+<h2>How many already have a therapy?</h2>
+<p>For rare diseases, an FDA analysis of four decades of orphan-drug designations found approvals covering on the order of <strong>5%</strong> of rare diseases (392 diseases with at least one approval vs. ~7,000&ndash;10,000 estimated) (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10290406/" target="_blank" rel="noopener noreferrer">Orphanet J Rare Dis, 2023</a>). Common diseases are better served, but not solved; I assume <strong>40% already have an approved disease-modifying option</strong> (assumption, not a literature constant).</p>
+<p>That yields about <strong>9,650</strong> entities still &ldquo;open&rdquo; in the baseline:</p>
+<pre><code>n_open = 10,000 × (1 − 0.05) + 250 × (1 − 0.40) ≈ 9,650</code></pre>
+
+<h2>Cost and failure per new drug</h2>
+<p>Development is paid twice: once for the winners and once for everything that dies in Phase II.</p>
+<ul>
+  <li><strong>Capitalized expected cost per approval:</strong> $879.3&nbsp;million (2018 USD), including failures and cost of capital &mdash; Sertkaya et al., <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2820562" target="_blank" rel="noopener noreferrer">JAMA Netw Open 2024</a>.</li>
+  <li><strong>Expected cost with failures, no capitalization:</strong> $515.8&nbsp;million (same study).</li>
+  <li><strong>Industry-quoted figure:</strong> about $2.6&nbsp;billion and at least ten years (PhRMA, <a href="https://phrma.org/policy-issues/research-development/clinical-trials" target="_blank" rel="noopener noreferrer">clinical trials overview</a>; see also <a href="https://www.innovation.org/drug-development/" target="_blank" rel="noopener noreferrer">Innovation.org</a> on 10&ndash;15 years).</li>
+</ul>
+<p><strong>Composite program success</strong> from Phase I through approval was <strong>7%</strong> in 2024 (47% &times; 25% &times; 59% &times; 98% regulatory), per the IQVIA Institute (<a href="https://www.iqvia.com/newsroom/2025/04/stabilization-and-improvement-seen-in-multiple-key-biopharma" target="_blank" rel="noopener noreferrer">news release</a>, full charts in their <a href="https://makingpharmaindustry.it/wp-content/uploads/2025/03/iqvia-institute-rd-trends-2025-forweb.pdf" target="_blank" rel="noopener noreferrer">Global Trends in R&amp;D 2025</a> PDF). You need on the order of <strong>1 / 0.07 &asymp; 14</strong> Phase I programs per marketed drug if the pipeline looks like the historical mix.</p>
+
+<h2>How much the world already spends</h2>
+<ul>
+  <li><strong>~$288&nbsp;billion</strong> global pharmaceutical R&amp;D in 2024 (Evaluate Pharma, cited in <a href="https://www.biospace.com/business/undeterred-by-political-economic-headwinds-pharma-ups-r-d-investment-in-2024-and-beyond" target="_blank" rel="noopener noreferrer">BioSpace</a>; IQVIA reports <strong>$190&nbsp;billion</strong> for the largest companies only &mdash; <a href="https://www.iqvia.com/newsroom/2025/04/stabilization-and-improvement-seen-in-multiple-key-biopharma" target="_blank" rel="noopener noreferrer">IQVIA</a>).</li>
+  <li><strong>$47.3&nbsp;billion</strong> US NIH program level, FY2024 (Congressional Research Service, <a href="https://www.congress.gov/crs-product/R43341" target="_blank" rel="noopener noreferrer">R43341</a>). Much of that is basic science, not incremental approvals; I list it as context, not as additive pharma spend.</li>
+  <li><strong>65 novel active substances</strong> launched globally in 2024 (IQVIA Institute, same report). That is an empirical throughput ceiling: each NAS might help one or many indications, but it is not 9,650.</li>
+</ul>
+
+<h2>The calculation</h2>
+<p>Let <code>N</code> be open disease entities, <code>C</code> capitalized expected cost per approval, <code>R</code> annual global pharma R&amp;D, and <code>A</code> novel approvals per year.</p>
+<pre><code>Total capitalized spend ≈ N × C
+Years (money-limited, 100% reallocation) ≈ (N × C) / R
+Years (approval-limited, 1 drug per entity) ≈ N / A
+Phase I programs ≈ N / P(success)</code></pre>
+<p>Plugging in baseline numbers:</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Quantity</th><th>Baseline estimate</th></tr></thead>
+  <tbody>
+    <tr><td>Open entities <code>N</code></td><td>~9,650</td></tr>
+    <tr><td>Total capitalized R&amp;D (<code>N &times; $879M</code>)</td><td><strong>~$8.5 trillion</strong></td></tr>
+    <tr><td>Range using $516M&ndash;$2.6B per drug</td><td>~$5.0T&ndash;$25T</td></tr>
+    <tr><td>Years if all $288B/yr pharma R&amp;D went to this task</td><td><strong>~29 years</strong></td></tr>
+    <tr><td>Years at 65 NAS/year (one entity per approval)</td><td><strong>~148 years</strong></td></tr>
+    <tr><td>Researcher-years at $350k/FTE (assumption)</td><td>~24 million</td></tr>
+    <tr><td>Serial discovery clock (9,650 &times; 10.5 yr, no parallelism)</td><td>~101,000 years</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The gap between <strong>~29</strong> and <strong>~148</strong> years is the gap between &#8220;money on paper&#8221; and regulatory/market throughput. Real pipelines run in parallel, but they also compete for the same trial sites, patients, and reviewers.</p>
+
+<h2>What if AI helps?</h2>
+<p>The script scales capitalized cost with trial success (expected spend ~ 1/<code>P</code>), multiplies direct cost estimates, and shortens per-drug calendar time for sensitivity only. It does <em>not</em> boost NAS/year unless the world actually approves more drugs.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Scenario</th><th>Total cost</th><th>Years @ R&amp;D$</th><th>Years @ NAS pace</th><th>Researcher-yrs</th></tr></thead>
+  <tbody>
+    <tr><td>Status quo</td><td>$8.49T</td><td>29</td><td>148</td><td>24.2M</td></tr>
+    <tr><td>2&times; success only</td><td>$4.24T</td><td>15</td><td>148</td><td>12.1M</td></tr>
+    <tr><td>&frac12; cost only</td><td>$4.24T</td><td>15</td><td>148</td><td>12.1M</td></tr>
+    <tr><td>2&times; success, &frac12; cost, &frac12; time</td><td>$2.12T</td><td>7</td><td>148</td><td>6.1M</td></tr>
+    <tr><td>3&times; success, &frac14; cost, &frac13; time</td><td>$0.71T</td><td>2</td><td>148</td><td>2.0M</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Even aggressive AI levers leave the <strong>approval-throughput</strong> bottleneck untouched in this table. That matches what I see in computational work: models can shrink search space, but confirmation still lives in prospective trials.</p>
+
+<h2>Reproduce it</h2>
+<p>All inputs and source URLs live at the top of <code><a href="https://github.com/6namdang/hello-world/blob/main/scripts/cure_all_diseases_estimate.py" target="_blank" rel="noopener noreferrer">scripts/cure_all_diseases_estimate.py</a></code>. From the repo root:</p>
+<pre><code>python3 scripts/cure_all_diseases_estimate.py</code></pre>
+<p>Change catalog size, treated fractions, or AI multipliers there; re-run; update the tables if you publish a fork.</p>
+
+<h2>What I take from it</h2>
+<ul>
+  <li>The rare-disease tail alone is trillions of dollars at today&rsquo;s unit economics, not because any single patient is expensive, but because failure is the default outcome.</li>
+  <li>Global R&amp;D spend is already enormous; the binding constraint is often <em>translation</em> (which trials to run, on whom, with what endpoints), not slide decks.</li>
+  <li>AI that only speeds target nomination without changing success rates or approval bandwidth buys less than the hype suggests.</li>
+  <li>Honest counting matters: Orphanet&rsquo;s push toward a single disorder-level definition (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13392525/" target="_blank" rel="noopener noreferrer">2026 paper</a>) is the kind of infrastructure computational biology needs before we optimize budgets.</li>
+</ul>
+""",
+    ),
+    dict(
         slug="double-dipping-markers",
         date="2026-12-09", when="December 9, 2026",
         title="You cannot test a cluster with the data that made it",
